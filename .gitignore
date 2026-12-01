@@ -1,0 +1,8 @@
+# Roblox Studio Sperr- und Backup-Dateien
+*.rbxlx.lock
+*.rbxl.lock
+*.rbxlx.bak
+*.rbxl.bak
+
+# Rojo / Werkzeuge
+sourcemap.json

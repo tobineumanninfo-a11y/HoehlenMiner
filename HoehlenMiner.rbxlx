@@ -1,0 +1,4535 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+	<External>null</External>
+	<External>nil</External>
+	<Item class="Workspace" referent="RBXDA9C456BC4374E488DCB3EFA201615C1">
+		<Properties>
+			<float name="AirDensity">0.00120000006</float>
+			<float name="AirTurbulenceIntensity">0</float>
+			<bool name="AllowThirdPartySales">false</bool>
+			<token name="AuthorityMode">1</token>
+			<token name="AvatarUnificationMode">0</token>
+			<token name="ClientAnimatorThrottling">0</token>
+			<Ref name="CurrentCamera">RBX3ACDE41D9B1D46B38E586959F7D89669</Ref>
+			<double name="DistributedGameTime">0</double>
+			<token name="EnableSLIMAvatars">0</token>
+			<token name="ExpandedTerrain">0</token>
+			<bool name="ExplicitAutoJoints">true</bool>
+			<bool name="FallHeightEnabled">true</bool>
+			<float name="FallenPartsDestroyHeight">-500</float>
+			<token name="FluidForces">0</token>
+			<Vector3 name="GlobalWind">
+				<X>0</X>
+				<Y>0</Y>
+				<Z>0</Z>
+			</Vector3>
+			<float name="Gravity">196.199997</float>
+			<token name="IKControlConstraintSupport">0</token>
+			<token name="ImprovedPhysicsReplication">0</token>
+			<token name="InputSinkEnabled">0</token>
+			<token name="LayeredClothingCacheOptimizations">0</token>
+			<token name="LuauTypeCheckMode">0</token>
+			<token name="MapTVRemoteToGamepadKeycodes">0</token>
+			<token name="MeshPartHeadsAndAccessories">0</token>
+			<token name="MeshStreamingAndImprovedLods">0</token>
+			<token name="ModelStreamingBehavior">0</token>
+			<token name="NextGenerationPhysicsSolver">0</token>
+			<token name="NextGenerationReplication">0</token>
+			<token name="ParticlesUseDynamicWind">0</token>
+			<token name="PathfindingUseImprovedSearch">0</token>
+			<token name="PhysicsSteppingMethod">0</token>
+			<token name="PlayerCharacterDestroyBehavior">0</token>
+			<token name="PlayerScriptsUseInputActionSystem">0</token>
+			<token name="PredictiveStreamingMode">0</token>
+			<token name="RejectCharacterDeletions">0</token>
+			<token name="RenderingCacheOptimizations">0</token>
+			<token name="ReplicateInstanceDestroySetting">0</token>
+			<token name="ReplicationFrequency">0</token>
+			<token name="ReplicationThroughput">0</token>
+			<token name="Retargeting">0</token>
+			<token name="SandboxedInstanceMode">0</token>
+			<token name="SignalBehavior2">0</token>
+			<token name="StreamOutBehavior">0</token>
+			<bool name="StreamingAdaptiveRadius">false</bool>
+			<bool name="StreamingEnabled">false</bool>
+			<token name="StreamingIntegrityMode">0</token>
+			<int name="StreamingMinRadius">64</int>
+			<int name="StreamingTargetRadius">1024</int>
+			<bool name="TerrainWeldsFixed">true</bool>
+			<token name="TouchEventsUseCollisionGroups">0</token>
+			<bool name="TouchesUseCollisionGroups">false</bool>
+			<token name="UseFixedSimulation">0</token>
+			<token name="UseNewLuauTypeSolver">2</token>
+			<token name="ValidateEnabledProximityPrompt">0</token>
+			<bool name="AutoSimulate">true</bool>
+			<BinaryString name="CollisionGroupData">AQEABP////8HRGVmYXVsdA==</BinaryString>
+			<Vector3 name="GravityDirection">
+				<X>0</X>
+				<Y>-1</Y>
+				<Z>0</Z>
+			</Vector3>
+			<float name="SimulationRate">1</float>
+			<float name="Wind">0</float>
+			<Vector3 name="WindDirection">
+				<X>0</X>
+				<Y>0</Y>
+				<Z>0</Z>
+			</Vector3>
+			<Content name="ExplorerIconContent">
+				<null></null>
+			</Content>
+			<token name="LevelOfDetail">0</token>
+			<CoordinateFrame name="ModelMeshCFrame">
+				<X>0</X>
+				<Y>0</Y>
+				<Z>0</Z>
+				<R00>1</R00>
+				<R01>0</R01>
+				<R02>0</R02>
+				<R10>0</R10>
+				<R11>1</R11>
+				<R12>0</R12>
+				<R20>0</R20>
+				<R21>0</R21>
+				<R22>1</R22>
+			</CoordinateFrame>
+			<SharedString name="ModelMeshData">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<Vector3 name="ModelMeshSize">
+				<X>0</X>
+				<Y>0</Y>
+				<Z>0</Z>
+			</Vector3>
+			<token name="ModelStreamingMode">0</token>
+			<bool name="NeedsPivotMigration">false</bool>
+			<Ref name="PrimaryPart">null</Ref>
+			<float name="ScaleFactor">1</float>
+			<SharedString name="SlimHash">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<OptionalCoordinateFrame name="WorldPivotData">
+				<CFrame>
+					<X>0</X>
+					<Y>0</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CFrame>
+			</OptionalCoordinateFrame>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">Workspace</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000002</UniqueId>
+		</Properties>
+		<Item class="Terrain" referent="RBXD76C0DB3E5FF4D97B0440EB0FC69A00F">
+			<Properties>
+				<token name="AcquisitionMethod">0</token>
+				<bool name="Decoration">false</bool>
+				<float name="GrassLength">0.699999988</float>
+				<BinaryString name="MaterialColors"><![CDATA[AAAAAAAAan8/P39rf2Y/ilY+j35fi21PZmxvZbDqw8faiVpHOi4kHh4lZlw76JxKc3trhHta
+gcLgc4RKxr21zq2UlJSM]]></BinaryString>
+				<SharedString name="Materials">leDEa27wHRPaBssaK0OoqQ==</SharedString>
+				<BinaryString name="PhysicsGrid">AgMAAAAAAAAAAAAAAAA=</BinaryString>
+				<BinaryString name="SmoothGrid">AQU=</BinaryString>
+				<bool name="SmoothVoxelsUpgraded">false</bool>
+				<AssetContentMap name="VoxelGridAssetContentMap">[]</AssetContentMap>
+				<Color3 name="WaterColor">
+					<R>0.0500000007</R>
+					<G>0.330000013</G>
+					<B>0.360000014</B>
+				</Color3>
+				<float name="WaterReflectance">1</float>
+				<float name="WaterTransparency">0.300000012</float>
+				<float name="WaterWaveSize">0.150000006</float>
+				<float name="WaterWaveSpeed">10</float>
+				<bool name="Anchored">true</bool>
+				<bool name="AudioCanCollide">true</bool>
+				<float name="BackParamA">-0.5</float>
+				<float name="BackParamB">0.5</float>
+				<token name="BackSurface">0</token>
+				<token name="BackSurfaceInput">0</token>
+				<float name="BottomParamA">-0.5</float>
+				<float name="BottomParamB">0.5</float>
+				<token name="BottomSurface">4</token>
+				<token name="BottomSurfaceInput">0</token>
+				<CoordinateFrame name="CFrame">
+					<X>0</X>
+					<Y>0</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<bool name="CanCollide">true</bool>
+				<bool name="CanQuery">true</bool>
+				<bool name="CanTouch">true</bool>
+				<bool name="CastShadow">true</bool>
+				<string name="CollisionGroup">Default</string>
+				<int name="CollisionGroupId">0</int>
+				<Color3uint8 name="Color3uint8">4288914085</Color3uint8>
+				<PhysicalProperties name="CustomPhysicalProperties">
+					<CustomPhysics>false</CustomPhysics>
+				</PhysicalProperties>
+				<bool name="EnableFluidForces">true</bool>
+				<float name="FrontParamA">-0.5</float>
+				<float name="FrontParamB">0.5</float>
+				<token name="FrontSurface">0</token>
+				<token name="FrontSurfaceInput">0</token>
+				<float name="LeftParamA">-0.5</float>
+				<float name="LeftParamB">0.5</float>
+				<token name="LeftSurface">0</token>
+				<token name="LeftSurfaceInput">0</token>
+				<bool name="Locked">true</bool>
+				<bool name="Massless">false</bool>
+				<token name="Material">256</token>
+				<string name="MaterialVariantSerialized"></string>
+				<CoordinateFrame name="PivotOffset">
+					<X>0</X>
+					<Y>0</Y>
+					<Z>0</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<float name="Reflectance">0</float>
+				<float name="RightParamA">-0.5</float>
+				<float name="RightParamB">0.5</float>
+				<token name="RightSurface">0</token>
+				<token name="RightSurfaceInput">0</token>
+				<int name="RootPriority">0</int>
+				<Vector3 name="RotVelocity">
+					<X>0</X>
+					<Y>0</Y>
+					<Z>0</Z>
+				</Vector3>
+				<float name="TopParamA">-0.5</float>
+				<float name="TopParamB">0.5</float>
+				<token name="TopSurface">3</token>
+				<token name="TopSurfaceInput">0</token>
+				<float name="Transparency">0</float>
+				<Vector3 name="Velocity">
+					<X>0</X>
+					<Y>0</Y>
+					<Z>0</Z>
+				</Vector3>
+				<Vector3 name="size">
+					<X>2044</X>
+					<Y>252</Y>
+					<Z>2044</Z>
+				</Vector3>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">Terrain</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003f3</UniqueId>
+			</Properties>
+		</Item>
+		<Item class="Camera" referent="RBX3ACDE41D9B1D46B38E586959F7D89669">
+			<Properties>
+				<CoordinateFrame name="CFrame">
+					<X>0</X>
+					<Y>20</Y>
+					<Z>20</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>-0</R02>
+					<R10>-0</R10>
+					<R11>0.780868828</R11>
+					<R12>0.624695063</R12>
+					<R20>0</R20>
+					<R21>-0.624695063</R21>
+					<R22>0.780868828</R22>
+				</CoordinateFrame>
+				<Ref name="CameraSubject">null</Ref>
+				<token name="CameraType">0</token>
+				<float name="FieldOfView">70</float>
+				<token name="FieldOfViewMode">0</token>
+				<CoordinateFrame name="Focus">
+					<X>0</X>
+					<Y>0</Y>
+					<Z>-5</Z>
+					<R00>1</R00>
+					<R01>0</R01>
+					<R02>0</R02>
+					<R10>0</R10>
+					<R11>1</R11>
+					<R12>0</R12>
+					<R20>0</R20>
+					<R21>0</R21>
+					<R22>1</R22>
+				</CoordinateFrame>
+				<bool name="HeadLocked">true</bool>
+				<float name="HeadScale">1</float>
+				<token name="OrthographicMode">0</token>
+				<float name="OrthographicSize">35</float>
+				<token name="ProjectionType">0</token>
+				<bool name="VRTiltAndRollEnabled">false</bool>
+				<float name="ViewStretch">1</float>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">Camera</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000403</UniqueId>
+			</Properties>
+		</Item>
+	</Item>
+	<Item class="TimerService" referent="RBX785240C5D0A54D3197FA3E5581D1D059">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">TimerService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000036b</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="CollectionService" referent="RBXEBD0426E2D434FAAB27F0E56023017D2">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">CollectionService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000036c</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="SoundService" referent="RBX41E7D26499424098BA1F6629CD077754">
+		<Properties>
+			<bool name="AcousticSimulationEnabled">false</bool>
+			<token name="AmbientReverb">0</token>
+			<token name="AudioApiByDefault">0</token>
+			<token name="CharacterSoundsUseNewApi">0</token>
+			<token name="DefaultListenerLocation">0</token>
+			<bool name="DiffractionEnabled">true</bool>
+			<float name="DistanceFactor">3.32999992</float>
+			<float name="DopplerScale">1</float>
+			<bool name="IsNewExpForAudioApiByDefault">false</bool>
+			<CoordinateFrame name="ListenerCFrame">
+				<X>0</X>
+				<Y>0</Y>
+				<Z>0</Z>
+				<R00>1</R00>
+				<R01>0</R01>
+				<R02>0</R02>
+				<R10>0</R10>
+				<R11>1</R11>
+				<R12>0</R12>
+				<R20>0</R20>
+				<R21>0</R21>
+				<R22>1</R22>
+			</CoordinateFrame>
+			<Ref name="ListenerObject">null</Ref>
+			<token name="ListenerType">0</token>
+			<bool name="OcclusionEnabled">true</bool>
+			<bool name="RespectFilteringEnabled">false</bool>
+			<bool name="ReverbEnabled">true</bool>
+			<float name="RolloffScale">1</float>
+			<token name="VolumetricAudio">1</token>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">SoundService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000036d</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="VideoCaptureService" referent="RBX022FE65EEA104E698CC7F6772262D64B">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">VideoCaptureService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000379</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="NonReplicatedCSGDictionaryService" referent="RBX7E214A17727445FFA0EED32ADF0DE120">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">NonReplicatedCSGDictionaryService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000037a</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="CSGDictionaryService" referent="RBXE1EC6831966B41EFB08626B5B4C1FA9A">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">CSGDictionaryService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000037b</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="Chat" referent="RBXFE2F53AF0EB344F58367504714DDCB35">
+		<Properties>
+			<bool name="BubbleChatEnabled">false</bool>
+			<bool name="IsAutoMigrated">false</bool>
+			<bool name="LoadDefaultChat">true</bool>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">Chat</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000381</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="Players" referent="RBXD1B98ED424A44D389A0FC88D9E432F97">
+		<Properties>
+			<bool name="BanningEnabled">true</bool>
+			<bool name="CharacterAutoLoads">true</bool>
+			<int name="MaxPlayersInternal">12</int>
+			<int name="PreferredPlayersInternal">0</int>
+			<float name="RespawnTime">5</float>
+			<bool name="UseStrafingAnimations">false</bool>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">Players</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000383</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="ReplicatedFirst" referent="RBX4C6778016A8D4212968D22A2DC339319">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">ReplicatedFirst</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000386</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="TweenService" referent="RBX1184F12D17404F1CB5C787445B5D54A5">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">TweenService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000388</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="MaterialService" referent="RBX82DBD7D0FF7B4A93AC52BD0955D8EDF0">
+		<Properties>
+			<string name="AsphaltName">Asphalt</string>
+			<string name="BasaltName">Basalt</string>
+			<string name="BrickName">Brick</string>
+			<string name="CardboardName">Cardboard</string>
+			<string name="CarpetName">Carpet</string>
+			<string name="CeramicTilesName">CeramicTiles</string>
+			<string name="ClayRoofTilesName">ClayRoofTiles</string>
+			<string name="CobblestoneName">Cobblestone</string>
+			<string name="ConcreteName">Concrete</string>
+			<string name="CorrodedMetalName">CorrodedMetal</string>
+			<string name="CrackedLavaName">CrackedLava</string>
+			<string name="DiamondPlateName">DiamondPlate</string>
+			<string name="FabricName">Fabric</string>
+			<string name="FoilName">Foil</string>
+			<string name="GlacierName">Glacier</string>
+			<string name="GraniteName">Granite</string>
+			<string name="GrassName">Grass</string>
+			<string name="GroundName">Ground</string>
+			<string name="IceName">Ice</string>
+			<string name="LeafyGrassName">LeafyGrass</string>
+			<string name="LeatherName">Leather</string>
+			<string name="LimestoneName">Limestone</string>
+			<string name="MarbleName">Marble</string>
+			<string name="MetalName">Metal</string>
+			<string name="MudName">Mud</string>
+			<string name="PavementName">Pavement</string>
+			<string name="PebbleName">Pebble</string>
+			<string name="PlasterName">Plaster</string>
+			<string name="PlasticName">Plastic</string>
+			<string name="RockName">Rock</string>
+			<string name="RoofShinglesName">RoofShingles</string>
+			<string name="RubberName">Rubber</string>
+			<string name="SaltName">Salt</string>
+			<string name="SandName">Sand</string>
+			<string name="SandstoneName">Sandstone</string>
+			<string name="SlateName">Slate</string>
+			<string name="SmoothPlasticName">SmoothPlastic</string>
+			<string name="SnowName">Snow</string>
+			<bool name="Use2022MaterialsXml">false</bool>
+			<string name="WoodName">Wood</string>
+			<string name="WoodPlanksName">WoodPlanks</string>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">MaterialService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000389</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="TextChatService" referent="RBX35FB23B1FF66493B81109E57A8CAFB68">
+		<Properties>
+			<bool name="ChatTranslationFTUXShown">true</bool>
+			<bool name="ChatTranslationToggleEnabled">false</bool>
+			<token name="ChatVersion">0</token>
+			<bool name="CreateDefaultCommands">true</bool>
+			<bool name="CreateDefaultTextChannels">true</bool>
+			<bool name="HasSeenDeprecationDialog">false</bool>
+			<bool name="IsLegacyChatDisabled">false</bool>
+			<token name="PlatformIntegratedChat">0</token>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">TextChatService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000038a</UniqueId>
+		</Properties>
+		<Item class="ChatWindowConfiguration" referent="RBXAAB7A69872C2426990D9BD861FAE1092">
+			<Properties>
+				<Color3 name="BackgroundColor3">
+					<R>0.0980392173</R>
+					<G>0.105882354</G>
+					<B>0.113725491</B>
+				</Color3>
+				<double name="BackgroundTransparency">0.2999999999999999889</double>
+				<bool name="Enabled">true</bool>
+				<Font name="FontFace">
+					<Family><url>rbxasset://fonts/families/GothamSSm.json</url></Family>
+					<Weight>500</Weight>
+					<Style>Normal</Style>
+					<CachedFaceId><url>rbxasset://fonts/Montserrat-Medium.ttf</url></CachedFaceId>
+				</Font>
+				<float name="HeightScale">1</float>
+				<token name="HorizontalAlignment">1</token>
+				<token name="TextChannelDisplayMode">0</token>
+				<Color3 name="TextColor3">
+					<R>1</R>
+					<G>1</G>
+					<B>1</B>
+				</Color3>
+				<int64 name="TextSize">14</int64>
+				<Color3 name="TextStrokeColor3">
+					<R>0</R>
+					<G>0</G>
+					<B>0</B>
+				</Color3>
+				<double name="TextStrokeTransparency">0.5</double>
+				<token name="VerticalAlignment">1</token>
+				<float name="WidthScale">1</float>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">ChatWindowConfiguration</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003f5</UniqueId>
+			</Properties>
+		</Item>
+		<Item class="ChatInputBarConfiguration" referent="RBXBE766EB5E3AD49D6A5E3B565A6A48A6F">
+			<Properties>
+				<bool name="AutocompleteEnabled">true</bool>
+				<Color3 name="BackgroundColor3">
+					<R>0.0980392173</R>
+					<G>0.105882354</G>
+					<B>0.113725491</B>
+				</Color3>
+				<double name="BackgroundTransparency">0.2000000000000000111</double>
+				<bool name="Enabled">true</bool>
+				<Font name="FontFace">
+					<Family><url>rbxasset://fonts/families/GothamSSm.json</url></Family>
+					<Weight>500</Weight>
+					<Style>Normal</Style>
+					<CachedFaceId><url>rbxasset://fonts/Montserrat-Medium.ttf</url></CachedFaceId>
+				</Font>
+				<token name="KeyboardKeyCode">47</token>
+				<Color3 name="PlaceholderColor3">
+					<R>0.698039234</R>
+					<G>0.698039234</G>
+					<B>0.698039234</B>
+				</Color3>
+				<Ref name="TargetTextChannel">null</Ref>
+				<Color3 name="TextColor3">
+					<R>1</R>
+					<G>1</G>
+					<B>1</B>
+				</Color3>
+				<int64 name="TextSize">14</int64>
+				<Color3 name="TextStrokeColor3">
+					<R>0</R>
+					<G>0</G>
+					<B>0</B>
+				</Color3>
+				<double name="TextStrokeTransparency">0.5</double>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">ChatInputBarConfiguration</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003f6</UniqueId>
+			</Properties>
+		</Item>
+		<Item class="BubbleChatConfiguration" referent="RBX125F8A20F805474B95C91423A39F3EA7">
+			<Properties>
+				<string name="AdorneeName">HumanoidRootPart</string>
+				<Color3 name="BackgroundColor3">
+					<R>0.980392158</R>
+					<G>0.980392158</G>
+					<B>0.980392158</B>
+				</Color3>
+				<double name="BackgroundTransparency">0.10000000000000000555</double>
+				<float name="BubbleDuration">15</float>
+				<float name="BubblesSpacing">6</float>
+				<bool name="Enabled">true</bool>
+				<token name="Font">18</token>
+				<Font name="FontFace">
+					<Family><url>rbxasset://fonts/families/GothamSSm.json</url></Family>
+					<Weight>500</Weight>
+					<Style>Normal</Style>
+					<CachedFaceId><url>rbxasset://fonts/Montserrat-Medium.ttf</url></CachedFaceId>
+				</Font>
+				<Vector3 name="LocalPlayerStudsOffset">
+					<X>0</X>
+					<Y>0</Y>
+					<Z>0</Z>
+				</Vector3>
+				<float name="MaxBubbles">3</float>
+				<float name="MaxDistance">100</float>
+				<float name="MinimizeDistance">40</float>
+				<bool name="TailVisible">true</bool>
+				<Color3 name="TextColor3">
+					<R>0.223529413</R>
+					<G>0.23137255</G>
+					<B>0.239215687</B>
+				</Color3>
+				<int64 name="TextSize">16</int64>
+				<float name="VerticalStudsOffset">0</float>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">BubbleChatConfiguration</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003f7</UniqueId>
+			</Properties>
+		</Item>
+		<Item class="ChannelTabsConfiguration" referent="RBX4F9D7E49BCB24CA8817FEC69E8EC31D2">
+			<Properties>
+				<Color3 name="BackgroundColor3">
+					<R>0.0980392173</R>
+					<G>0.105882354</G>
+					<B>0.113725491</B>
+				</Color3>
+				<double name="BackgroundTransparency">0</double>
+				<bool name="Enabled">false</bool>
+				<Font name="FontFace">
+					<Family><url>rbxasset://fonts/families/BuilderSans.json</url></Family>
+					<Weight>700</Weight>
+					<Style>Normal</Style>
+					<CachedFaceId><url>rbxasset://fonts/BuilderSans-Bold.otf</url></CachedFaceId>
+				</Font>
+				<Color3 name="HoverBackgroundColor3">
+					<R>0.490196079</R>
+					<G>0.490196079</G>
+					<B>0.490196079</B>
+				</Color3>
+				<Color3 name="SelectedTabTextColor3">
+					<R>1</R>
+					<G>1</G>
+					<B>1</B>
+				</Color3>
+				<Color3 name="TextColor3">
+					<R>0.686274529</R>
+					<G>0.686274529</G>
+					<B>0.686274529</B>
+				</Color3>
+				<int64 name="TextSize">18</int64>
+				<Color3 name="TextStrokeColor3">
+					<R>0</R>
+					<G>0</G>
+					<B>0</B>
+				</Color3>
+				<double name="TextStrokeTransparency">1</double>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">ChannelTabsConfiguration</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003f8</UniqueId>
+			</Properties>
+		</Item>
+	</Item>
+	<Item class="PermissionsService" referent="RBX396223C60EBE4DB39EB90291F09E7E08">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">PermissionsService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000038c</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="PlayerEmulatorService" referent="RBX0DBFBBB891254C2C8A2188B72B233048">
+		<Properties>
+			<bool name="CustomPoliciesEnabled">false</bool>
+			<string name="EmulatedCountryCode"></string>
+			<string name="EmulatedGameLocale"></string>
+			<bool name="PlayerEmulationEnabled">false</bool>
+			<bool name="PseudolocalizationEnabled">false</bool>
+			<BinaryString name="SerializedEmulatedPolicyInfo"></BinaryString>
+			<int name="TextElongationFactor">0</int>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">PlayerEmulatorService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000038d</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="StudioData" referent="RBXCE9ABA8E73534A4686C837CC20FA835B">
+		<Properties>
+			<bool name="EnableScriptCollabByDefaultOnLoad">false</bool>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">StudioData</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000390</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="StarterPlayer" referent="RBX15">
+		<Properties>
+			<bool name="AllowCustomAnimations">true</bool>
+			<bool name="AutoJumpEnabled">true</bool>
+			<token name="AvatarJointUpgrade_SerializedRollout">0</token>
+			<float name="CameraMaxZoomDistance">400</float>
+			<float name="CameraMinZoomDistance">0.5</float>
+			<token name="CameraMode">0</token>
+			<bool name="CharacterBreakJointsOnDeath">true</bool>
+			<float name="CharacterJumpHeight">7.19999981</float>
+			<float name="CharacterJumpPower">50</float>
+			<float name="CharacterMaxSlopeAngle">89</float>
+			<bool name="CharacterUseJumpPower">true</bool>
+			<float name="CharacterWalkSpeed">16</float>
+			<bool name="ClassicDeath">true</bool>
+			<bool name="CreateDefaultPlayerModule">true</bool>
+			<token name="DevCameraOcclusionMode">0</token>
+			<token name="DevComputerCameraMovementMode">0</token>
+			<token name="DevComputerMovementMode">0</token>
+			<token name="DevTouchCameraMovementMode">0</token>
+			<token name="DevTouchMovementMode">0</token>
+			<token name="EnableDynamicHeads">0</token>
+			<bool name="EnableMouseLockOption">true</bool>
+			<token name="GameSettingsAvatar">1</token>
+			<token name="GameSettingsR15Collision">0</token>
+			<float name="HealthDisplayDistance">100</float>
+			<bool name="LoadCharacterAppearance">true</bool>
+			<token name="LoadCharacterLayeredClothing">0</token>
+			<token name="LuaCharacterController">0</token>
+			<float name="NameDisplayDistance">100</float>
+			<Ref name="PlaceAvatarRules">null</Ref>
+			<int name="PlayerModuleStatus">0</int>
+			<token name="UseImprovedCharacterEvents">0</token>
+			<bool name="UserEmotesEnabled">true</bool>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">StarterPlayer</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000392</UniqueId>
+		</Properties>
+		<Item class="StarterPlayerScripts" referent="RBX16">
+			<Properties>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">StarterPlayerScripts</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003ec</UniqueId>
+			</Properties>
+			<Item class="Folder" referent="RBX17">
+				<Properties>
+					<Content name="ExplorerIconContent">
+						<null></null>
+					</Content>
+					<Color3 name="IconTint">
+						<R>0</R>
+						<G>0</G>
+						<B>0</B>
+					</Color3>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">Client</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003ed</UniqueId>
+				</Properties>
+				<Item class="ModuleScript" referent="RBX18">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[-- ClientState (ModuleScript) · StarterPlayerScripts/Client
+-- Hält den letzten Daten-Snapshot vom Server, damit HUD, Shop & Co. nicht alle einzeln fragen müssen.
+--   ClientState.Data              → aktueller Snapshot (oder nil)
+--   ClientState.Observe(callback) → callback(data) sofort + bei jeder Änderung
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Remotes = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Remotes"))
+
+local ClientState = {}
+ClientState.Data = nil
+
+local changed = Instance.new("BindableEvent")
+
+local function setData(snapshot)
+	if type(snapshot) ~= "table" then
+		return
+	end
+	ClientState.Data = snapshot
+	changed:Fire(snapshot)
+end
+
+function ClientState.Observe(callback: (any) -> ()): RBXScriptConnection
+	if ClientState.Data then
+		task.spawn(callback, ClientState.Data)
+	end
+	return changed.Event:Connect(callback)
+end
+
+Remotes.DataUpdated.OnClientEvent:Connect(setData)
+
+-- Erster Stand (falls das erste DataUpdated vor dem Laden dieses Skripts kam)
+task.spawn(function()
+	local ok, snapshot = pcall(function()
+		return Remotes.GetData:InvokeServer()
+	end)
+	if ok and not ClientState.Data then
+		setData(snapshot)
+	end
+end)
+
+return ClientState
+]]></ProtectedString>
+						<string name="ScriptGuid">{C8F8F13A-4464-4A70-B86E-0ED95B9DF3C5}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">ClientState</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003ee</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="LocalScript" referent="RBX19">
+					<Properties>
+						<ProtectedString name="Source"><![CDATA[-- HudController (LocalScript) · StarterPlayerScripts/Client
+-- Status-Panel (Geld, Spitzhacke, Stats, Rucksack) + Hinweis-Einblendungen vom Server.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Create = require(Shared:WaitForChild("Create"))
+local ClientState = require(script.Parent:WaitForChild("ClientState"))
+
+local player = Players.LocalPlayer
+
+local COLORS = {
+	Panel = Color3.fromRGB(22, 24, 30),
+	Text = Color3.fromRGB(235, 235, 240),
+	Muted = Color3.fromRGB(160, 165, 175),
+	Cash = Color3.fromRGB(255, 205, 60),
+	Bar = Color3.fromRGB(90, 200, 255),
+	Full = Color3.fromRGB(255, 80, 80),
+}
+local NOTIFY_COLORS = {
+	Info = Color3.fromRGB(235, 235, 240),
+	Success = Color3.fromRGB(110, 230, 130),
+	Error = Color3.fromRGB(255, 95, 95),
+	Cash = Color3.fromRGB(255, 205, 60),
+	Pickup = Color3.fromRGB(190, 220, 255),
+}
+local MAX_NOTES = 5
+
+local gui = Create("ScreenGui", {
+	Name = "HUD",
+	ResetOnSpawn = false,
+	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	Parent = player:WaitForChild("PlayerGui"),
+})
+
+local function textLabel(props)
+	props.BackgroundTransparency = 1
+	props.Font = props.Font or Enum.Font.GothamMedium
+	props.TextColor3 = props.TextColor3 or COLORS.Text
+	props.TextXAlignment = props.TextXAlignment or Enum.TextXAlignment.Left
+	return Create("TextLabel", props)
+end
+
+-- ── Status-Panel oben links ─────────────────────────────────────
+
+local panel = Create("Frame", {
+	Name = "Stats",
+	Position = UDim2.fromOffset(12, 12),
+	Size = UDim2.fromOffset(270, 124),
+	BackgroundColor3 = COLORS.Panel,
+	BackgroundTransparency = 0.15,
+	Parent = gui,
+}, {
+	Create("UICorner", { CornerRadius = UDim.new(0, 10) }),
+	Create("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12), PaddingTop = UDim.new(0, 8) }),
+})
+
+local cashLabel = textLabel({ Name = "Cash", Size = UDim2.new(1, 0, 0, 30), Font = Enum.Font.GothamBlack, TextSize = 26, TextColor3 = COLORS.Cash, Text = "$0", Parent = panel })
+local cashScale = Create("UIScale", { Parent = cashLabel })
+local pickaxeLabel = textLabel({ Name = "Pickaxe", Position = UDim2.fromOffset(0, 32), Size = UDim2.new(1, 0, 0, 18), TextSize = 14, Text = "⛏ …", Parent = panel })
+local detailsLabel = textLabel({ Name = "Details", Position = UDim2.fromOffset(0, 52), Size = UDim2.new(1, 0, 0, 16), TextSize = 12, TextColor3 = COLORS.Muted, Text = "", Parent = panel })
+local backpackLabel = textLabel({ Name = "Backpack", Position = UDim2.fromOffset(0, 74), Size = UDim2.new(1, 0, 0, 16), TextSize = 13, Text = "🎒 0 / 20", Parent = panel })
+local barBack = Create("Frame", {
+	Name = "BackpackBar",
+	Position = UDim2.fromOffset(0, 96),
+	Size = UDim2.new(1, 0, 0, 10),
+	BackgroundColor3 = Color3.fromRGB(45, 48, 56),
+	BorderSizePixel = 0,
+	Parent = panel,
+}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+local barFill = Create("Frame", {
+	Name = "Fill",
+	Size = UDim2.fromScale(0, 1),
+	BackgroundColor3 = COLORS.Bar,
+	BorderSizePixel = 0,
+	Parent = barBack,
+}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+
+local lastCash = nil
+
+local function render(data)
+	local derived = data.Derived
+	local pickaxe = Config.GetPickaxe(data.Pickaxe)
+
+	cashLabel.Text = Config.FormatCash(data.Cash)
+	if lastCash and data.Cash > lastCash then
+		cashScale.Scale = 1.15
+		TweenService:Create(cashScale, TweenInfo.new(0.35, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+	end
+	lastCash = data.Cash
+
+	pickaxeLabel.Text = `⛏ {if pickaxe then pickaxe.DisplayName else data.Pickaxe} · Power {derived.Power}`
+	detailsLabel.Text = `👟 Speed {derived.WalkSpeed} · ⏱ {string.format("%.2f", derived.Cooldown)} s pro Schlag`
+
+	local full = data.OreCount >= derived.Capacity
+	backpackLabel.Text = if full
+		then `🎒 {data.OreCount} / {derived.Capacity} – VOLL! Zurück zur Base`
+		else `🎒 {data.OreCount} / {derived.Capacity} Erze`
+	backpackLabel.TextColor3 = if full then COLORS.Full else COLORS.Text
+	barFill.BackgroundColor3 = if full then COLORS.Full else COLORS.Bar
+	TweenService:Create(barFill, TweenInfo.new(0.2), {
+		Size = UDim2.fromScale(math.clamp(data.OreCount / derived.Capacity, 0, 1), 1),
+	}):Play()
+end
+
+-- ── Hinweise unten mittig ───────────────────────────────────────
+
+local feed = Create("Frame", {
+	Name = "Notifications",
+	AnchorPoint = Vector2.new(0.5, 1),
+	Position = UDim2.new(0.5, 0, 1, -110),
+	Size = UDim2.fromOffset(460, 200),
+	BackgroundTransparency = 1,
+	Parent = gui,
+}, {
+	Create("UIListLayout", {
+		VerticalAlignment = Enum.VerticalAlignment.Bottom,
+		HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		Padding = UDim.new(0, 4),
+	}),
+})
+local noteCounter = 0
+
+local function notify(text: string, kind: string?)
+	noteCounter += 1
+	local note = Create("TextLabel", {
+		Name = "Note",
+		LayoutOrder = noteCounter,
+		AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.fromOffset(0, 30),
+		BackgroundColor3 = COLORS.Panel,
+		BackgroundTransparency = 0.2,
+		Font = Enum.Font.GothamBold,
+		TextSize = 16,
+		TextColor3 = NOTIFY_COLORS[kind or "Info"] or COLORS.Text,
+		Text = text,
+		Parent = feed,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(0, 8) }),
+		Create("UIPadding", { PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) }),
+	})
+
+	-- Älteste Hinweise entfernen, wenn es zu viele sind
+	local notes = {}
+	for _, child in feed:GetChildren() do
+		if child:IsA("TextLabel") then
+			table.insert(notes, child)
+		end
+	end
+	table.sort(notes, function(a, b)
+		return a.LayoutOrder < b.LayoutOrder
+	end)
+	for i = 1, #notes - MAX_NOTES do
+		notes[i]:Destroy()
+	end
+
+	task.delay(2.5, function()
+		if not note.Parent then
+			return
+		end
+		local fade = TweenService:Create(note, TweenInfo.new(0.4), { TextTransparency = 1, BackgroundTransparency = 1 })
+		fade:Play()
+		fade.Completed:Wait()
+		note:Destroy()
+	end)
+end
+
+ClientState.Observe(render)
+Remotes.Notify.OnClientEvent:Connect(notify)
+
+task.delay(2, notify, "Willkommen! Die Höhle liegt geradeaus – bau Erze ab und bring sie zum Säurekanister.", "Info")
+]]></ProtectedString>
+						<bool name="Disabled">false</bool>
+						<Content name="LinkedSource"><null></null></Content>
+						<token name="RunContext">0</token>
+						<string name="ScriptGuid">{B6BDCD15-B47C-42D0-BA44-7D6356AAAF15}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">HudController</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003ef</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="LocalScript" referent="RBX20">
+					<Properties>
+						<ProtectedString name="Source"><![CDATA[-- MiningController (LocalScript) · StarterPlayerScripts/Client
+-- Zielt auf Erze (Maus/Finger, sonst das nächste Erz in Reichweite), markiert das Ziel,
+-- spielt Schwung & Funken lokal ab und schickt Abbau-Anfragen an den Server.
+-- Maustaste gedrückt halten = Dauer-Abbau im Takt des Cooldowns. Der Server prüft alles erneut.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local CollectionService = game:GetService("CollectionService")
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Create = require(Shared:WaitForChild("Create"))
+local ClientState = require(script.Parent:WaitForChild("ClientState"))
+
+local player = Players.LocalPlayer
+local NODE_TAG = Config.Mining.NodeTag
+local REACH = Config.Player.MaxMineDistance - 1 -- etwas Puffer zur Server-Prüfung
+local CAN_MINE_COLOR = Color3.fromRGB(255, 255, 255)
+local TOO_HARD_COLOR = Color3.fromRGB(255, 80, 80)
+
+local holding = false
+local lastSwing = 0
+local hookedTools = setmetatable({}, { __mode = "k" })
+
+local highlight = Create("Highlight", {
+	FillTransparency = 1,
+	OutlineColor = CAN_MINE_COLOR,
+	DepthMode = Enum.HighlightDepthMode.Occluded,
+	Parent = workspace.CurrentCamera,
+})
+
+-- ── Ziel finden ─────────────────────────────────────────────────
+
+local function findNode(instance: Instance?): Instance?
+	while instance and instance ~= workspace do
+		if instance:HasTag(NODE_TAG) then
+			return instance
+		end
+		instance = instance.Parent
+	end
+	return nil
+end
+
+local function getRoot(): BasePart?
+	local character = player.Character
+	return character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+end
+
+local function getTarget(): Instance?
+	local root = getRoot()
+	if not root then
+		return nil
+	end
+
+	-- 1) Erz unter dem Mauszeiger / Finger
+	local camera = workspace.CurrentCamera
+	local mouse = UserInputService:GetMouseLocation()
+	local ray = camera:ViewportPointToRay(mouse.X, mouse.Y)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { player.Character }
+	local result = workspace:Raycast(ray.Origin, ray.Direction * 150, params)
+	local hovered = result and findNode(result.Instance)
+	if hovered and (hovered:GetPivot().Position - root.Position).Magnitude <= REACH then
+		return hovered
+	end
+
+	-- 2) Sonst das nächste Erz in Reichweite (bequem & mobilfreundlich)
+	local best, bestDistance = nil, REACH
+	for _, node in CollectionService:GetTagged(NODE_TAG) do
+		if node:IsDescendantOf(workspace) then
+			local distance = (node:GetPivot().Position - root.Position).Magnitude
+			if distance <= bestDistance then
+				best, bestDistance = node, distance
+			end
+		end
+	end
+	return best
+end
+
+-- ── Feedback ────────────────────────────────────────────────────
+
+local function playSwing(tool: Tool)
+	local baseGrip = tool:GetAttribute("BaseGrip")
+	if not baseGrip then
+		baseGrip = tool.Grip
+		tool:SetAttribute("BaseGrip", baseGrip)
+	end
+	local down = TweenService:Create(tool, TweenInfo.new(0.07, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Grip = baseGrip * CFrame.Angles(math.rad(80), 0, 0),
+	})
+	local up = TweenService:Create(tool, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Grip = baseGrip })
+	down.Completed:Once(function()
+		up:Play()
+	end)
+	down:Play()
+end
+
+local function playSparks(node: Instance)
+	local ore = Config.Ores[node:GetAttribute("OreId")]
+	local anchor = Create("Part", {
+		Size = Vector3.one,
+		Position = node:GetPivot().Position + Vector3.new(0, 1, 0),
+		Transparency = 1,
+		Anchored = true,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		Parent = workspace,
+	})
+	local emitter = Create("ParticleEmitter", {
+		Color = ColorSequence.new(if ore then ore.Color else Color3.new(1, 1, 1)),
+		LightEmission = 0.8,
+		Size = NumberSequence.new(0.3, 0),
+		Speed = NumberRange.new(6, 12),
+		SpreadAngle = Vector2.new(70, 70),
+		Lifetime = NumberRange.new(0.2, 0.45),
+		Acceleration = Vector3.new(0, -25, 0),
+		Rate = 0,
+		Parent = anchor,
+	})
+	emitter:Emit(10)
+	Debris:AddItem(anchor, 1)
+end
+
+-- ── Werkzeug-Eingaben ───────────────────────────────────────────
+
+local function hookTool(tool: Instance)
+	if not tool:IsA("Tool") or not tool:GetAttribute("IsPickaxe") or hookedTools[tool] then
+		return
+	end
+	hookedTools[tool] = true
+	tool.Activated:Connect(function()
+		holding = true
+	end)
+	tool.Deactivated:Connect(function()
+		holding = false
+	end)
+	tool.Unequipped:Connect(function()
+		holding = false
+	end)
+end
+
+local function watchContainer(container: Instance)
+	for _, child in container:GetChildren() do
+		hookTool(child)
+	end
+	container.ChildAdded:Connect(hookTool)
+end
+
+local function getEquippedPickaxe(): Tool?
+	local character = player.Character
+	local tool = character and character:FindFirstChildOfClass("Tool")
+	if tool and tool:GetAttribute("IsPickaxe") then
+		return tool
+	end
+	return nil
+end
+
+player.CharacterAdded:Connect(function(character)
+	holding = false
+	watchContainer(character)
+end)
+if player.Character then
+	watchContainer(player.Character)
+end
+-- Der Backpack wird bei jedem Respawn neu erstellt
+player.ChildAdded:Connect(function(child)
+	if child:IsA("Backpack") then
+		watchContainer(child)
+	end
+end)
+local backpack = player:FindFirstChildOfClass("Backpack")
+if backpack then
+	watchContainer(backpack)
+end
+
+-- ── Haupt-Schleife ──────────────────────────────────────────────
+
+RunService.Heartbeat:Connect(function()
+	local tool = getEquippedPickaxe()
+	local target = if tool then getTarget() else nil
+	local data = ClientState.Data
+	highlight.Adornee = target
+
+	if target then
+		local ore = Config.Ores[target:GetAttribute("OreId")]
+		local power = if data then data.Derived.Power else 1
+		highlight.OutlineColor = if ore and power >= ore.Hardness then CAN_MINE_COLOR else TOO_HARD_COLOR
+	end
+	if not (tool and holding and target) then
+		return
+	end
+
+	local cooldown = if data then data.Derived.Cooldown else 0.6
+	local now = os.clock()
+	if now - lastSwing < cooldown then
+		return
+	end
+	lastSwing = now
+	playSwing(tool)
+	playSparks(target)
+	Remotes.MineRequest:FireServer(target)
+end)
+]]></ProtectedString>
+						<bool name="Disabled">false</bool>
+						<Content name="LinkedSource"><null></null></Content>
+						<token name="RunContext">0</token>
+						<string name="ScriptGuid">{71186C60-3981-46CD-A8A3-5E21A9460628}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">MiningController</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003f0</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="LocalScript" referent="RBX21">
+					<Properties>
+						<ProtectedString name="Source"><![CDATA[-- ShopController (LocalScript) · StarterPlayerScripts/Client
+-- Shop-Fenster: öffnet sich über den Prompt am Shop-Stand (Attribut "OpensShop").
+-- Zeigt Spitzhacken (kaufen/ausrüsten) und Upgrades (Level, Effekt vorher → nachher, Preis).
+-- Kaufen läuft über RemoteFunctions – der Server entscheidet, der Client zeigt nur an.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Create = require(Shared:WaitForChild("Create"))
+local ClientState = require(script.Parent:WaitForChild("ClientState"))
+
+local player = Players.LocalPlayer
+
+local COLORS = {
+	Panel = Color3.fromRGB(22, 24, 30),
+	Row = Color3.fromRGB(34, 37, 45),
+	Text = Color3.fromRGB(235, 235, 240),
+	Muted = Color3.fromRGB(160, 165, 175),
+	Accent = Color3.fromRGB(255, 205, 60),
+	Buy = Color3.fromRGB(60, 170, 90),
+	Equip = Color3.fromRGB(60, 130, 220),
+	Disabled = Color3.fromRGB(70, 72, 80),
+	TooExpensive = Color3.fromRGB(150, 60, 60),
+	Success = Color3.fromRGB(110, 230, 130),
+	Error = Color3.fromRGB(255, 95, 95),
+}
+-- Welcher abgeleitete Wert zu welchem Upgrade gehört (für "vorher → nachher")
+local STAT_FOR_UPGRADE = { Speed = "WalkSpeed", MiningSpeed = "Cooldown", Strength = "Power", Backpack = "Capacity" }
+
+-- ── Fenster ─────────────────────────────────────────────────────
+
+local gui = Create("ScreenGui", {
+	Name = "Shop",
+	ResetOnSpawn = false,
+	Enabled = false,
+	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	Parent = player:WaitForChild("PlayerGui"),
+})
+local window = Create("Frame", {
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromScale(0.92, 0.8),
+	BackgroundColor3 = COLORS.Panel,
+	Parent = gui,
+}, {
+	Create("UICorner", { CornerRadius = UDim.new(0, 12) }),
+	Create("UISizeConstraint", { MaxSize = Vector2.new(560, 470) }),
+	Create("UIStroke", { Color = COLORS.Accent, Thickness = 2, Transparency = 0.4 }),
+})
+Create("TextLabel", {
+	Position = UDim2.fromOffset(16, 10),
+	Size = UDim2.new(1, -230, 0, 30),
+	BackgroundTransparency = 1,
+	Font = Enum.Font.GothamBlack,
+	TextSize = 20,
+	TextColor3 = COLORS.Text,
+	TextXAlignment = Enum.TextXAlignment.Left,
+	Text = "⛏ Shop",
+	Parent = window,
+})
+local cashLabel = Create("TextLabel", {
+	AnchorPoint = Vector2.new(1, 0),
+	Position = UDim2.new(1, -56, 0, 12),
+	Size = UDim2.fromOffset(160, 26),
+	BackgroundTransparency = 1,
+	Font = Enum.Font.GothamBold,
+	TextSize = 18,
+	TextColor3 = COLORS.Accent,
+	TextXAlignment = Enum.TextXAlignment.Right,
+	Text = "$0",
+	Parent = window,
+})
+local closeButton = Create("TextButton", {
+	AnchorPoint = Vector2.new(1, 0),
+	Position = UDim2.new(1, -10, 0, 8),
+	Size = UDim2.fromOffset(36, 36),
+	BackgroundColor3 = COLORS.Row,
+	Font = Enum.Font.GothamBold,
+	TextSize = 18,
+	TextColor3 = COLORS.Text,
+	Text = "✕",
+	Parent = window,
+}, { Create("UICorner", { CornerRadius = UDim.new(0, 8) }) })
+local list = Create("ScrollingFrame", {
+	Position = UDim2.fromOffset(12, 52),
+	Size = UDim2.new(1, -24, 1, -96),
+	BackgroundTransparency = 1,
+	BorderSizePixel = 0,
+	CanvasSize = UDim2.new(),
+	AutomaticCanvasSize = Enum.AutomaticSize.Y,
+	ScrollBarThickness = 6,
+	Parent = window,
+}, {
+	Create("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
+})
+local statusLabel = Create("TextLabel", {
+	Position = UDim2.new(0, 16, 1, -38),
+	Size = UDim2.new(1, -32, 0, 28),
+	BackgroundTransparency = 1,
+	Font = Enum.Font.GothamMedium,
+	TextSize = 15,
+	TextColor3 = COLORS.Muted,
+	TextXAlignment = Enum.TextXAlignment.Left,
+	Text = "",
+	Parent = window,
+})
+
+-- ── Bausteine ───────────────────────────────────────────────────
+
+local rowUpdaters = {} -- Funktionen, die jede Zeile mit neuen Daten aktualisieren
+local layoutOrder = 0
+local busy = false
+
+local function nextOrder(): number
+	layoutOrder += 1
+	return layoutOrder
+end
+
+local function setStatus(text: string, success: boolean?)
+	statusLabel.Text = text
+	statusLabel.TextColor3 = if success == nil then COLORS.Muted elseif success then COLORS.Success else COLORS.Error
+end
+
+local function setButton(button: TextButton, text: string, color: Color3)
+	button.Text = text
+	button.BackgroundColor3 = color
+end
+
+local function header(text: string)
+	Create("TextLabel", {
+		LayoutOrder = nextOrder(),
+		Size = UDim2.new(1, -8, 0, 26),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamBlack,
+		TextSize = 16,
+		TextColor3 = COLORS.Accent,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = text,
+		Parent = list,
+	})
+end
+
+local function createRow(onClick: () -> ())
+	local frame = Create("Frame", {
+		LayoutOrder = nextOrder(),
+		Size = UDim2.new(1, -8, 0, 56),
+		BackgroundColor3 = COLORS.Row,
+		Parent = list,
+	}, { Create("UICorner", { CornerRadius = UDim.new(0, 8) }) })
+	local title = Create("TextLabel", {
+		Position = UDim2.fromOffset(12, 7),
+		Size = UDim2.new(1, -156, 0, 22),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamBold,
+		TextSize = 16,
+		TextColor3 = COLORS.Text,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Parent = frame,
+	})
+	local info = Create("TextLabel", {
+		Position = UDim2.fromOffset(12, 29),
+		Size = UDim2.new(1, -156, 0, 18),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.Gotham,
+		TextSize = 13,
+		TextColor3 = COLORS.Muted,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		Parent = frame,
+	})
+	local button = Create("TextButton", {
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, -10, 0.5, 0),
+		Size = UDim2.fromOffset(128, 38),
+		Font = Enum.Font.GothamBold,
+		TextSize = 15,
+		TextColor3 = Color3.new(1, 1, 1),
+		Parent = frame,
+	}, { Create("UICorner", { CornerRadius = UDim.new(0, 8) }) })
+	button.Activated:Connect(onClick)
+	return title, info, button
+end
+
+-- Schickt eine Kauf-/Ausrüst-Anfrage und zeigt die Antwort des Servers
+local function request(remote: RemoteFunction, argument: string)
+	if busy then
+		return
+	end
+	busy = true
+	local ok, success, message = pcall(function()
+		return remote:InvokeServer(argument)
+	end)
+	busy = false
+	if not ok then
+		setStatus("Verbindungsfehler – bitte nochmal versuchen.", false)
+		return
+	end
+	setStatus(message or "", success == true)
+end
+
+local function formatStat(upgradeId: string, derived): string
+	local value = derived[STAT_FOR_UPGRADE[upgradeId]]
+	if upgradeId == "MiningSpeed" then
+		return string.format("%.2f s", value)
+	end
+	return tostring(value)
+end
+
+-- ── Spitzhacken ─────────────────────────────────────────────────
+
+header("Spitzhacken")
+for index, pickaxe in Config.Pickaxes do
+	local title, info, button = createRow(function()
+		local data = ClientState.Data
+		if not data then
+			return
+		end
+		if data.OwnedPickaxes[pickaxe.Id] then
+			if data.Pickaxe ~= pickaxe.Id then
+				request(Remotes.EquipPickaxe, pickaxe.Id)
+			end
+		else
+			request(Remotes.BuyPickaxe, pickaxe.Id)
+		end
+	end)
+	title.Text = pickaxe.DisplayName
+	info.Text = `Power {pickaxe.Power} · {string.format("%.2f", pickaxe.Cooldown)} s pro Schlag`
+
+	table.insert(rowUpdaters, function(data)
+		local owned = data.OwnedPickaxes[pickaxe.Id]
+		local previous = Config.Pickaxes[index - 1]
+		local unlocked = previous == nil or data.OwnedPickaxes[previous.Id]
+		if owned and data.Pickaxe == pickaxe.Id then
+			setButton(button, "Ausgerüstet", COLORS.Disabled)
+		elseif owned then
+			setButton(button, "Ausrüsten", COLORS.Equip)
+		elseif not unlocked then
+			setButton(button, "🔒 Gesperrt", COLORS.Disabled)
+		else
+			setButton(button, Config.FormatCash(pickaxe.Price), if data.Cash >= pickaxe.Price then COLORS.Buy else COLORS.TooExpensive)
+		end
+	end)
+end
+
+-- ── Upgrades ────────────────────────────────────────────────────
+
+header("Upgrades")
+for _, upgradeId in Config.UpgradeOrder do
+	local upgrade = Config.Upgrades[upgradeId]
+	local title, info, button = createRow(function()
+		request(Remotes.BuyUpgrade, upgradeId)
+	end)
+
+	table.insert(rowUpdaters, function(data)
+		local level = data.Upgrades[upgradeId] or 0
+		local cost = Config.GetUpgradeCost(upgradeId, level)
+		title.Text = `{upgrade.DisplayName}  ·  Lv {level}/{upgrade.MaxLevel}`
+
+		if cost then
+			local nextUpgrades = table.clone(data.Upgrades)
+			nextUpgrades[upgradeId] = level + 1
+			local before = Config.GetDerivedStats(data.Pickaxe, data.Upgrades)
+			local after = Config.GetDerivedStats(data.Pickaxe, nextUpgrades)
+			info.Text = `{upgrade.Description} · {formatStat(upgradeId, before)} → {formatStat(upgradeId, after)}`
+			setButton(button, Config.FormatCash(cost), if data.Cash >= cost then COLORS.Buy else COLORS.TooExpensive)
+		else
+			info.Text = `{upgrade.Description} · Maximum erreicht`
+			setButton(button, "MAX", COLORS.Disabled)
+		end
+	end)
+end
+
+-- ── Öffnen / Schließen ──────────────────────────────────────────
+
+local function render(data)
+	cashLabel.Text = Config.FormatCash(data.Cash)
+	for _, update in rowUpdaters do
+		update(data)
+	end
+end
+
+local function setOpen(open: boolean)
+	gui.Enabled = open
+	if open then
+		setStatus("Klick auf einen Preis zum Kaufen.")
+		if ClientState.Data then
+			render(ClientState.Data)
+		end
+	end
+end
+
+closeButton.Activated:Connect(function()
+	setOpen(false)
+end)
+
+ProximityPromptService.PromptTriggered:Connect(function(prompt)
+	if prompt:GetAttribute("OpensShop") then
+		setOpen(true)
+	end
+end)
+
+ClientState.Observe(function(data)
+	if gui.Enabled then
+		render(data)
+	end
+end)
+
+-- Automatisch schließen, wenn man vom Shop weggeht
+task.spawn(function()
+	while true do
+		task.wait(0.5)
+		if gui.Enabled then
+			local base = workspace:FindFirstChild("Base")
+			local shop = base and base:FindFirstChild("ShopStand")
+			local character = player.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if shop and root and (root.Position - shop:GetPivot().Position).Magnitude > Config.Shop.Range + 4 then
+				setOpen(false)
+			end
+		end
+	end
+end)
+]]></ProtectedString>
+						<bool name="Disabled">false</bool>
+						<Content name="LinkedSource"><null></null></Content>
+						<token name="RunContext">0</token>
+						<string name="ScriptGuid">{696AC007-D79A-4D84-9071-F977FC014A66}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">ShopController</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003f1</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="LocalScript" referent="RBX22">
+					<Properties>
+						<ProtectedString name="Source"><![CDATA[-- ZoneGateController (LocalScript) · StarterPlayerScripts/Client
+-- Öffnet Zonen-Tore (Tag "ZoneGate") lokal, sobald die Power des Spielers reicht.
+-- Lokal reicht hier: Selbst wer das Tor per Exploit umgeht, kann die harten Erze dahinter
+-- nicht abbauen – die Härte prüft der Server.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CollectionService = game:GetService("CollectionService")
+
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local ClientState = require(script.Parent:WaitForChild("ClientState"))
+
+local GATE_TAG = Config.Mining.GateTag
+local LOCKED_COLOR = Color3.fromRGB(255, 70, 70)
+local UNLOCKED_COLOR = Color3.fromRGB(80, 255, 120)
+
+local function refreshGate(gate: Instance)
+	if not gate:IsA("BasePart") then
+		return
+	end
+	local data = ClientState.Data
+	local power = if data then data.Derived.Power else 0
+	local required = gate:GetAttribute("RequiredPower") or 0
+	local zoneId = gate:GetAttribute("ZoneId")
+	local zone = zoneId and Config.Zones[zoneId]
+	local zoneName = if zone then `Zone {zoneId}: {zone.Name}` else "Nächste Zone"
+	local unlocked = power >= required
+
+	gate.CanCollide = not unlocked
+	gate.Color = if unlocked then UNLOCKED_COLOR else LOCKED_COLOR
+	gate.Transparency = if unlocked then 0.9 else 0.55
+
+	local label = gate:FindFirstChild("Info", true)
+	if label and label:IsA("TextLabel") then
+		label.Text = if unlocked
+			then `✔ {zoneName}\nFreigeschaltet`
+			else `🔒 {zoneName}\nBenötigt Power {required} (du: {power})`
+	end
+end
+
+local function refreshAll()
+	for _, gate in CollectionService:GetTagged(GATE_TAG) do
+		refreshGate(gate)
+	end
+end
+
+CollectionService:GetInstanceAddedSignal(GATE_TAG):Connect(refreshGate) -- auch für gestreamte Tore
+ClientState.Observe(refreshAll)
+refreshAll()
+]]></ProtectedString>
+						<bool name="Disabled">false</bool>
+						<Content name="LinkedSource"><null></null></Content>
+						<token name="RunContext">0</token>
+						<string name="ScriptGuid">{7BE3ED8B-87A7-4785-A413-0955093E85E9}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">ZoneGateController</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003f2</UniqueId>
+					</Properties>
+				</Item>
+			</Item>
+		</Item>
+		<Item class="StarterCharacterScripts" referent="RBX0E10AC92E2804886999664D59D632891">
+			<Properties>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">StarterCharacterScripts</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003f4</UniqueId>
+			</Properties>
+		</Item>
+	</Item>
+	<Item class="StarterPack" referent="RBXAF7C5AEEAA5646B8B6203BE41347B486">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">StarterPack</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000393</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="StarterGui" referent="RBXD2125827C9BB46BF9550227B3389FB55">
+		<Properties>
+			<token name="ClipsDescendantsSupportsRotation">0</token>
+			<bool name="ResetPlayerGuiOnSpawn">true</bool>
+			<token name="RtlTextSupport">0</token>
+			<token name="ScreenOrientation">2</token>
+			<bool name="ShowDevelopmentGui">true</bool>
+			<Ref name="StudioDefaultStyleSheet">null</Ref>
+			<Ref name="StudioInsertWidgetLayerCollectorAutoLinkStyleSheet">null</Ref>
+			<token name="VirtualCursorMode">0</token>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">StarterGui</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000394</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="LocalizationService" referent="RBXEAB8554FAED044839CD818E7BD3045B1">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">LocalizationService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000396</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="TeleportService" referent="RBX528AD75C73FA4F7E9441A764961BF40E">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">Teleport Service</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000039a</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="PhysicsService" referent="RBX560DE92295074AE6B25E51D375269C03">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">PhysicsService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000039c</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="InsertService" referent="RBX0DE8E22E47AB4B95AB1DDFA8C54DE32A">
+		<Properties>
+			<bool name="AllowInsertFreeModels">false</bool>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">InsertService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000039f</UniqueId>
+		</Properties>
+		<Item class="StringValue" referent="RBXC7A198A88CD54244B169559DA6938B16">
+			<Properties>
+				<string name="Value">{4BA05F29-E0A1-402C-9247-0E19A9619E43}</string>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">InsertionHash</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">66de96e73de3b3370b208d20000013b7</UniqueId>
+			</Properties>
+		</Item>
+	</Item>
+	<Item class="GamePassService" referent="RBXAF0F7E09A4D343E79C2E12CCFBC8FB4F">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">GamePassService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003a0</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="Debris" referent="RBXF0F88C413D9247BB91C4E5FE9BCC6D0C">
+		<Properties>
+			<int name="MaxItems">1000</int>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">Debris</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003a1</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="CookiesService" referent="RBXA01B64975F05485BAFCF763ED2D4689A">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">CookiesService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003a2</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="Selection" referent="RBX4AB7B5BE6E014B94B60578A9C5B51542">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">Selection</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003a3</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="VRService" referent="RBX5C8DF05874E04B81B6BBE7F825B92ED6">
+		<Properties>
+			<token name="AutomaticScaling">0</token>
+			<bool name="AvatarGestures">false</bool>
+			<token name="ControllerModels">1</token>
+			<bool name="FadeOutViewOnCollision">true</bool>
+			<token name="LaserPointer">1</token>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">VRService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003a7</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="ContextActionService" referent="RBXE5D0D8C1901142CA9B4935FE08919F96">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">ContextActionService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003a8</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="ScriptService" referent="RBXB9F25A3D680D49D2B27B24A43C50A09D">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">ScriptService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003a9</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="AssetService" referent="RBX11190765C71648FC9869FD8ADFCAA3B7">
+		<Properties>
+			<bool name="AllowInsertFreeAssets">false</bool>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">AssetService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003aa</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="TouchInputService" referent="RBX5E2ECAD059C34BC68780B390798FC44D">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">TouchInputService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003ac</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="AvatarSettings" referent="RBX996CD60D3A2441E2BDD0D68240CE2DA6">
+		<Properties>
+			<int name="RulesSchemaVersion">0</int>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">AvatarSettings</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003b2</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="Packages" referent="RBXB4BF58465A5C4789B1DE0E468C13056E">
+		<Properties>
+			<bool name="IsDehydrated">false</bool>
+			<bool name="OverridesRecalculated">false</bool>
+			<int name="ShellPackagesCount">0</int>
+			<int name="SkippedInstancesCount">0</int>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">Packages</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003b6</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="GuidRegistryService" referent="RBX23093CF414FA4BF4AE6876297053457A">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">GuidRegistryService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003b7</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="ServiceVisibilityService" referent="RBX6991CD26964446D99FBFF3E042462686">
+		<Properties>
+			<BinaryString name="HiddenServices">AAAAAA==</BinaryString>
+			<BinaryString name="VisibleServices">AAAAAA==</BinaryString>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">ServiceVisibilityService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003c0</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="LuaWebService" referent="RBX8EA0BED24F194AFAB20895314381B6CF">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">LuaWebService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003d3</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="ProcessInstancePhysicsService" referent="RBXCB7881B94B95449A9892DAE87BF2BAD3">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">ProcessInstancePhysicsService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003d4</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="ReplicatedStorage" referent="RBX1">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">ReplicatedStorage</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003d5</UniqueId>
+		</Properties>
+		<Item class="Folder" referent="RBX2">
+			<Properties>
+				<Content name="ExplorerIconContent">
+					<null></null>
+				</Content>
+				<Color3 name="IconTint">
+					<R>0</R>
+					<G>0</G>
+					<B>0</B>
+				</Color3>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">Shared</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003df</UniqueId>
+			</Properties>
+			<Item class="ModuleScript" referent="RBX3">
+				<Properties>
+					<Content name="LinkedSource"><null></null></Content>
+					<ProtectedString name="Source"><![CDATA[-- Config (ModuleScript) · ReplicatedStorage/Shared/Config
+-- Alle Spielwerte an einem Ort: Erze, Zonen, Spitzhacken, Upgrades, Verarbeitung.
+-- Server UND Client nutzen dieses Modul → Preise/Stats im UI stimmen immer mit der Server-Logik überein.
+-- Balancing änderst du nur hier.
+
+local rgb = Color3.fromRGB
+
+local Config = {}
+
+Config.Player = {
+	BaseWalkSpeed = 16,
+	BaseBackpackCapacity = 20, -- Erze, die man ohne Upgrade tragen kann
+	MaxMineDistance = 14, -- max. Abstand (Studs) zwischen Spieler und Erz
+	MinMineCooldown = 0.12, -- schnellster möglicher Schlag (Sekunden)
+}
+
+Config.Mining = {
+	NodeTag = "OreNode", -- Tag aller abbaubaren Vorkommen (setzt der Server)
+	SpawnTag = "OreSpawn", -- Tag für Spawnpunkte (Attribut ZoneId = Zone)
+	GateTag = "ZoneGate", -- Tag für Zonen-Sperren (Attribut RequiredPower)
+	HealthResetTime = 12, -- Sekunden ohne Treffer → angeschlagenes Erz heilt sich wieder
+}
+
+-- Seltenheitsstufen (Anzeige über den Erzen)
+Config.Rarities = {
+	Common = { DisplayName = "Gewöhnlich", Color = rgb(190, 190, 195) },
+	Uncommon = { DisplayName = "Ungewöhnlich", Color = rgb(90, 220, 110) },
+	Rare = { DisplayName = "Selten", Color = rgb(70, 150, 255) },
+	Epic = { DisplayName = "Episch", Color = rgb(190, 90, 255) },
+	Legendary = { DisplayName = "Legendär", Color = rgb(255, 170, 30) },
+}
+
+-- Hardness  = benötigte Power, um das Erz überhaupt abbauen zu können
+-- MaxHealth = Treffer-HP (jeder Schlag macht "Power" Schaden)
+-- Value     = Geld pro Erz nach Säure + Raffinerie (wird als Preis über dem Erz angezeigt)
+-- Rarity    = Schlüssel aus Config.Rarities
+-- Style     = "Rock" (Brocken mit farbigen Adern) oder "Crystal" (leuchtende Kristalle)
+Config.Ores = {
+	Stein = { DisplayName = "Stein", Rarity = "Common", Hardness = 1, MaxHealth = 3, Value = 2, RespawnTime = 6, Style = "Rock", NoVeins = true, Color = rgb(125, 122, 120) },
+	Kupfer = { DisplayName = "Kupfer", Rarity = "Common", Hardness = 1, MaxHealth = 5, Value = 5, RespawnTime = 8, Style = "Rock", Color = rgb(205, 120, 65) },
+	Quarz = { DisplayName = "Quarz", Rarity = "Uncommon", Hardness = 2, MaxHealth = 8, Value = 10, RespawnTime = 10, Style = "Crystal", Color = rgb(215, 235, 255) },
+	Eisen = { DisplayName = "Eisen", Rarity = "Uncommon", Hardness = 3, MaxHealth = 14, Value = 22, RespawnTime = 12, Style = "Rock", Color = rgb(190, 180, 170) },
+	Amethyst = { DisplayName = "Amethyst", Rarity = "Rare", Hardness = 4, MaxHealth = 20, Value = 40, RespawnTime = 14, Style = "Crystal", Color = rgb(165, 90, 255) },
+	Gold = { DisplayName = "Gold", Rarity = "Rare", Hardness = 6, MaxHealth = 35, Value = 85, RespawnTime = 16, Style = "Rock", Color = rgb(255, 200, 40) },
+	Smaragd = { DisplayName = "Smaragd", Rarity = "Epic", Hardness = 8, MaxHealth = 50, Value = 150, RespawnTime = 18, Style = "Crystal", Color = rgb(40, 225, 120) },
+	Rubin = { DisplayName = "Rubin", Rarity = "Epic", Hardness = 11, MaxHealth = 80, Value = 300, RespawnTime = 22, Style = "Crystal", Color = rgb(245, 40, 75) },
+	Diamant = { DisplayName = "Diamant", Rarity = "Legendary", Hardness = 14, MaxHealth = 120, Value = 600, RespawnTime = 26, Style = "Crystal", Color = rgb(90, 230, 255) },
+}
+
+-- Index = ZoneId. RequiredPower = Power, die man fürs Tor zur Zone braucht. Ores = Spawn-Gewichtung.
+-- (Der MapBuilder baut genau 4 Räume – für mehr Zonen dort CHAMBERS erweitern.)
+Config.Zones = {
+	{ Name = "Einstiegshöhle", RequiredPower = 0, LightColor = rgb(255, 170, 90), Ores = { Stein = 50, Kupfer = 35, Quarz = 15 } },
+	{ Name = "Kristallgrotte", RequiredPower = 3, LightColor = rgb(175, 115, 255), Ores = { Kupfer = 15, Eisen = 50, Amethyst = 35 } },
+	{ Name = "Goldader-Schlucht", RequiredPower = 6, LightColor = rgb(120, 255, 170), Ores = { Eisen = 20, Gold = 50, Smaragd = 30 } },
+	{ Name = "Glutkern", RequiredPower = 11, LightColor = rgb(255, 90, 40), Ores = { Gold = 20, Rubin = 50, Diamant = 30 } },
+}
+
+-- Reihenfolge = Kaufreihenfolge (man muss die vorherige besitzen). Cooldown = Sekunden pro Schlag.
+Config.Pickaxes = {
+	{ Id = "Holzhacke", DisplayName = "Holzspitzhacke", Price = 0, Power = 1, Cooldown = 0.6, Color = rgb(150, 110, 70), Material = Enum.Material.Wood },
+	{ Id = "Steinhacke", DisplayName = "Steinspitzhacke", Price = 150, Power = 2, Cooldown = 0.55, Color = rgb(130, 130, 135), Material = Enum.Material.Slate },
+	{ Id = "Eisenhacke", DisplayName = "Eisenspitzhacke", Price = 900, Power = 4, Cooldown = 0.5, Color = rgb(200, 200, 210), Material = Enum.Material.Metal },
+	{ Id = "Goldhacke", DisplayName = "Goldspitzhacke", Price = 4000, Power = 7, Cooldown = 0.45, Color = rgb(255, 200, 40), Material = Enum.Material.Metal },
+	{ Id = "Kristallhacke", DisplayName = "Kristallspitzhacke", Price = 15000, Power = 11, Cooldown = 0.4, Color = rgb(175, 110, 255), Material = Enum.Material.Neon },
+	{ Id = "Diamanthacke", DisplayName = "Diamantspitzhacke", Price = 60000, Power = 16, Cooldown = 0.35, Color = rgb(90, 230, 255), Material = Enum.Material.Neon },
+}
+
+-- Preis für das nächste Level = BaseCost * CostGrowth ^ aktuellesLevel
+Config.Upgrades = {
+	Speed = { DisplayName = "Schnelligkeit", Description = "+1,5 Laufgeschwindigkeit", MaxLevel = 10, BaseCost = 50, CostGrowth = 1.6, PerLevel = 1.5 },
+	MiningSpeed = { DisplayName = "Abbauspeed", Description = "-7 % Zeit pro Schlag", MaxLevel = 10, BaseCost = 75, CostGrowth = 1.65, PerLevel = 0.07 },
+	Strength = { DisplayName = "Stärke", Description = "+1 Power (Schaden & Härte)", MaxLevel = 15, BaseCost = 100, CostGrowth = 1.55, PerLevel = 1 },
+	Backpack = { DisplayName = "Rucksack", Description = "+10 Erz-Kapazität", MaxLevel = 10, BaseCost = 60, CostGrowth = 1.7, PerLevel = 10 },
+}
+Config.UpgradeOrder = { "Speed", "MiningSpeed", "Strength", "Backpack" }
+
+Config.Processing = {
+	AcidBaseTime = 3, -- Sekunden pro Ladung im Säurekanister …
+	AcidTimePerOre = 0.15, -- … plus Zeit pro Erz
+	AcidMaxTime = 12,
+	TransferTime = 1.5, -- Flug der Erzlösung durchs Rohr
+	RefineTime = 4, -- Raffinerie-Dauer pro Ladung
+	PayoutMultiplier = 1, -- z. B. 1.5 für ein späteres "Raffinerie-Upgrade"
+	MaxBatchesPerPlayer = 5, -- max. Ladungen pro Spieler gleichzeitig in der Kette
+	PromptDistance = 10,
+}
+
+Config.Server = {
+	MaxPlayers = 8, -- Info: die echte Servergröße stellst du in den Game Settings ein (Places → Max Players)
+}
+
+-- Verkaufspreis eines Erzes (inkl. Raffinerie-Multiplikator)
+function Config.GetOrePrice(oreId: string): number
+	local ore = Config.Ores[oreId]
+	return if ore then math.floor(ore.Value * Config.Processing.PayoutMultiplier) else 0
+end
+
+Config.Shop = { Range = 18 } -- so nah muss man am Shop stehen (Server-Check)
+
+Config.DataStore = { Name = "HoehlenMiner_PlayerData_v1", AutosaveInterval = 120 }
+
+-- ── Hilfsfunktionen ─────────────────────────────────────────────
+
+local pickaxesById = {}
+for index, pickaxe in Config.Pickaxes do
+	pickaxe.Index = index
+	pickaxesById[pickaxe.Id] = pickaxe
+end
+
+function Config.GetPickaxe(pickaxeId: string)
+	return pickaxesById[pickaxeId]
+end
+
+-- Preis des nächsten Levels oder nil, wenn das Maximum erreicht ist
+function Config.GetUpgradeCost(upgradeId: string, currentLevel: number): number?
+	local upgrade = Config.Upgrades[upgradeId]
+	if not upgrade or currentLevel >= upgrade.MaxLevel then
+		return nil
+	end
+	return math.floor(upgrade.BaseCost * upgrade.CostGrowth ^ currentLevel)
+end
+
+-- Berechnet die echten Spielwerte aus Spitzhacke + Upgrade-Levels
+function Config.GetDerivedStats(pickaxeId: string, upgrades: { [string]: number })
+	local pickaxe = pickaxesById[pickaxeId] or Config.Pickaxes[1]
+	local u = Config.Upgrades
+	return {
+		Power = pickaxe.Power + (upgrades.Strength or 0) * u.Strength.PerLevel,
+		Cooldown = math.max(Config.Player.MinMineCooldown, pickaxe.Cooldown * (1 - u.MiningSpeed.PerLevel) ^ (upgrades.MiningSpeed or 0)),
+		WalkSpeed = Config.Player.BaseWalkSpeed + (upgrades.Speed or 0) * u.Speed.PerLevel,
+		Capacity = Config.Player.BaseBackpackCapacity + (upgrades.Backpack or 0) * u.Backpack.PerLevel,
+	}
+end
+
+function Config.FormatNumber(value: number): string
+	local n = math.floor(value)
+	local abs = math.abs(n)
+	if abs >= 1e9 then
+		return string.format("%.2fB", n / 1e9)
+	elseif abs >= 1e6 then
+		return string.format("%.2fM", n / 1e6)
+	elseif abs >= 1e4 then
+		return string.format("%.1fK", n / 1e3)
+	end
+	return tostring(n)
+end
+
+function Config.FormatCash(value: number): string
+	return "$" .. Config.FormatNumber(value)
+end
+
+return Config
+]]></ProtectedString>
+					<string name="ScriptGuid">{3AA37B4D-D796-4528-A9C6-F328A22EB6CC}</string>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">Config</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e0</UniqueId>
+				</Properties>
+			</Item>
+			<Item class="ModuleScript" referent="RBX4">
+				<Properties>
+					<Content name="LinkedSource"><null></null></Content>
+					<ProtectedString name="Source"><![CDATA[-- Create (ModuleScript) · ReplicatedStorage/Shared/Create
+-- Kleiner Helfer, um Instanzen kompakt zu bauen (Server & Client).
+--   Create("Part", { Size = Vector3.new(4, 1, 4), Anchored = true, Parent = workspace })
+-- Sonder-Schlüssel: Attributes = { Name = Wert }, Tags = { "Tag" }
+-- Kinder als Array im 3. Parameter. Parent wird immer zuletzt gesetzt (schneller & sicherer).
+
+return function(className: string, props: { [string]: any }?, children: { Instance }?): any
+	local instance: any = Instance.new(className)
+	local parent = nil
+	if props then
+		for key, value in props do
+			if key == "Parent" then
+				parent = value
+			elseif key == "Attributes" then
+				for name, attributeValue in value do
+					instance:SetAttribute(name, attributeValue)
+				end
+			elseif key == "Tags" then
+				for _, tag in value do
+					instance:AddTag(tag)
+				end
+			else
+				instance[key] = value
+			end
+		end
+	end
+	if children then
+		for _, child in children do
+			child.Parent = instance
+		end
+	end
+	if parent then
+		instance.Parent = parent
+	end
+	return instance
+end
+]]></ProtectedString>
+					<string name="ScriptGuid">{30413080-2392-468B-80C0-BE3BB55E2AC6}</string>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">Create</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e1</UniqueId>
+				</Properties>
+			</Item>
+			<Item class="ModuleScript" referent="RBX5">
+				<Properties>
+					<Content name="LinkedSource"><null></null></Content>
+					<ProtectedString name="Source"><![CDATA[-- Remotes (ModuleScript) · ReplicatedStorage/Shared/Remotes
+-- Zentrale Liste aller RemoteEvents/RemoteFunctions.
+-- Server: legt sie in ReplicatedStorage.Remotes an. Client: wartet, bis sie da sind.
+-- Neue Remotes einfach in DEFINITIONS eintragen.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local DEFINITIONS = {
+	-- Client → Server
+	MineRequest = "RemoteEvent", -- (node) Erz anschlagen
+	GetData = "RemoteFunction", -- () → Spieler-Snapshot
+	BuyPickaxe = "RemoteFunction", -- (pickaxeId) → success, message
+	EquipPickaxe = "RemoteFunction", -- (pickaxeId) → success, message
+	BuyUpgrade = "RemoteFunction", -- (upgradeId) → success, message
+	-- Server → Client
+	DataUpdated = "RemoteEvent", -- (snapshot) neue Spielerdaten
+	Notify = "RemoteEvent", -- (text, kind) Hinweis einblenden
+}
+
+local Remotes = {}
+
+if RunService:IsServer() then
+	local folder = ReplicatedStorage:FindFirstChild("Remotes")
+	if not folder then
+		folder = Instance.new("Folder")
+		folder.Name = "Remotes"
+		folder.Parent = ReplicatedStorage
+	end
+	for name, className in DEFINITIONS do
+		local remote = folder:FindFirstChild(name)
+		if not remote then
+			remote = Instance.new(className)
+			remote.Name = name
+			remote.Parent = folder
+		end
+		Remotes[name] = remote
+	end
+else
+	local folder = ReplicatedStorage:WaitForChild("Remotes")
+	for name in DEFINITIONS do
+		Remotes[name] = folder:WaitForChild(name)
+	end
+end
+
+return Remotes
+]]></ProtectedString>
+					<string name="ScriptGuid">{4926038D-0CF9-401C-A6D4-2CADC65119F9}</string>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">Remotes</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e2</UniqueId>
+				</Properties>
+			</Item>
+		</Item>
+	</Item>
+	<Item class="ServerScriptService" referent="RBX6">
+		<Properties>
+			<bool name="LoadStringEnabled">false</bool>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">ServerScriptService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003d6</UniqueId>
+		</Properties>
+		<Item class="Folder" referent="RBX7">
+			<Properties>
+				<Content name="ExplorerIconContent">
+					<null></null>
+				</Content>
+				<Color3 name="IconTint">
+					<R>0</R>
+					<G>0</G>
+					<B>0</B>
+				</Color3>
+				<BinaryString name="AttributesSerialize"></BinaryString>
+				<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+				<bool name="DefinesCapabilities">false</bool>
+				<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+				<string name="Name">Server</string>
+				<BinaryString name="SerializedOverrides"></BinaryString>
+				<int64 name="SourceAssetId">-1</int64>
+				<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+				<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e3</UniqueId>
+			</Properties>
+			<Item class="Folder" referent="RBX8">
+				<Properties>
+					<Content name="ExplorerIconContent">
+						<null></null>
+					</Content>
+					<Color3 name="IconTint">
+						<R>0</R>
+						<G>0</G>
+						<B>0</B>
+					</Color3>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">Services</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e4</UniqueId>
+				</Properties>
+				<Item class="ModuleScript" referent="RBX9">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[-- MiningService (ModuleScript) · ServerScriptService/Server/Services
+-- Spawnt Erz-Vorkommen an Spawnpunkten (Tag "OreSpawn"), prüft jede Abbau-Anfrage
+-- (Distanz, Werkzeug, Cooldown, Härte, Rucksack), verteilt Schaden und respawnt abgebaute Erze.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CollectionService = game:GetService("CollectionService")
+local Debris = game:GetService("Debris")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Create = require(Shared:WaitForChild("Create"))
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+
+local MiningService = {}
+
+local NODE_TAG = Config.Mining.NodeTag
+local SPAWN_TAG = Config.Mining.SpawnTag
+local ROCK_COLOR = Color3.fromRGB(78, 74, 72)
+
+local rng = Random.new()
+local nodeSpawnPoints: { [Instance]: BasePart } = {} -- Erz → Spawnpunkt (für Respawn)
+local lastHitTime: { [Player]: number } = {}
+local lastWarningTime: { [Player]: number } = {}
+
+-- Gewichtete Zufallsauswahl aus der Erz-Tabelle der Zone
+local function pickOre(zoneId: number): string
+	local zone = Config.Zones[zoneId] or Config.Zones[1]
+	local total = 0
+	for _, weight in zone.Ores do
+		total += weight
+	end
+	local roll = rng:NextNumber() * total
+	local fallback = "Stein"
+	for oreId, weight in zone.Ores do
+		fallback = oreId
+		roll -= weight
+		if roll <= 0 then
+			return oreId
+		end
+	end
+	return fallback
+end
+
+-- Hinweis an den Spieler, max. alle 1,5 s (kein Spam beim Dauerklicken)
+local function warnPlayer(player: Player, message: string)
+	local now = os.clock()
+	if now - (lastWarningTime[player] or 0) < 1.5 then
+		return
+	end
+	lastWarningTime[player] = now
+	Remotes.Notify:FireClient(player, message, "Error")
+end
+
+-- ── Aussehen eines Vorkommens ───────────────────────────────────
+
+-- Anzeige über dem Erz: Name · Preis + Seltenheit · Härte · HP-Balken
+local function createHealthBar(base: BasePart, oreId: string, ore)
+	local rarity = Config.Rarities[ore.Rarity] or Config.Rarities.Common
+	local priceText = Config.FormatCash(Config.GetOrePrice(oreId))
+	Create("BillboardGui", {
+		Name = "HealthBar",
+		Size = UDim2.fromOffset(190, 66),
+		StudsOffsetWorldSpace = Vector3.new(0, 4.5, 0),
+		MaxDistance = 40,
+		LightInfluence = 0,
+		Parent = base,
+	}, {
+		Create("TextLabel", {
+			Name = "Label",
+			BackgroundTransparency = 1,
+			Size = UDim2.new(1, 0, 0, 18),
+			Font = Enum.Font.GothamBlack,
+			TextSize = 16,
+			TextColor3 = rarity.Color,
+			TextStrokeTransparency = 0.2,
+			Text = ore.DisplayName,
+		}),
+		Create("TextLabel", {
+			Name = "PriceRarity",
+			Position = UDim2.fromOffset(0, 18),
+			BackgroundTransparency = 1,
+			Size = UDim2.new(1, 0, 0, 16),
+			Font = Enum.Font.GothamBold,
+			TextSize = 14,
+			TextColor3 = Color3.new(1, 1, 1),
+			TextStrokeTransparency = 0.2,
+			RichText = true,
+			Text = `<font color="#FFCD3C">{priceText}</font> · <font color="#{rarity.Color:ToHex()}">★ {rarity.DisplayName}</font>`,
+		}),
+		Create("TextLabel", {
+			Name = "Hardness",
+			Position = UDim2.fromOffset(0, 34),
+			BackgroundTransparency = 1,
+			Size = UDim2.new(1, 0, 0, 14),
+			Font = Enum.Font.Gotham,
+			TextSize = 12,
+			TextColor3 = Color3.fromRGB(210, 210, 215),
+			TextStrokeTransparency = 0.3,
+			Text = `Härte {ore.Hardness}`,
+		}),
+		Create("Frame", {
+			Name = "Back",
+			Position = UDim2.fromOffset(35, 52),
+			Size = UDim2.new(1, -70, 0, 9),
+			BackgroundColor3 = Color3.fromRGB(25, 25, 30),
+			BorderSizePixel = 0,
+		}, {
+			Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
+			Create("Frame", {
+				Name = "Fill",
+				Size = UDim2.fromScale(1, 1),
+				BackgroundColor3 = ore.Color,
+				BorderSizePixel = 0,
+			}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) }),
+		}),
+	})
+end
+
+local function updateHealthBar(node: Model)
+	local base = node.PrimaryPart
+	local bar = base and base:FindFirstChild("HealthBar")
+	local fill = bar and bar:FindFirstChild("Back") and bar.Back:FindFirstChild("Fill")
+	if fill then
+		local ratio = (node:GetAttribute("Health") or 0) / (node:GetAttribute("MaxHealth") or 1)
+		fill.Size = UDim2.fromScale(math.clamp(ratio, 0, 1), 1)
+	end
+end
+
+local function buildNode(oreId: string, ore, floorCFrame: CFrame): Model
+	local model = Create("Model", { Name = oreId })
+	local isCrystal = ore.Style == "Crystal"
+	local baseSize = if isCrystal then Vector3.new(3.2, 1.6, 3.2) else Vector3.new(3.8, 3.2, 3.8)
+	local tilt = CFrame.Angles(rng:NextNumber(-0.2, 0.2), rng:NextNumber(0, math.pi * 2), rng:NextNumber(-0.2, 0.2))
+
+	local base = Create("Part", {
+		Name = "Base",
+		Size = baseSize,
+		CFrame = floorCFrame * CFrame.new(0, baseSize.Y / 2 - 0.3, 0) * tilt,
+		Color = if ore.NoVeins then ore.Color else ROCK_COLOR,
+		Material = Enum.Material.Slate,
+		Anchored = true,
+		Parent = model,
+	})
+
+	if isCrystal then
+		-- Kristallgruppe: ein großer Kristall in der Mitte, mehrere schräge drumherum
+		local count = rng:NextInteger(3, 5)
+		for i = 1, count do
+			local height = if i == 1 then rng:NextNumber(3.6, 4.6) else rng:NextNumber(2, 3.4)
+			local lean = if i == 1 then 0 else rng:NextNumber(0.3, 0.6)
+			Create("Part", {
+				Name = "Crystal",
+				Size = Vector3.new(0.9, height, 0.9),
+				CFrame = base.CFrame
+					* CFrame.new(0, baseSize.Y / 2 - 0.2, 0)
+					* CFrame.Angles(0, (i / count) * math.pi * 2, 0)
+					* CFrame.Angles(lean, 0, 0)
+					* CFrame.new(0, height / 2, 0)
+					* CFrame.Angles(0, math.rad(45), 0),
+				Color = ore.Color,
+				Material = Enum.Material.Neon,
+				Transparency = 0.1,
+				Anchored = true,
+				CanCollide = false,
+				Parent = model,
+			})
+		end
+		Create("PointLight", { Color = ore.Color, Range = 12, Brightness = 1.4, Parent = base })
+	elseif not ore.NoVeins then
+		-- Gesteinsbrocken mit farbigen Erz-Adern
+		for _ = 1, 5 do
+			local direction = rng:NextUnitVector()
+			direction = Vector3.new(direction.X, math.abs(direction.Y) * 0.7, direction.Z).Unit
+			Create("Part", {
+				Name = "Vein",
+				Size = Vector3.one * rng:NextNumber(0.8, 1.3),
+				CFrame = CFrame.new(base.Position + direction * (baseSize.X / 2 - 0.25))
+					* CFrame.Angles(rng:NextNumber(0, 3), rng:NextNumber(0, 3), 0),
+				Color = ore.Color,
+				Material = Enum.Material.Metal,
+				Reflectance = 0.15,
+				Anchored = true,
+				CanCollide = false,
+				Parent = model,
+			})
+		end
+	end
+
+	model.PrimaryPart = base
+	model:SetAttribute("OreId", oreId)
+	model:SetAttribute("Health", ore.MaxHealth)
+	model:SetAttribute("MaxHealth", ore.MaxHealth)
+	createHealthBar(base, oreId, ore)
+	return model
+end
+
+-- ── Spawnen & Abbauen ───────────────────────────────────────────
+
+-- Erze landen im Zonen-Ordner: Zone/OreSpawns/Spawnpunkt → Zone/Ores
+local function getOreFolder(spawnPoint: BasePart): Instance
+	local container = spawnPoint.Parent and spawnPoint.Parent.Parent
+	if not container or not container:IsDescendantOf(workspace) then
+		container = workspace
+	end
+	local folder = container:FindFirstChild("Ores")
+	if not folder then
+		folder = Create("Folder", { Name = "Ores", Parent = container })
+	end
+	return folder
+end
+
+local function spawnNode(spawnPoint: Instance)
+	if not spawnPoint:IsA("BasePart") or not spawnPoint:IsDescendantOf(workspace) then
+		return
+	end
+	local zoneId = spawnPoint:GetAttribute("ZoneId") or 1
+	local oreId = pickOre(zoneId)
+	local ore = Config.Ores[oreId]
+	local floorCFrame = spawnPoint.CFrame * CFrame.new(0, -spawnPoint.Size.Y / 2, 0)
+	local node = buildNode(oreId, ore, floorCFrame)
+	node:SetAttribute("ZoneId", zoneId)
+	nodeSpawnPoints[node] = spawnPoint
+	node.Parent = getOreFolder(spawnPoint)
+	node:AddTag(NODE_TAG)
+end
+
+local function playBurst(position: Vector3, color: Color3)
+	local anchor = Create("Part", {
+		Size = Vector3.one,
+		Position = position,
+		Transparency = 1,
+		Anchored = true,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		Parent = workspace,
+	})
+	local emitter = Create("ParticleEmitter", {
+		Color = ColorSequence.new(color),
+		LightEmission = 0.6,
+		Size = NumberSequence.new(0.6, 0),
+		Speed = NumberRange.new(8, 16),
+		SpreadAngle = Vector2.new(180, 180),
+		Lifetime = NumberRange.new(0.4, 0.8),
+		Acceleration = Vector3.new(0, -30, 0),
+		Rate = 0,
+		Parent = anchor,
+	})
+	emitter:Emit(25)
+	Debris:AddItem(anchor, 1.5)
+end
+
+local function breakNode(node: Model, player: Player)
+	local oreId = node:GetAttribute("OreId")
+	local ore = Config.Ores[oreId]
+	local spawnPoint = nodeSpawnPoints[node]
+	nodeSpawnPoints[node] = nil
+	local position = node:GetPivot().Position
+	node:Destroy()
+	playBurst(position, ore.Color)
+
+	if PlayerDataService.AddOre(player, oreId, 1) then
+		Remotes.Notify:FireClient(player, `+1 {ore.DisplayName} ({Config.FormatCash(Config.GetOrePrice(oreId))})`, "Pickup")
+	end
+	if spawnPoint then
+		task.delay(ore.RespawnTime, spawnNode, spawnPoint)
+	end
+end
+
+local function onMineRequest(player: Player, node: any)
+	-- 1) Dem Client nie vertrauen: Typ, Tag und Existenz prüfen
+	if typeof(node) ~= "Instance" or not node:HasTag(NODE_TAG) or not node:IsDescendantOf(workspace) then
+		return
+	end
+	local data = PlayerDataService.GetData(player)
+	local ore = Config.Ores[node:GetAttribute("OreId")]
+	if not data or not ore then
+		return
+	end
+
+	-- 2) Charakter lebt, hält eine Spitzhacke und steht nah genug
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local tool = character and character:FindFirstChildOfClass("Tool")
+	if not humanoid or humanoid.Health <= 0 or not root or not tool or not tool:GetAttribute("IsPickaxe") then
+		return
+	end
+	if (root.Position - node:GetPivot().Position).Magnitude > Config.Player.MaxMineDistance then
+		return
+	end
+
+	-- 3) Abbauspeed: Cooldown (15 % Toleranz für Netzwerk-Schwankungen)
+	local stats = Config.GetDerivedStats(data.Pickaxe, data.Upgrades)
+	local now = os.clock()
+	if now - (lastHitTime[player] or 0) < stats.Cooldown * 0.85 then
+		return
+	end
+	lastHitTime[player] = now
+
+	-- 4) Härte (Power) & Rucksack
+	if stats.Power < ore.Hardness then
+		warnPlayer(player, `{ore.DisplayName} ist zu hart! Benötigt Power {ore.Hardness} (du hast {stats.Power}).`)
+		return
+	end
+	if PlayerDataService.GetOreCount(player) >= stats.Capacity then
+		warnPlayer(player, "Rucksack voll! Bring deine Erze zum Säurekanister in der Base.")
+		return
+	end
+
+	-- 5) Schaden = Power
+	local health = (node:GetAttribute("Health") or ore.MaxHealth) - stats.Power
+	node:SetAttribute("LastHit", now)
+	if health <= 0 then
+		breakNode(node, player)
+	else
+		node:SetAttribute("Health", health)
+		updateHealthBar(node)
+	end
+end
+
+-- Angeschlagene Erze heilen sich, wenn länger niemand drauf haut
+local function runRegeneration()
+	while true do
+		task.wait(2)
+		local now = os.clock()
+		for _, node in CollectionService:GetTagged(NODE_TAG) do
+			local health, maxHealth = node:GetAttribute("Health"), node:GetAttribute("MaxHealth")
+			local lastHit = node:GetAttribute("LastHit")
+			if health and maxHealth and lastHit and health < maxHealth and now - lastHit > Config.Mining.HealthResetTime then
+				node:SetAttribute("Health", maxHealth)
+				updateHealthBar(node)
+			end
+		end
+	end
+end
+
+function MiningService.Init()
+	for _, spawnPoint in CollectionService:GetTagged(SPAWN_TAG) do
+		spawnNode(spawnPoint)
+	end
+	-- Auch Spawnpunkte, die später hinzukommen (z. B. per Skript), bekommen ein Erz
+	CollectionService:GetInstanceAddedSignal(SPAWN_TAG):Connect(spawnNode)
+
+	Remotes.MineRequest.OnServerEvent:Connect(onMineRequest)
+	Players.PlayerRemoving:Connect(function(player)
+		lastHitTime[player] = nil
+		lastWarningTime[player] = nil
+	end)
+	task.spawn(runRegeneration)
+end
+
+return MiningService
+]]></ProtectedString>
+						<string name="ScriptGuid">{9595AE66-C90C-45F0-B6F2-0293EEA7E4BA}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">MiningService</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e5</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX10">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[-- PlayerDataService (ModuleScript) · ServerScriptService/Server/Services
+-- Lädt & speichert Spielerdaten (DataStore), erstellt die leaderstats und schickt dem Client jede Änderung.
+-- Andere Services ändern Daten NUR über die Funktionen hier → leaderstats & UI bleiben automatisch synchron.
+
+local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Create = require(Shared:WaitForChild("Create"))
+
+local PlayerDataService = {}
+
+type Profile = {
+	Data: any,
+	CanSave: boolean, -- false, wenn das Laden fehlschlug (dann nie speichern → kein Überschreiben)
+	Leaderstats: { Cash: IntValue, Ores: IntValue, Pickaxe: StringValue },
+}
+
+local profiles: { [Player]: Profile } = {}
+local loadedCallbacks = {}
+local store = nil -- DataStore oder nil (z. B. unveröffentlichter Place)
+
+-- ── Hilfsfunktionen ─────────────────────────────────────────────
+
+local function deepCopy(value)
+	if type(value) ~= "table" then
+		return value
+	end
+	local copy = {}
+	for key, child in value do
+		copy[key] = deepCopy(child)
+	end
+	return copy
+end
+
+local function getDefaultData()
+	local starter = Config.Pickaxes[1].Id
+	return {
+		Cash = 0,
+		Pickaxe = starter, -- aktuell ausgerüstete Spitzhacke
+		OwnedPickaxes = { [starter] = true },
+		Upgrades = { Speed = 0, MiningSpeed = 0, Strength = 0, Backpack = 0 },
+		Ores = {}, -- getragene Erze: { [OreId] = Anzahl }
+		Stats = { TotalMined = 0, TotalEarned = 0 },
+	}
+end
+
+-- Ergänzt fehlende Felder (neue Features → alte Spielstände bleiben kompatibel)
+local function reconcile(data, template)
+	for key, value in template do
+		if data[key] == nil then
+			data[key] = deepCopy(value)
+		elseif type(value) == "table" and type(data[key]) == "table" then
+			reconcile(data[key], value)
+		end
+	end
+end
+
+local function countOres(data): number
+	local total = 0
+	for _, amount in data.Ores do
+		total += amount
+	end
+	return total
+end
+
+local function getKey(player: Player): string
+	return "Player_" .. player.UserId
+end
+
+-- ── Laden & Speichern ───────────────────────────────────────────
+
+local function loadData(player: Player)
+	if not store then
+		return getDefaultData(), false
+	end
+	-- In Studio nur 1 Versuch (sonst wartest du bei deaktiviertem API-Zugriff unnötig lange)
+	local attempts = if RunService:IsStudio() then 1 else 3
+	for attempt = 1, attempts do
+		local ok, result = pcall(function()
+			return store:GetAsync(getKey(player))
+		end)
+		if ok then
+			local data = if type(result) == "table" then result else getDefaultData()
+			reconcile(data, getDefaultData())
+			return data, true
+		end
+		warn(`[PlayerData] Laden fehlgeschlagen ({attempt}/{attempts}) für {player.Name}: {result}`)
+		if attempt < attempts then
+			task.wait(attempt * 2)
+		end
+	end
+	return getDefaultData(), false
+end
+
+local function saveData(player: Player)
+	local profile = profiles[player]
+	if not profile or not profile.CanSave or not store then
+		return
+	end
+	local ok, err = pcall(function()
+		store:UpdateAsync(getKey(player), function()
+			return profile.Data
+		end)
+	end)
+	if not ok then
+		warn(`[PlayerData] Speichern fehlgeschlagen für {player.Name}: {err}`)
+	end
+end
+
+-- ── Sync (leaderstats + Client) ─────────────────────────────────
+
+local function buildSnapshot(data)
+	local snapshot = deepCopy(data)
+	snapshot.Derived = Config.GetDerivedStats(data.Pickaxe, data.Upgrades)
+	snapshot.OreCount = countOres(data)
+	return snapshot
+end
+
+local function createLeaderstats(player: Player)
+	local folder = Create("Folder", { Name = "leaderstats" })
+	local stats = {
+		Cash = Create("IntValue", { Name = "Geld", Parent = folder }),
+		Ores = Create("IntValue", { Name = "Erze", Parent = folder }),
+		Pickaxe = Create("StringValue", { Name = "Spitzhacke", Parent = folder }),
+	}
+	folder.Parent = player
+	return stats
+end
+
+-- Nach JEDER Datenänderung aufrufen: aktualisiert leaderstats und schickt den Stand an den Client
+function PlayerDataService.Sync(player: Player)
+	local profile = profiles[player]
+	if not profile then
+		return
+	end
+	local data = profile.Data
+	local pickaxe = Config.GetPickaxe(data.Pickaxe)
+	profile.Leaderstats.Cash.Value = data.Cash
+	profile.Leaderstats.Ores.Value = countOres(data)
+	profile.Leaderstats.Pickaxe.Value = if pickaxe then pickaxe.DisplayName else data.Pickaxe
+	Remotes.DataUpdated:FireClient(player, buildSnapshot(data))
+end
+
+-- ── Öffentliche API ─────────────────────────────────────────────
+
+function PlayerDataService.GetData(player: Player)
+	local profile = profiles[player]
+	return profile and profile.Data
+end
+
+function PlayerDataService.GetDerivedStats(player: Player)
+	local data = PlayerDataService.GetData(player)
+	return data and Config.GetDerivedStats(data.Pickaxe, data.Upgrades)
+end
+
+function PlayerDataService.GetOreCount(player: Player): number
+	local data = PlayerDataService.GetData(player)
+	return if data then countOres(data) else 0
+end
+
+function PlayerDataService.AddCash(player: Player, amount: number)
+	local data = PlayerDataService.GetData(player)
+	if not data then
+		return
+	end
+	data.Cash += amount
+	if amount > 0 then
+		data.Stats.TotalEarned += amount
+	end
+	PlayerDataService.Sync(player)
+end
+
+-- Zieht Geld ab, wenn genug da ist. Gibt true/false zurück.
+function PlayerDataService.SpendCash(player: Player, amount: number): boolean
+	local data = PlayerDataService.GetData(player)
+	if not data or amount < 0 or data.Cash < amount then
+		return false
+	end
+	data.Cash -= amount
+	PlayerDataService.Sync(player)
+	return true
+end
+
+-- Legt Erze in den Rucksack. false, wenn kein Platz mehr ist.
+function PlayerDataService.AddOre(player: Player, oreId: string, amount: number?): boolean
+	local data = PlayerDataService.GetData(player)
+	local count = amount or 1
+	if not data then
+		return false
+	end
+	local stats = Config.GetDerivedStats(data.Pickaxe, data.Upgrades)
+	if countOres(data) + count > stats.Capacity then
+		return false
+	end
+	data.Ores[oreId] = (data.Ores[oreId] or 0) + count
+	data.Stats.TotalMined += count
+	PlayerDataService.Sync(player)
+	return true
+end
+
+-- Leert den Rucksack und gibt die Erze zurück: ({ [OreId] = Anzahl }, Gesamtzahl)
+function PlayerDataService.TakeAllOres(player: Player)
+	local data = PlayerDataService.GetData(player)
+	if not data then
+		return {}, 0
+	end
+	local ores, total = data.Ores, countOres(data)
+	data.Ores = {}
+	PlayerDataService.Sync(player)
+	return ores, total
+end
+
+-- callback(player, data) läuft, sobald die Daten eines Spielers geladen sind
+function PlayerDataService.OnPlayerLoaded(callback: (Player, any) -> ())
+	table.insert(loadedCallbacks, callback)
+	for player, profile in profiles do
+		task.spawn(callback, player, profile.Data)
+	end
+end
+
+-- ── Spieler betreten / verlassen ────────────────────────────────
+
+local function onPlayerAdded(player: Player)
+	local data, canSave = loadData(player)
+	if not player:IsDescendantOf(Players) then
+		return -- hat das Spiel während des Ladens verlassen
+	end
+	profiles[player] = { Data = data, CanSave = canSave, Leaderstats = createLeaderstats(player) }
+	PlayerDataService.Sync(player)
+	for _, callback in loadedCallbacks do
+		task.spawn(callback, player, data)
+	end
+	if not canSave then
+		Remotes.Notify:FireClient(player, "Hinweis: Spielstand wird nicht gespeichert (DataStore nicht verfügbar).", "Error")
+	end
+end
+
+local function onPlayerRemoving(player: Player)
+	saveData(player)
+	profiles[player] = nil
+end
+
+-- Wird von Main als LETZTES aufgerufen (alle Services haben ihre Callbacks dann registriert)
+function PlayerDataService.Start()
+	local ok, result = pcall(function()
+		return DataStoreService:GetDataStore(Config.DataStore.Name)
+	end)
+	if ok then
+		store = result
+	else
+		warn("[PlayerData] DataStore nicht verfügbar – es wird nicht gespeichert:", result)
+	end
+
+	Remotes.GetData.OnServerInvoke = function(player: Player)
+		local started = os.clock()
+		while not profiles[player] and os.clock() - started < 10 do
+			task.wait(0.1)
+		end
+		local profile = profiles[player]
+		return profile and buildSnapshot(profile.Data)
+	end
+
+	Players.PlayerAdded:Connect(onPlayerAdded)
+	Players.PlayerRemoving:Connect(onPlayerRemoving)
+	for _, player in Players:GetPlayers() do
+		task.spawn(onPlayerAdded, player)
+	end
+
+	-- Autosave
+	task.spawn(function()
+		while true do
+			task.wait(Config.DataStore.AutosaveInterval)
+			for player in profiles do
+				task.spawn(saveData, player)
+			end
+		end
+	end)
+
+	-- Beim Herunterfahren alle speichern (max. ~25 s)
+	game:BindToClose(function()
+		local pending = 0
+		for player in profiles do
+			pending += 1
+			task.spawn(function()
+				saveData(player)
+				pending -= 1
+			end)
+		end
+		local started = os.clock()
+		while pending > 0 and os.clock() - started < 25 do
+			task.wait(0.1)
+		end
+	end)
+end
+
+return PlayerDataService
+]]></ProtectedString>
+						<string name="ScriptGuid">{8E8E360F-2AC3-4B4B-92B1-31C73619CD1B}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">PlayerDataService</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e6</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX11">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[-- ProcessingService (ModuleScript) · ServerScriptService/Server/Services
+-- Base-Kette: Erze in den Säurekanister füllen → Auflösen (Timer) → Erzlösung fliegt durchs Rohr
+-- → Raffinerie verarbeitet (Timer) → Geld an den Besitzer.
+-- Mehrspieler: Jeder Spieler hat eine eigene Warteschlange; alle Spieler werden PARALLEL verarbeitet.
+-- Die Anzeigen über den Maschinen zeigen eine Zeile (mit Fortschrittsbalken) pro laufender Ladung.
+-- Erwartet im Workspace: Base/AcidCanister (Tank, Liquid, Outlet) und Base/Refinery (Body, Inlet, Lamp, Chimney, Output).
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local Debris = game:GetService("Debris")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Create = require(Shared:WaitForChild("Create"))
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+
+local ProcessingService = {}
+
+local ACID_COLOR = Color3.fromRGB(120, 255, 90)
+local REFINERY_COLOR = Color3.fromRGB(255, 190, 40)
+local LAMP_OFF = Color3.fromRGB(70, 70, 70)
+
+type Batch = { Owner: Player, Count: number, Value: number, Color: Color3 }
+
+local playerQueues: { [Player]: { Batch } } = {} -- wartende Ladungen je Spieler
+local activeWorkers: { [Player]: boolean } = {} -- läuft für den Spieler gerade ein Worker?
+local pendingCount: { [Player]: number } = {} -- Ladungen eines Spielers irgendwo in der Kette
+local activeAcid, activeRefine = 0, 0
+local rng = Random.new()
+
+-- Maschinen-Teile (werden in Init gesucht)
+local canister, liquid, outlet, inlet, lamp
+local bubbles, smoke, coins
+local acidBoard, refineryBoard
+
+-- ── Status-Anzeige mit einer Zeile pro Ladung ───────────────────
+
+local function createStatusBoard(adornee: BasePart, title: string, heightOffset: number, accent: Color3, idleText: string)
+	local gui = Create("BillboardGui", {
+		Name = "StatusBoard",
+		Size = UDim2.fromOffset(280, 360),
+		SizeOffset = Vector2.new(0, 0.5), -- Unterkante der Anzeige sitzt am Ankerpunkt
+		StudsOffsetWorldSpace = Vector3.new(0, heightOffset, 0),
+		MaxDistance = 90,
+		LightInfluence = 0,
+		Parent = adornee,
+	})
+	-- Panel wächst von unten nach oben, je mehr Ladungen laufen
+	local panel = Create("Frame", {
+		Name = "Panel",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.fromScale(0.5, 1),
+		Size = UDim2.fromScale(1, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		BackgroundColor3 = Color3.fromRGB(20, 22, 28),
+		BackgroundTransparency = 0.15,
+		Parent = gui,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(0, 8) }),
+		Create("UIStroke", { Color = accent, Thickness = 2 }),
+		Create("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 8) }),
+		Create("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 4) }),
+	})
+	Create("TextLabel", {
+		LayoutOrder = 0,
+		Size = UDim2.new(1, 0, 0, 22),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamBold,
+		TextSize = 17,
+		TextColor3 = accent,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = title,
+		Parent = panel,
+	})
+	local idle = Create("TextLabel", {
+		LayoutOrder = 1,
+		Size = UDim2.new(1, 0, 0, 16),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.Gotham,
+		TextSize = 13,
+		TextColor3 = Color3.fromRGB(200, 200, 205),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = idleText,
+		Parent = panel,
+	})
+
+	local rowCount, rowOrder = 0, 1
+	local board = {}
+
+	function board.AddRow()
+		rowCount += 1
+		rowOrder += 1
+		idle.Visible = false
+		local row = Create("Frame", { LayoutOrder = rowOrder, Size = UDim2.new(1, 0, 0, 30), BackgroundTransparency = 1, Parent = panel })
+		local label = Create("TextLabel", {
+			Size = UDim2.new(1, 0, 0, 16),
+			BackgroundTransparency = 1,
+			Font = Enum.Font.Gotham,
+			TextSize = 13,
+			TextColor3 = Color3.new(1, 1, 1),
+			TextXAlignment = Enum.TextXAlignment.Left,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+			Parent = row,
+		})
+		local back = Create("Frame", {
+			Position = UDim2.fromOffset(0, 19),
+			Size = UDim2.new(1, 0, 0, 8),
+			BackgroundColor3 = Color3.fromRGB(45, 48, 56),
+			BorderSizePixel = 0,
+			Parent = row,
+		}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+		local fill = Create("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = accent, BorderSizePixel = 0, Parent = back }, {
+			Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
+		})
+		local removed = false
+		return {
+			SetText = function(text: string)
+				label.Text = text
+			end,
+			SetProgress = function(alpha: number)
+				fill.Size = UDim2.fromScale(math.clamp(alpha, 0, 1), 1)
+			end,
+			Remove = function()
+				if removed then
+					return
+				end
+				removed = true
+				row:Destroy()
+				rowCount -= 1
+				idle.Visible = rowCount == 0
+			end,
+		}
+	end
+
+	return board
+end
+
+-- ── Effekte ─────────────────────────────────────────────────────
+
+local function setEmitter(emitter: ParticleEmitter?, enabled: boolean)
+	if emitter then
+		emitter.Enabled = enabled
+	end
+end
+
+local function tweenColor(part: BasePart?, color: Color3)
+	if part then
+		TweenService:Create(part, TweenInfo.new(0.6), { Color = color }):Play()
+	end
+end
+
+-- Kleine Erzbrocken fliegen vom Spieler in den Kanister
+local function throwChunks(player: Player, ores: { [string]: number })
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return
+	end
+	local boxCFrame, boxSize = canister:GetBoundingBox()
+	local target = boxCFrame.Position + Vector3.new(0, boxSize.Y / 2, 0)
+	local thrown = 0
+	for oreId, amount in ores do
+		local ore = Config.Ores[oreId]
+		for _ = 1, math.min(amount, 3) do
+			if not ore or thrown >= 8 then
+				break
+			end
+			thrown += 1
+			local duration = 0.4 + thrown * 0.06
+			local chunk = Create("Part", {
+				Size = Vector3.one * 0.8,
+				CFrame = root.CFrame,
+				Color = ore.Color,
+				Material = Enum.Material.Slate,
+				Anchored = true,
+				CanCollide = false,
+				CanQuery = false,
+				CanTouch = false,
+				Parent = workspace,
+			})
+			local offset = Vector3.new(rng:NextNumber(-1.5, 1.5), 0, rng:NextNumber(-1.5, 1.5))
+			TweenService:Create(chunk, TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+				CFrame = CFrame.new(target + offset),
+			}):Play()
+			Debris:AddItem(chunk, duration)
+		end
+	end
+end
+
+-- Läuft `duration` Sekunden und meldet den Fortschritt (0..1)
+local function runTimer(duration: number, onStep: (number) -> ())
+	local started = os.clock()
+	while true do
+		local alpha = math.min((os.clock() - started) / duration, 1)
+		onStep(alpha)
+		if alpha >= 1 then
+			break
+		end
+		task.wait(0.1)
+	end
+end
+
+-- ── Verarbeitungsschritte ───────────────────────────────────────
+
+-- Schritt 1: Erze lösen sich in der Säure auf
+local function dissolve(batch: Batch)
+	local settings = Config.Processing
+	local duration = math.min(settings.AcidMaxTime, settings.AcidBaseTime + settings.AcidTimePerOre * batch.Count)
+	local name = batch.Owner.DisplayName
+
+	activeAcid += 1
+	setEmitter(bubbles, true)
+	tweenColor(liquid, batch.Color) -- Säure färbt sich nach der neuesten Ladung
+	local row = acidBoard.AddRow()
+	local ok, err = pcall(runTimer, duration, function(alpha)
+		row.SetProgress(alpha)
+		row.SetText(`{name}: {batch.Count} Erze lösen sich auf … {math.floor(alpha * 100)} %`)
+	end)
+	row.Remove()
+	activeAcid -= 1
+	if activeAcid == 0 then
+		setEmitter(bubbles, false)
+		tweenColor(liquid, ACID_COLOR)
+	end
+	if not ok then
+		error(err)
+	end
+end
+
+-- Schritt 2: Erzlösung fließt durchs Rohr zur Raffinerie
+local function transfer(batch: Batch)
+	local blob = Create("Part", {
+		Name = "Erzloesung",
+		Shape = Enum.PartType.Ball,
+		Size = Vector3.one * 1.3,
+		CFrame = outlet.CFrame,
+		Color = batch.Color,
+		Material = Enum.Material.Neon,
+		Anchored = true,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		Parent = workspace,
+	})
+	local tween = TweenService:Create(blob, TweenInfo.new(Config.Processing.TransferTime, Enum.EasingStyle.Sine), {
+		CFrame = inlet.CFrame,
+	})
+	tween:Play()
+	tween.Completed:Wait()
+	blob:Destroy()
+end
+
+-- Schritt 3: Raffinerie verarbeitet (parallel für alle Ladungen) und zahlt aus
+local function refine(batch: Batch)
+	local name = batch.Owner.DisplayName
+	activeRefine += 1
+	setEmitter(smoke, true)
+	if lamp then
+		lamp.Color = REFINERY_COLOR
+	end
+	local row = refineryBoard.AddRow()
+	local ok, err = pcall(runTimer, Config.Processing.RefineTime, function(alpha)
+		row.SetProgress(alpha)
+		row.SetText(`{name}: raffiniert … {math.floor(alpha * 100)} %`)
+	end)
+	activeRefine -= 1
+	if activeRefine == 0 then
+		setEmitter(smoke, false)
+		if lamp then
+			lamp.Color = LAMP_OFF
+		end
+	end
+	if not ok then
+		row.Remove()
+		error(err)
+	end
+
+	local payout = math.floor(batch.Value * Config.Processing.PayoutMultiplier)
+	if batch.Owner.Parent == Players then -- Besitzer noch im Spiel?
+		PlayerDataService.AddCash(batch.Owner, payout)
+		Remotes.Notify:FireClient(batch.Owner, `+{Config.FormatCash(payout)} verdient!`, "Cash")
+	end
+	if coins then
+		coins:Emit(30)
+	end
+	row.SetProgress(1)
+	row.SetText(`✔ {name}: +{Config.FormatCash(payout)}`)
+	task.delay(2, row.Remove)
+end
+
+-- Rohr + Raffinerie; zählt die Ladung danach in jedem Fall aus der Kette heraus
+local function finishBatch(batch: Batch)
+	local ok, err = pcall(function()
+		transfer(batch)
+		refine(batch)
+	end)
+	if not ok then
+		warn("[Processing] Fehler:", err)
+	end
+	local owner = batch.Owner
+	if pendingCount[owner] then
+		pendingCount[owner] = math.max(pendingCount[owner] - 1, 0)
+	end
+end
+
+-- Arbeitet die Ladungen EINES Spielers nacheinander ab (andere Spieler laufen parallel)
+local function runPlayerWorker(player: Player)
+	activeWorkers[player] = true
+	while true do
+		local queue = playerQueues[player]
+		local batch = queue and table.remove(queue, 1)
+		if not batch then
+			break
+		end
+		local ok, err = pcall(dissolve, batch)
+		if not ok then
+			warn("[Processing] Fehler beim Auflösen:", err)
+		end
+		task.spawn(finishBatch, batch) -- Kanister ist sofort frei für die nächste Ladung
+	end
+	activeWorkers[player] = nil
+end
+
+-- ── Einfüllen ───────────────────────────────────────────────────
+
+local function onDeposit(player: Player)
+	if not PlayerDataService.GetData(player) then
+		return
+	end
+	if PlayerDataService.GetOreCount(player) == 0 then
+		Remotes.Notify:FireClient(player, "Du hast keine Erze dabei – ab in die Höhle!", "Error")
+		return
+	end
+	if (pendingCount[player] or 0) >= Config.Processing.MaxBatchesPerPlayer then
+		Remotes.Notify:FireClient(player, "Du hast schon genug Ladungen in der Verarbeitung – warte kurz.", "Error")
+		return
+	end
+
+	local ores, count = PlayerDataService.TakeAllOres(player)
+	local value, bestOre = 0, nil
+	for oreId, amount in ores do
+		local ore = Config.Ores[oreId]
+		if ore then
+			value += ore.Value * amount
+			if not bestOre or ore.Value > bestOre.Value then
+				bestOre = ore
+			end
+		end
+	end
+
+	pendingCount[player] = (pendingCount[player] or 0) + 1
+	playerQueues[player] = playerQueues[player] or {}
+	table.insert(playerQueues[player], {
+		Owner = player,
+		Count = count,
+		Value = value,
+		Color = if bestOre then bestOre.Color else ACID_COLOR,
+	})
+	if not activeWorkers[player] then
+		task.spawn(runPlayerWorker, player)
+	end
+
+	throwChunks(player, ores)
+	local payout = math.floor(value * Config.Processing.PayoutMultiplier)
+	Remotes.Notify:FireClient(player, `{count} Erze eingefüllt (Wert {Config.FormatCash(payout)}) – wird aufgelöst …`, "Success")
+end
+
+function ProcessingService.Init()
+	local base = workspace:FindFirstChild("Base")
+	canister = base and base:FindFirstChild("AcidCanister")
+	local refinery = base and base:FindFirstChild("Refinery")
+	if not canister or not refinery then
+		warn("[Processing] Workspace.Base.AcidCanister oder .Refinery fehlt – Verarbeitung deaktiviert.")
+		return
+	end
+
+	local tank = canister:FindFirstChild("Tank") or canister.PrimaryPart or canister:FindFirstChildWhichIsA("BasePart", true)
+	liquid = canister:FindFirstChild("Liquid")
+	outlet = canister:FindFirstChild("Outlet") or tank
+	local body = refinery:FindFirstChild("Body") or refinery.PrimaryPart or refinery:FindFirstChildWhichIsA("BasePart", true)
+	inlet = refinery:FindFirstChild("Inlet") or body
+	lamp = refinery:FindFirstChild("Lamp")
+
+	-- Partikel (Zylinder sind um 90° gedreht → "Right" zeigt bei ihnen nach oben)
+	if liquid then
+		bubbles = Create("ParticleEmitter", {
+			Name = "Bubbles",
+			Enabled = false,
+			Rate = 25,
+			EmissionDirection = Enum.NormalId.Right,
+			Lifetime = NumberRange.new(0.8, 1.4),
+			Speed = NumberRange.new(2, 4),
+			Size = NumberSequence.new(0.35, 0.1),
+			Transparency = NumberSequence.new(0.2, 1),
+			LightEmission = 0.8,
+			Color = ColorSequence.new(Color3.fromRGB(200, 255, 170)),
+			Parent = liquid,
+		})
+	end
+	local chimney = refinery:FindFirstChild("Chimney")
+	if chimney then
+		smoke = Create("ParticleEmitter", {
+			Name = "Smoke",
+			Enabled = false,
+			Rate = 8,
+			EmissionDirection = Enum.NormalId.Right,
+			Lifetime = NumberRange.new(2, 3),
+			Speed = NumberRange.new(4, 6),
+			Size = NumberSequence.new(1, 3),
+			Transparency = NumberSequence.new(0.3, 1),
+			Color = ColorSequence.new(Color3.fromRGB(150, 150, 155)),
+			Parent = chimney,
+		})
+	end
+	coins = Create("ParticleEmitter", {
+		Name = "Coins",
+		Rate = 0,
+		EmissionDirection = Enum.NormalId.Top,
+		Lifetime = NumberRange.new(0.8, 1.2),
+		Speed = NumberRange.new(10, 16),
+		SpreadAngle = Vector2.new(35, 35),
+		Acceleration = Vector3.new(0, -25, 0),
+		Size = NumberSequence.new(0.5, 0),
+		LightEmission = 1,
+		Color = ColorSequence.new(REFINERY_COLOR),
+		Parent = refinery:FindFirstChild("Output") or body,
+	})
+
+	acidBoard = createStatusBoard(tank, "🧪 Säurekanister", 6, ACID_COLOR, "Bereit – Erze hier einfüllen")
+	refineryBoard = createStatusBoard(body, "⚙ Raffinerie", 10.5, REFINERY_COLOR, "Wartet auf Erzlösung …")
+
+	local prompt = Create("ProximityPrompt", {
+		Name = "DepositPrompt",
+		ActionText = "Erze einfüllen",
+		ObjectText = "Säurekanister",
+		HoldDuration = 0.3,
+		MaxActivationDistance = Config.Processing.PromptDistance,
+		RequiresLineOfSight = false,
+		Parent = tank,
+	})
+	prompt.Triggered:Connect(onDeposit)
+
+	-- Wer geht, dessen wartende Ladungen verfallen
+	Players.PlayerRemoving:Connect(function(player)
+		local queue = playerQueues[player]
+		if queue then
+			table.clear(queue)
+		end
+		playerQueues[player] = nil
+		pendingCount[player] = nil
+	end)
+end
+
+return ProcessingService
+]]></ProtectedString>
+						<string name="ScriptGuid">{053D1B88-CB2F-4B01-9F77-3C3D89D722F7}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">ProcessingService</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e7</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX12">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[-- ShopService (ModuleScript) · ServerScriptService/Server/Services
+-- Spitzhacken kaufen/ausrüsten, Upgrades kaufen (Preis-Skalierung aus Config),
+-- Stats anwenden (WalkSpeed) und dem Spieler das passende Spitzhacken-Tool geben.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Create = require(Shared:WaitForChild("Create"))
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+
+local ShopService = {}
+
+local function getShopStand(): Instance?
+	local base = workspace:FindFirstChild("Base")
+	return base and base:FindFirstChild("ShopStand")
+end
+
+-- Kaufen nur am Shop (Schutz gegen Exploits, die Remotes von überall feuern)
+local function isNearShop(player: Player): boolean
+	local shop = getShopStand()
+	if not shop then
+		return true -- kein Shop im Workspace → Check überspringen (praktisch zum Testen)
+	end
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return false
+	end
+	return (root.Position - shop:GetPivot().Position).Magnitude <= Config.Shop.Range
+end
+
+-- ── Spitzhacken-Tool ────────────────────────────────────────────
+
+local function createPickaxeTool(pickaxe): Tool
+	local tool = Create("Tool", {
+		Name = pickaxe.DisplayName,
+		CanBeDropped = false,
+		RequiresHandle = true,
+		ToolTip = `Power {pickaxe.Power}`,
+		Grip = CFrame.new(0, -1, 0), -- Hand hält den Stiel im unteren Drittel
+		Attributes = { IsPickaxe = true, PickaxeId = pickaxe.Id },
+	})
+	local handle = Create("Part", {
+		Name = "Handle",
+		Size = Vector3.new(0.35, 3.4, 0.35),
+		Color = Color3.fromRGB(105, 70, 42),
+		Material = Enum.Material.Wood,
+		CanCollide = false,
+		Massless = true,
+		Parent = tool,
+	})
+	-- Kopf aus zwei leicht nach unten gebogenen Hälften
+	for _, side in { -1, 1 } do
+		local half = Create("Part", {
+			Name = "Head",
+			Size = Vector3.new(1.5, 0.45, 0.5),
+			CFrame = handle.CFrame * CFrame.new(side * 0.65, 1.45, 0) * CFrame.Angles(0, 0, side * math.rad(-14)),
+			Color = pickaxe.Color,
+			Material = pickaxe.Material,
+			CanCollide = false,
+			Massless = true,
+			Parent = tool,
+		})
+		Create("WeldConstraint", { Part0 = handle, Part1 = half, Parent = half })
+	end
+	return tool
+end
+
+local function removePickaxes(container: Instance?)
+	if not container then
+		return
+	end
+	for _, child in container:GetChildren() do
+		if child:IsA("Tool") and child:GetAttribute("IsPickaxe") then
+			child:Destroy()
+		end
+	end
+end
+
+-- Ersetzt die Spitzhacke des Spielers durch die aktuell ausgerüstete
+function ShopService.GiveTool(player: Player)
+	local data = PlayerDataService.GetData(player)
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	if not data or not backpack then
+		return
+	end
+	local character = player.Character
+	local equipped = character and character:FindFirstChildOfClass("Tool")
+	local wasEquipped = equipped ~= nil and equipped:GetAttribute("IsPickaxe") == true
+
+	removePickaxes(backpack)
+	removePickaxes(character)
+
+	local tool = createPickaxeTool(Config.GetPickaxe(data.Pickaxe) or Config.Pickaxes[1])
+	tool.Parent = backpack
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if wasEquipped and humanoid then
+		humanoid:EquipTool(tool) -- hatte er die alte in der Hand, gleich die neue geben
+	end
+end
+
+-- Wendet Upgrades auf den Charakter an (Abbauspeed & Stärke liest der MiningService direkt aus den Daten)
+function ShopService.ApplyStats(player: Player)
+	local data = PlayerDataService.GetData(player)
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not data or not humanoid then
+		return
+	end
+	humanoid.WalkSpeed = Config.GetDerivedStats(data.Pickaxe, data.Upgrades).WalkSpeed
+end
+
+-- ── Remote-Handler ──────────────────────────────────────────────
+
+local function buyPickaxe(player: Player, pickaxeId: any)
+	local data = PlayerDataService.GetData(player)
+	local pickaxe = type(pickaxeId) == "string" and Config.GetPickaxe(pickaxeId)
+	if not data or not pickaxe then
+		return false, "Unbekannte Spitzhacke."
+	end
+	if not isNearShop(player) then
+		return false, "Du musst am Shop stehen."
+	end
+	if data.OwnedPickaxes[pickaxe.Id] then
+		return false, "Die hast du schon."
+	end
+	local previous = Config.Pickaxes[pickaxe.Index - 1]
+	if previous and not data.OwnedPickaxes[previous.Id] then
+		return false, `Kaufe zuerst die {previous.DisplayName}.`
+	end
+	if not PlayerDataService.SpendCash(player, pickaxe.Price) then
+		return false, `Nicht genug Geld ({Config.FormatCash(pickaxe.Price)} benötigt).`
+	end
+	data.OwnedPickaxes[pickaxe.Id] = true
+	data.Pickaxe = pickaxe.Id -- neue Hacke direkt ausrüsten
+	PlayerDataService.Sync(player)
+	ShopService.GiveTool(player)
+	return true, `{pickaxe.DisplayName} gekauft und ausgerüstet!`
+end
+
+local function equipPickaxe(player: Player, pickaxeId: any)
+	local data = PlayerDataService.GetData(player)
+	local pickaxe = type(pickaxeId) == "string" and Config.GetPickaxe(pickaxeId)
+	if not data or not pickaxe or not data.OwnedPickaxes[pickaxe.Id] then
+		return false, "Diese Spitzhacke besitzt du nicht."
+	end
+	data.Pickaxe = pickaxe.Id
+	PlayerDataService.Sync(player)
+	ShopService.GiveTool(player)
+	return true, `{pickaxe.DisplayName} ausgerüstet.`
+end
+
+local function buyUpgrade(player: Player, upgradeId: any)
+	local data = PlayerDataService.GetData(player)
+	local upgrade = type(upgradeId) == "string" and Config.Upgrades[upgradeId]
+	if not data or not upgrade then
+		return false, "Unbekanntes Upgrade."
+	end
+	if not isNearShop(player) then
+		return false, "Du musst am Shop stehen."
+	end
+	local level = data.Upgrades[upgradeId] or 0
+	local cost = Config.GetUpgradeCost(upgradeId, level)
+	if not cost then
+		return false, "Maximales Level erreicht."
+	end
+	if not PlayerDataService.SpendCash(player, cost) then
+		return false, `Nicht genug Geld ({Config.FormatCash(cost)} benötigt).`
+	end
+	data.Upgrades[upgradeId] = level + 1
+	PlayerDataService.Sync(player)
+	ShopService.ApplyStats(player)
+	return true, `{upgrade.DisplayName} ist jetzt Level {level + 1}!`
+end
+
+-- Sorgt dafür, dass der Shop-Stand einen Prompt hat (der Client öffnet damit das Shop-Fenster)
+local function ensureShopPrompt()
+	local shop = getShopStand()
+	if not shop or shop:FindFirstChildWhichIsA("ProximityPrompt", true) then
+		return
+	end
+	local adornee = if shop:IsA("BasePart") then shop else (shop.PrimaryPart or shop:FindFirstChildWhichIsA("BasePart", true))
+	if adornee then
+		Create("ProximityPrompt", {
+			ActionText = "Shop öffnen",
+			ObjectText = "Spitzhacken & Upgrades",
+			HoldDuration = 0,
+			MaxActivationDistance = 10,
+			RequiresLineOfSight = false,
+			Attributes = { OpensShop = true },
+			Parent = adornee,
+		})
+	end
+end
+
+local function onCharacterAdded(player: Player, character: Model)
+	character:WaitForChild("Humanoid", 10)
+	ShopService.ApplyStats(player)
+	ShopService.GiveTool(player)
+end
+
+function ShopService.Init()
+	ensureShopPrompt()
+	Remotes.BuyPickaxe.OnServerInvoke = buyPickaxe
+	Remotes.EquipPickaxe.OnServerInvoke = equipPickaxe
+	Remotes.BuyUpgrade.OnServerInvoke = buyUpgrade
+
+	PlayerDataService.OnPlayerLoaded(function(player)
+		player.CharacterAdded:Connect(function(character)
+			onCharacterAdded(player, character)
+		end)
+		if player.Character then
+			task.spawn(onCharacterAdded, player, player.Character)
+		end
+	end)
+end
+
+return ShopService
+]]></ProtectedString>
+						<string name="ScriptGuid">{7390F941-1E87-46FF-A968-FA66498E19A8}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">ShopService</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e8</UniqueId>
+					</Properties>
+				</Item>
+			</Item>
+			<Item class="Script" referent="RBX13">
+				<Properties>
+					<ProtectedString name="Source"><![CDATA[-- Main (Script) · ServerScriptService/Server
+-- Einstiegspunkt des Servers: Remotes anlegen → Map bauen (falls nötig) → Services starten.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Remotes")) -- legt alle RemoteEvents/-Functions an
+
+local Server = script.Parent
+local Services = Server:WaitForChild("Services")
+
+require(Server:WaitForChild("MapBuilder")).BuildIfMissing()
+
+local PlayerDataService = require(Services:WaitForChild("PlayerDataService"))
+require(Services:WaitForChild("ShopService")).Init()
+require(Services:WaitForChild("MiningService")).Init()
+require(Services:WaitForChild("ProcessingService")).Init()
+
+-- Zuletzt: Spielerdaten laden (alle Services haben ihre Callbacks dann registriert)
+PlayerDataService.Start()
+
+print("[HöhlenMiner] Server gestartet")
+]]></ProtectedString>
+					<bool name="Disabled">false</bool>
+					<Content name="LinkedSource"><null></null></Content>
+					<token name="RunContext">0</token>
+					<string name="ScriptGuid">{D126A660-DB77-4B08-9D4F-6490FA1ADD05}</string>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">Main</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e9</UniqueId>
+				</Properties>
+			</Item>
+			<Item class="ModuleScript" referent="RBX14">
+				<Properties>
+					<Content name="LinkedSource"><null></null></Content>
+					<ProtectedString name="Source"><![CDATA[-- MapBuilder (ModuleScript) · ServerScriptService/Server
+-- Baut eine Prototyp-Map, FALLS im Workspace noch keine existiert:
+--   Workspace.World – Boden, Felsen & Höhleneingang
+--   Workspace.Cave  – Eingangstunnel + 4 Zonen (Räume) mit Tunneln, Toren, Fackeln, Erz-Spawnpunkten
+--   Workspace.Base  – Spawn, Säurekanister → Rohr → Raffinerie, Shop, Infotafel
+-- Eigene Map? Lege Modelle/Ordner mit denselben Namen in den Workspace – dann wird hier nichts gebaut.
+-- Tipp: Play → im Explorer World, Cave & Base kopieren → Stop → einfügen. Dann kannst du alles frei bearbeiten.
+
+local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Create = require(Shared:WaitForChild("Create"))
+
+local MapBuilder = {}
+
+local rng = Random.new(1337) -- fester Seed → die Map sieht auf jedem Server gleich aus
+
+local DOOR_WIDTH, DOOR_HEIGHT = 12, 14
+local TUNNEL_WIDTH, TUNNEL_HEIGHT = 12, 12
+local WALL = 2
+local ENTRANCE_START = Vector3.new(0, 0, 50) -- Höhleneingang an der Oberfläche
+
+-- Höhlenabschnitte (Index = ZoneId): Z = Innenkante Eingangswand, FloorY = Bodenhöhe
+local CHAMBERS = {
+-- Spawns ist für bis zu 8 Spieler gleichzeitig ausgelegt
+	{ Z = 150, FloorY = -40, Width = 80, Length = 80, Height = 30, Spawns = 30, Color = Color3.fromRGB(92, 78, 66) },
+	{ Z = 280, FloorY = -60, Width = 90, Length = 90, Height = 34, Spawns = 28, Color = Color3.fromRGB(74, 66, 86) },
+	{ Z = 420, FloorY = -80, Width = 100, Length = 100, Height = 40, Spawns = 26, Color = Color3.fromRGB(62, 76, 70) },
+	{ Z = 570, FloorY = -100, Width = 100, Length = 100, Height = 44, Spawns = 24, Color = Color3.fromRGB(66, 44, 40), Lava = true },
+}
+
+-- ── Bausteine ───────────────────────────────────────────────────
+
+local function block(props)
+	props.Anchored = true
+	return Create("Part", props)
+end
+
+local function rock(parent, size: Vector3, cframe: CFrame, color: Color3)
+	return block({ Size = size, CFrame = cframe, Color = color, Material = Enum.Material.Slate, Parent = parent })
+end
+
+local function randomRotation(): CFrame
+	return CFrame.Angles(rng:NextNumber(0, math.pi * 2), rng:NextNumber(0, math.pi * 2), rng:NextNumber(0, math.pi * 2))
+end
+
+local function addText(part: BasePart, face: Enum.NormalId, text: string, color: Color3)
+	Create("SurfaceGui", {
+		Face = face,
+		SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud,
+		PixelsPerStud = 40,
+		LightInfluence = 0,
+		Parent = part,
+	}, {
+		Create("TextLabel", {
+			Name = "Info",
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+			Font = Enum.Font.GothamBold,
+			TextColor3 = color,
+			TextScaled = true,
+			TextWrapped = true,
+			Text = text,
+		}, {
+			Create("UIPadding", {
+				PaddingLeft = UDim.new(0.05, 0),
+				PaddingRight = UDim.new(0.05, 0),
+				PaddingTop = UDim.new(0.08, 0),
+				PaddingBottom = UDim.new(0.08, 0),
+			}),
+		}),
+	})
+end
+
+local function torch(parent, position: Vector3, color: Color3)
+	block({ Name = "Torch", Size = Vector3.new(0.5, 1.6, 0.5), CFrame = CFrame.new(position), Color = Color3.fromRGB(90, 60, 35), Material = Enum.Material.Wood, CanCollide = false, Parent = parent })
+	local flame = block({
+		Name = "Flame",
+		Shape = Enum.PartType.Ball,
+		Size = Vector3.one * 0.7,
+		CFrame = CFrame.new(position + Vector3.new(0, 1.1, 0)),
+		Color = color,
+		Material = Enum.Material.Neon,
+		CanCollide = false,
+		CanQuery = false,
+		Parent = parent,
+	})
+	Create("PointLight", { Color = color, Range = 24, Brightness = 1.6, Parent = flame })
+	Create("Fire", { Size = 2, Heat = 3, Color = color, SecondaryColor = Color3.fromRGB(255, 230, 150), Parent = flame })
+end
+
+local function ambientLight(parent, position: Vector3, color: Color3, range: number)
+	local anchor = block({ Name = "AmbientLight", Size = Vector3.one, CFrame = CFrame.new(position), Transparency = 1, CanCollide = false, CanQuery = false, CanTouch = false, Parent = parent })
+	Create("PointLight", { Color = color, Range = range, Brightness = 0.8, Parent = anchor })
+end
+
+-- ── Höhle ───────────────────────────────────────────────────────
+
+-- Schräger, geschlossener Tunnel. Die Boden-Oberkante verläuft genau von startPos nach endPos.
+local function buildTunnel(parent, startPos: Vector3, endPos: Vector3, color: Color3, lightColor: Color3)
+	local offset = endPos - startPos
+	local length = offset.Magnitude + 2 -- 2 Studs Überlappung am unteren Ende
+	local cf = CFrame.lookAt(startPos, endPos) * CFrame.new(0, 0, -length / 2)
+	rock(parent, Vector3.new(TUNNEL_WIDTH + 2, 1, length), cf * CFrame.new(0, -0.5, 0), color)
+	rock(parent, Vector3.new(TUNNEL_WIDTH + 2, 1, length), cf * CFrame.new(0, TUNNEL_HEIGHT + 0.5, 0), color)
+	for _, side in { -1, 1 } do
+		rock(parent, Vector3.new(1, TUNNEL_HEIGHT + 2, length), cf * CFrame.new(side * (TUNNEL_WIDTH / 2 + 0.5), TUNNEL_HEIGHT / 2, 0), color)
+	end
+	for z = -length / 2 + 8, length / 2 - 8, 20 do
+		for _, side in { -1, 1 } do
+			torch(parent, (cf * CFrame.new(side * (TUNNEL_WIDTH / 2 - 0.4), 7, z)).Position, lightColor)
+		end
+	end
+end
+
+-- Geschlossener Raum mit Türöffnungen in der Vorder- (Eingang) und Rückwand (Ausgang)
+local function buildChamber(parent, c, hasEntry: boolean, hasExit: boolean)
+	local centerZ = c.Z + c.Length / 2
+	local y = c.FloorY
+	local fullWidth, fullLength = c.Width + WALL * 2, c.Length + WALL * 2
+	rock(parent, Vector3.new(fullWidth, WALL, fullLength), CFrame.new(0, y - WALL / 2, centerZ), c.Color)
+	rock(parent, Vector3.new(fullWidth, WALL, fullLength), CFrame.new(0, y + c.Height + WALL / 2, centerZ), c.Color)
+	for _, side in { -1, 1 } do
+		rock(parent, Vector3.new(WALL, c.Height, fullLength), CFrame.new(side * (c.Width / 2 + WALL / 2), y + c.Height / 2, centerZ), c.Color)
+	end
+	for _, wall in { { c.Z - WALL / 2, hasEntry }, { c.Z + c.Length + WALL / 2, hasExit } } do
+		local z, hasDoor = wall[1], wall[2]
+		if hasDoor then
+			local sideWidth = (c.Width - DOOR_WIDTH) / 2
+			for _, side in { -1, 1 } do
+				rock(parent, Vector3.new(sideWidth, c.Height, WALL), CFrame.new(side * (DOOR_WIDTH / 2 + sideWidth / 2), y + c.Height / 2, z), c.Color)
+			end
+			rock(parent, Vector3.new(DOOR_WIDTH, c.Height - DOOR_HEIGHT, WALL), CFrame.new(0, y + DOOR_HEIGHT + (c.Height - DOOR_HEIGHT) / 2, z), c.Color)
+		else
+			rock(parent, Vector3.new(c.Width, c.Height, WALL), CFrame.new(0, y + c.Height / 2, z), c.Color)
+		end
+	end
+end
+
+-- Felsbrocken, Stalaktiten, Fackeln, Licht (und Lava in der tiefsten Zone)
+local function decorateChamber(geometry, lights, c, zone)
+	local centerZ = c.Z + c.Length / 2
+	local darker = c.Color:Lerp(Color3.new(0, 0, 0), 0.25)
+
+	for _ = 1, 16 do
+		local size = rng:NextNumber(4, 9)
+		local side = if rng:NextNumber() < 0.5 then -1 else 1
+		local position = Vector3.new(side * (c.Width / 2 - rng:NextNumber(0.5, 3)), c.FloorY + size * 0.25, rng:NextNumber(c.Z + 4, c.Z + c.Length - 4))
+		rock(geometry, Vector3.new(size, size * rng:NextNumber(0.7, 1.3), size), CFrame.new(position) * randomRotation(), darker)
+	end
+
+	for _ = 1, 22 do
+		local length = rng:NextNumber(3, 9)
+		local top = Vector3.new(rng:NextNumber(-c.Width / 2 + 3, c.Width / 2 - 3), c.FloorY + c.Height, rng:NextNumber(c.Z + 3, c.Z + c.Length - 3))
+		local spin = CFrame.Angles(0, rng:NextNumber(0, math.pi), 0)
+		rock(geometry, Vector3.new(2, length * 0.6, 2), CFrame.new(top - Vector3.new(0, length * 0.3, 0)) * spin, darker)
+		rock(geometry, Vector3.new(1, length * 0.4, 1), CFrame.new(top - Vector3.new(0, length * 0.8, 0)) * spin, darker)
+	end
+
+	for z = c.Z + 10, c.Z + c.Length - 10, 22 do
+		for _, side in { -1, 1 } do
+			torch(lights, Vector3.new(side * (c.Width / 2 - 0.5), c.FloorY + 11, z), zone.LightColor)
+		end
+	end
+	for _, offset in { -0.25, 0.25 } do
+		ambientLight(lights, Vector3.new(0, c.FloorY + c.Height - 3, centerZ + offset * c.Length), zone.LightColor, 55)
+	end
+
+	if c.Lava then
+		for _, side in { -1, 1 } do
+			local lava = block({
+				Name = "Lava",
+				Size = Vector3.new(5, 0.4, c.Length - 8),
+				CFrame = CFrame.new(side * (c.Width / 2 - 2.5), c.FloorY + 0.2, centerZ),
+				Color = Color3.fromRGB(255, 90, 20),
+				Material = Enum.Material.Neon,
+				CanCollide = false,
+				Parent = geometry,
+			})
+			Create("PointLight", { Color = Color3.fromRGB(255, 100, 30), Range = 30, Brightness = 1.2, Parent = lava })
+		end
+	end
+end
+
+-- Unsichtbare Spawnpunkte für Erze (Abstand zu Wänden, Türen und untereinander)
+local function placeSpawns(zoneFolder, c, zoneId: number)
+	local folder = Create("Folder", { Name = "OreSpawns", Parent = zoneFolder })
+	local placed = {}
+	local attempts = 0
+	while #placed < c.Spawns and attempts < 600 do
+		attempts += 1
+		local x = rng:NextNumber(-c.Width / 2 + 11, c.Width / 2 - 11)
+		local z = rng:NextNumber(c.Z + 8, c.Z + c.Length - 8)
+		local position = Vector3.new(x, c.FloorY, z)
+		local valid = not (math.abs(x) < 10 and (z < c.Z + 14 or z > c.Z + c.Length - 14))
+		for _, other in placed do
+			if (other - position).Magnitude < 8 then
+				valid = false
+				break
+			end
+		end
+		if valid then
+			table.insert(placed, position)
+			block({
+				Name = "OreSpawn",
+				Size = Vector3.one,
+				CFrame = CFrame.new(position + Vector3.new(0, 0.5, 0)),
+				Transparency = 1,
+				CanCollide = false,
+				CanQuery = false,
+				CanTouch = false,
+				Attributes = { ZoneId = zoneId },
+				Tags = { Config.Mining.SpawnTag },
+				Parent = folder,
+			})
+		end
+	end
+end
+
+-- Tor in der Eingangstür einer Zone (wird auf dem Client je nach Power geöffnet)
+local function buildGate(zoneFolder, c, zoneId: number, zone)
+	local gate = block({
+		Name = "Gate",
+		Size = Vector3.new(DOOR_WIDTH, DOOR_HEIGHT, 0.6),
+		CFrame = CFrame.new(0, c.FloorY + DOOR_HEIGHT / 2, c.Z - WALL / 2),
+		Color = Color3.fromRGB(255, 70, 70),
+		Material = Enum.Material.Neon,
+		Transparency = 0.55,
+		Attributes = { ZoneId = zoneId, RequiredPower = zone.RequiredPower },
+		Tags = { Config.Mining.GateTag },
+		Parent = zoneFolder,
+	})
+	addText(gate, Enum.NormalId.Front, `🔒 Zone {zoneId}: {zone.Name}\nBenötigt Power {zone.RequiredPower}`, Color3.new(1, 1, 1))
+end
+
+local function buildCave()
+	local cave = Create("Folder", { Name = "Cave" })
+	local tunnels = Create("Folder", { Name = "Tunnels", Parent = cave })
+	local zones = Create("Folder", { Name = "Zones", Parent = cave })
+
+	local first = CHAMBERS[1]
+	buildTunnel(tunnels, ENTRANCE_START, Vector3.new(0, first.FloorY, first.Z), Color3.fromRGB(96, 86, 76), Color3.fromRGB(255, 170, 90))
+
+	for zoneId, c in CHAMBERS do
+		local zone = Config.Zones[zoneId]
+		local nextChamber = CHAMBERS[zoneId + 1]
+		local zoneFolder = Create("Folder", { Name = `Zone{zoneId}`, Attributes = { ZoneId = zoneId, ZoneName = zone.Name }, Parent = zones })
+		local geometry = Create("Folder", { Name = "Geometry", Parent = zoneFolder })
+		local lights = Create("Folder", { Name = "Lights", Parent = zoneFolder })
+
+		buildChamber(geometry, c, true, nextChamber ~= nil)
+		decorateChamber(geometry, lights, c, zone)
+		placeSpawns(zoneFolder, c, zoneId)
+		if zone.RequiredPower > 0 then
+			buildGate(zoneFolder, c, zoneId, zone)
+		end
+		if nextChamber then
+			buildTunnel(tunnels, Vector3.new(0, c.FloorY, c.Z + c.Length), Vector3.new(0, nextChamber.FloorY, nextChamber.Z), c.Color, zone.LightColor)
+		end
+	end
+	cave.Parent = workspace
+end
+
+-- ── Oberfläche ──────────────────────────────────────────────────
+
+local function buildWorld()
+	-- Die Standard-Baseplate würde den Höhleneingang blockieren (nur in dieser Spielsitzung entfernt)
+	local baseplate = workspace:FindFirstChild("Baseplate")
+	if baseplate then
+		baseplate:Destroy()
+	end
+
+	local world = Create("Folder", { Name = "World" })
+	local grass = Color3.fromRGB(84, 132, 60)
+	local function ground(x1: number, x2: number, z1: number, z2: number)
+		block({ Name = "Ground", Size = Vector3.new(x2 - x1, 4, z2 - z1), CFrame = CFrame.new((x1 + x2) / 2, -2, (z1 + z2) / 2), Color = grass, Material = Enum.Material.Grass, Parent = world })
+	end
+	-- Boden mit Loch, wo der Tunnel in die Erde führt
+	local first = CHAMBERS[1]
+	local slope = (ENTRANCE_START.Y - first.FloorY) / (first.Z - ENTRANCE_START.Z)
+	local holeEnd = math.ceil(ENTRANCE_START.Z + (TUNNEL_HEIGHT + 2) / slope)
+	local half = TUNNEL_WIDTH / 2 + 1
+	ground(-300, -half, -200, 700)
+	ground(half, 300, -200, 700)
+	ground(-half, half, -200, ENTRANCE_START.Z)
+	ground(-half, half, holeEnd, 700)
+
+	-- Felsen rund um den Eingang
+	local mountain = Color3.fromRGB(105, 100, 92)
+	for _ = 1, 14 do
+		local size = rng:NextNumber(12, 22)
+		local side = if rng:NextNumber() < 0.5 then -1 else 1
+		local x = side * (half + 1 + size * 0.9 + rng:NextNumber(0, 8))
+		rock(world, Vector3.new(size, size * 0.8, size), CFrame.new(x, size * 0.15, rng:NextNumber(40, 120)) * randomRotation(), mountain)
+	end
+
+	-- Torbogen mit Schild
+	local wood = Color3.fromRGB(110, 78, 48)
+	for _, side in { -1, 1 } do
+		block({ Name = "Pillar", Size = Vector3.new(2, 16, 2), CFrame = CFrame.new(side * (half + 1), 8, ENTRANCE_START.Z - 1), Color = wood, Material = Enum.Material.Wood, Parent = world })
+		torch(world, Vector3.new(side * (half + 1), 12, ENTRANCE_START.Z - 2.2), Color3.fromRGB(255, 170, 90))
+	end
+	local sign = block({ Name = "CaveSign", Size = Vector3.new(18, 4, 1), CFrame = CFrame.new(0, 17, ENTRANCE_START.Z - 1), Color = wood, Material = Enum.Material.Wood, Parent = world })
+	addText(sign, Enum.NormalId.Front, "⛏ KRISTALLHÖHLE ⛏", Color3.fromRGB(255, 220, 140))
+
+	world.Parent = workspace
+end
+
+-- ── Base ────────────────────────────────────────────────────────
+
+local METAL = Color3.fromRGB(150, 155, 165)
+local DARK_METAL = Color3.fromRGB(55, 58, 66)
+local UPRIGHT = CFrame.Angles(0, 0, math.rad(90)) -- dreht Zylinder (Achse X) senkrecht
+
+local function buildAcidCanister(parent, position: Vector3)
+	local model = Create("Model", { Name = "AcidCanister" })
+	block({ Name = "Stand", Size = Vector3.new(11, 1.5, 11), CFrame = CFrame.new(position + Vector3.new(0, 0.75, 0)), Color = DARK_METAL, Material = Enum.Material.DiamondPlate, Parent = model })
+	local tank = block({
+		Name = "Tank",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(10, 8, 8),
+		CFrame = CFrame.new(position + Vector3.new(0, 6.5, 0)) * UPRIGHT,
+		Color = Color3.fromRGB(200, 255, 220),
+		Material = Enum.Material.Glass,
+		Transparency = 0.6,
+		Parent = model,
+	})
+	block({
+		Name = "Liquid",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(7, 7.4, 7.4),
+		CFrame = CFrame.new(position + Vector3.new(0, 5.1, 0)) * UPRIGHT,
+		Color = Color3.fromRGB(120, 255, 90),
+		Material = Enum.Material.Neon,
+		Transparency = 0.25,
+		CanCollide = false,
+		Parent = model,
+	})
+	for _, height in { 1.8, 6.5, 11.2 } do
+		block({ Name = "Ring", Shape = Enum.PartType.Cylinder, Size = Vector3.new(0.5, 8.6, 8.6), CFrame = CFrame.new(position + Vector3.new(0, height, 0)) * UPRIGHT, Color = METAL, Material = Enum.Material.Metal, Parent = model })
+	end
+	block({ Name = "Outlet", Size = Vector3.new(1, 2, 2), CFrame = CFrame.new(position + Vector3.new(4.5, 7.5, 0)), Color = METAL, Material = Enum.Material.Metal, Parent = model })
+	model.PrimaryPart = tank
+	model.Parent = parent
+end
+
+local function buildRefinery(parent, position: Vector3)
+	local model = Create("Model", { Name = "Refinery" })
+	local body = block({ Name = "Body", Size = Vector3.new(10, 9, 9), CFrame = CFrame.new(position + Vector3.new(0, 4.5, 0)), Color = Color3.fromRGB(60, 64, 72), Material = Enum.Material.DiamondPlate, Parent = model })
+	block({ Name = "Stripe", Size = Vector3.new(10.2, 1, 9.2), CFrame = CFrame.new(position + Vector3.new(0, 2, 0)), Color = Color3.fromRGB(255, 190, 40), Material = Enum.Material.SmoothPlastic, Parent = model })
+	block({ Name = "Lamp", Size = Vector3.new(4, 1.2, 0.4), CFrame = CFrame.new(position + Vector3.new(0, 6, -4.7)), Color = Color3.fromRGB(70, 70, 70), Material = Enum.Material.Neon, Parent = model })
+	block({ Name = "Chimney", Shape = Enum.PartType.Cylinder, Size = Vector3.new(6, 2.4, 2.4), CFrame = CFrame.new(position + Vector3.new(2.5, 12, 2)) * UPRIGHT, Color = DARK_METAL, Material = Enum.Material.Metal, Parent = model })
+	block({ Name = "Inlet", Size = Vector3.new(1, 2, 2), CFrame = CFrame.new(position + Vector3.new(-5.5, 7.5, 0)), Color = METAL, Material = Enum.Material.Metal, Parent = model })
+	block({ Name = "Output", Size = Vector3.new(3, 0.4, 3), CFrame = CFrame.new(position + Vector3.new(-2, 9.2, -1.5)), Color = Color3.fromRGB(255, 200, 60), Material = Enum.Material.Neon, Parent = model })
+	model.PrimaryPart = body
+	model.Parent = parent
+end
+
+local function buildShop(parent, cframe: CFrame)
+	local model = Create("Model", { Name = "ShopStand" })
+	local wood = Color3.fromRGB(140, 95, 55)
+	local counter = block({ Name = "Counter", Size = Vector3.new(12, 3.5, 3), CFrame = cframe * CFrame.new(0, 1.75, 0), Color = wood, Material = Enum.Material.Wood, Parent = model })
+	block({ Name = "CounterTop", Size = Vector3.new(12.4, 0.4, 3.4), CFrame = cframe * CFrame.new(0, 3.7, 0), Color = wood:Lerp(Color3.new(0, 0, 0), 0.3), Material = Enum.Material.Wood, Parent = model })
+	for _, x in { -6, 6 } do
+		block({ Name = "Post", Size = Vector3.new(0.6, 8, 0.6), CFrame = cframe * CFrame.new(x, 4, 1.5), Color = wood, Material = Enum.Material.Wood, Parent = model })
+	end
+	block({ Name = "Roof", Size = Vector3.new(14, 0.6, 6), CFrame = cframe * CFrame.new(0, 8.3, 0.5), Color = Color3.fromRGB(200, 60, 60), Material = Enum.Material.Fabric, Parent = model })
+	local sign = block({ Name = "Sign", Size = Vector3.new(10, 2.5, 0.4), CFrame = cframe * CFrame.new(0, 9.9, -1), Color = Color3.fromRGB(35, 35, 40), Material = Enum.Material.SmoothPlastic, Parent = model })
+	addText(sign, Enum.NormalId.Front, "⛏ SHOP", Color3.fromRGB(255, 205, 60))
+	model.PrimaryPart = counter
+	model.Parent = parent
+end
+
+local function buildBase()
+	local base = Create("Model", { Name = "Base" })
+	local spawnPosition = Vector3.new(0, 1.5, -38)
+
+	block({ Name = "Platform", Size = Vector3.new(90, 1, 70), CFrame = CFrame.new(0, 0.5, -15), Color = Color3.fromRGB(140, 138, 132), Material = Enum.Material.Concrete, Parent = base })
+	block({ Name = "Path", Size = Vector3.new(10, 0.4, 30), CFrame = CFrame.new(0, 0.2, 35), Color = Color3.fromRGB(160, 140, 100), Material = Enum.Material.Ground, Parent = base })
+	Create("SpawnLocation", {
+		Name = "SpawnLocation",
+		Anchored = true,
+		Size = Vector3.new(14, 1, 14), -- groß genug für 8 Spieler gleichzeitig
+		CFrame = CFrame.new(spawnPosition) * CFrame.Angles(0, math.pi, 0), -- Blick Richtung Höhle (+Z)
+		Duration = 0,
+		Color = Color3.fromRGB(90, 160, 255),
+		Material = Enum.Material.SmoothPlastic,
+		Parent = base,
+	})
+
+	-- Verarbeitungskette: Kanister (links) → Rohr (über Kopfhöhe) → Raffinerie (rechts)
+	buildAcidCanister(base, Vector3.new(-20, 1, -10))
+	buildRefinery(base, Vector3.new(20, 1, -10))
+	local pipeStart, pipeEnd = Vector3.new(-15, 8.5, -10), Vector3.new(14, 8.5, -10)
+	block({
+		Name = "Pipe",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new((pipeEnd - pipeStart).Magnitude, 1.8, 1.8),
+		CFrame = CFrame.new((pipeStart + pipeEnd) / 2),
+		Color = Color3.fromRGB(180, 255, 190),
+		Material = Enum.Material.Glass,
+		Transparency = 0.5,
+		Parent = base,
+	})
+	for _, x in { -6, 6 } do
+		block({ Name = "PipeSupport", Size = Vector3.new(0.6, 7, 0.6), CFrame = CFrame.new(x, 4.5, -10), Color = DARK_METAL, Material = Enum.Material.Metal, Parent = base })
+	end
+
+	-- Shop (Front zeigt zum Spawn) & Infotafel
+	buildShop(base, CFrame.new(-28, 1, -36) * CFrame.Angles(0, -math.pi / 2, 0))
+	local boardCFrame = CFrame.lookAt(Vector3.new(18, 1, -36), Vector3.new(spawnPosition.X, 1, spawnPosition.Z))
+	for _, x in { -4, 4 } do
+		block({ Name = "BoardPost", Size = Vector3.new(0.5, 5, 0.5), CFrame = boardCFrame * CFrame.new(x, 2.5, 0.3), Color = DARK_METAL, Material = Enum.Material.Metal, Parent = base })
+	end
+	local board = block({ Name = "InfoBoard", Size = Vector3.new(10, 6, 0.4), CFrame = boardCFrame * CFrame.new(0, 6, 0), Color = Color3.fromRGB(40, 44, 52), Material = Enum.Material.SmoothPlastic, Parent = base })
+	addText(board, Enum.NormalId.Front, "SO FUNKTIONIERT'S\n1. Erze in der Höhle abbauen\n2. Erze in den Säurekanister füllen\n3. Raffinerie zahlt Geld aus\n4. Im Shop upgraden", Color3.new(1, 1, 1))
+
+	-- Laternen
+	for _, position in { Vector3.new(-42, 1, -48), Vector3.new(42, 1, -48), Vector3.new(-42, 1, 18), Vector3.new(42, 1, 18) } do
+		block({ Name = "LampPost", Size = Vector3.new(0.6, 10, 0.6), CFrame = CFrame.new(position + Vector3.new(0, 5, 0)), Color = DARK_METAL, Material = Enum.Material.Metal, Parent = base })
+		local bulb = block({ Name = "Bulb", Shape = Enum.PartType.Ball, Size = Vector3.one * 1.4, CFrame = CFrame.new(position + Vector3.new(0, 10.5, 0)), Color = Color3.fromRGB(255, 230, 170), Material = Enum.Material.Neon, Parent = base })
+		Create("PointLight", { Range = 30, Brightness = 1.2, Color = Color3.fromRGB(255, 220, 160), Parent = bulb })
+	end
+
+	base.Parent = workspace
+end
+
+-- ── Licht & Atmosphäre ──────────────────────────────────────────
+
+local function setupLighting()
+	Lighting.ClockTime = 15
+	Lighting.Brightness = 2
+	Lighting.Ambient = Color3.fromRGB(34, 32, 40) -- bestimmt, wie dunkel die Höhle ohne Fackeln ist
+	Lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 138)
+	Lighting.GlobalShadows = true
+	if not Lighting:FindFirstChildOfClass("Atmosphere") then
+		Create("Atmosphere", { Density = 0.3, Offset = 0.1, Color = Color3.fromRGB(199, 190, 175), Decay = Color3.fromRGB(92, 80, 70), Glare = 0, Haze = 1.2, Parent = Lighting })
+	end
+	if not Lighting:FindFirstChildOfClass("BloomEffect") then
+		Create("BloomEffect", { Intensity = 0.7, Size = 28, Threshold = 1.4, Parent = Lighting }) -- lässt Kristalle leuchten
+	end
+end
+
+function MapBuilder.BuildIfMissing()
+	local built = false
+	if not workspace:FindFirstChild("Cave") then
+		buildCave()
+		if not workspace:FindFirstChild("World") then
+			buildWorld()
+		end
+		built = true
+	end
+	if not workspace:FindFirstChild("Base") then
+		buildBase()
+		built = true
+	end
+	if built then
+		setupLighting()
+		print("[MapBuilder] Prototyp-Map gebaut.")
+	end
+end
+
+return MapBuilder
+]]></ProtectedString>
+					<string name="ScriptGuid">{C0BAB7D9-547C-4C35-90BE-2AE8F6E8AACF}</string>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">MapBuilder</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003ea</UniqueId>
+				</Properties>
+			</Item>
+		</Item>
+	</Item>
+	<Item class="ServerStorage" referent="RBXA863C902FD9343A0A2C2382174047A77">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">ServerStorage</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003d7</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="VideoService" referent="RBX120FBCE6157C45CA9B3D33E0B5B8B9A1">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">VideoService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003db</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="HttpService" referent="RBX9D09899F45D64D8BB871DAD866CD83EC">
+		<Properties>
+			<bool name="HttpEnabled">false</bool>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">HttpService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003dc</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="Lighting" referent="RBX578F380A1F714612A19387F4F51BD3BF">
+		<Properties>
+			<Color3 name="Ambient">
+				<R>0.5</R>
+				<G>0.5</G>
+				<B>0.5</B>
+			</Color3>
+			<float name="Brightness">1</float>
+			<Color3 name="ColorShift_Bottom">
+				<R>0</R>
+				<G>0</G>
+				<B>0</B>
+			</Color3>
+			<Color3 name="ColorShift_Top">
+				<R>0</R>
+				<G>0</G>
+				<B>0</B>
+			</Color3>
+			<float name="EnvironmentDiffuseScale">0</float>
+			<float name="EnvironmentSpecularScale">0</float>
+			<float name="ExposureCompensation">0</float>
+			<token name="ExtendLightRangeTo120">0</token>
+			<Color3 name="FogColor">
+				<R>0.75</R>
+				<G>0.75</G>
+				<B>0.75</B>
+			</Color3>
+			<float name="FogEnd">100000</float>
+			<float name="FogStart">0</float>
+			<float name="GeographicLatitude">41.7332993</float>
+			<bool name="GlobalShadows">false</bool>
+			<token name="LightAttenuationMode">0</token>
+			<token name="LightingStyle">0</token>
+			<Color3 name="OutdoorAmbient">
+				<R>0.5</R>
+				<G>0.5</G>
+				<B>0.5</B>
+			</Color3>
+			<bool name="Outlines">true</bool>
+			<bool name="PrioritizeLightingQuality">true</bool>
+			<float name="ShadowSoftness">0.5</float>
+			<token name="Technology">4</token>
+			<string name="TimeOfDay">14:00:00</string>
+			<BinaryString name="AttributesSerialize">AQAAACYAAABSQlhfTGlnaHRpbmdUZWNobm9sb2d5VW5pZmllZE1pZ3JhdGlvbgMB</BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">Lighting</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000406</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="LodDataService" referent="RBX67D255ABA07940FA9CA7DEBD2A3C41E9">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">LodDataService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000409</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="VideoScreenCaptureService" referent="RBX3DAD577E7EA347FABD639F6EBCCC495F">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">VideoScreenCaptureService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000040b</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="TestService" referent="RBX8471DFCED643442F9189173A7B34AEBB">
+		<Properties>
+			<bool name="AutoRuns">true</bool>
+			<string name="Description"></string>
+			<bool name="ExecuteWithStudioRun">false</bool>
+			<bool name="IsPhysicsEnvironmentalThrottled">true</bool>
+			<bool name="IsSleepAllowed">true</bool>
+			<int name="NumberOfPlayers">0</int>
+			<double name="SimulateSecondsLag">0</double>
+			<bool name="ThrottlePhysicsToRealtime">true</bool>
+			<double name="Timeout">10</double>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">TestService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000049b</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="SerializationService" referent="RBX7CC213A7C7EE40FFA7131435A437840C">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">SerializationService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d2000000690</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="VirtualInputManager" referent="RBXBEA6177FC64D4119A69803A130EB3653">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">VirtualInputManager</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000069a</UniqueId>
+		</Properties>
+	</Item>
+	<SharedStrings>
+		<SharedString md5="leDEa27wHRPaBssaK0OoqQ==">AQAAABUAAAACAAAAan8/AAUAAAAAAAADAAAAP39rIAMAAAAAAAAEAAAAf2Y/MAMAAAAAAAAF
+AAAAilY+UAMAAAAAAAAGAAAAj35fEAUAAAAAAAAHAAAAi21PEAIAAAAAAAAIAAAAZmxvgAMA
+AAAAAAAJAAAAZbDqEAYAAAAAAAAKAAAAw8faMAUAAAAAAAALAAAAiVpHkAMAAAAAAAAMAAAA
+Oi4kQAUAAAAAAAANAAAAHh4lFAMAAAAAAAAOAAAAZlw7UAUAAAAAAAAPAAAA6JxKJAMAAAAA
+AAAQAAAAc3trYAUAAAAAAAARAAAAhHtacAMAAAAAAAASAAAAgcLgAAYAAAAAAAATAAAAc4RK
+BAUAAAAAAAAUAAAAxr21cAUAAAAAAAAVAAAAzq2UNAMAAAAAAAAWAAAAlJSMRAMAAAAAAAA=</SharedString>
+		<SharedString md5="yuZpQdnvvUBOTYh1jqZ2cA=="></SharedString>
+	</SharedStrings>
+</roblox>
