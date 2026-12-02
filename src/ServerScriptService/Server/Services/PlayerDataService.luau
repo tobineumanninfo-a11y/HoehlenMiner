@@ -46,6 +46,7 @@ local function getDefaultData()
 		Upgrades = { Speed = 0, MiningSpeed = 0, Strength = 0, Backpack = 0 },
 		Ores = {}, -- getragene Erze: { [OreId] = Anzahl }
 		Stats = { TotalMined = 0, TotalEarned = 0 },
+		Pets = {}, -- { [PetId] = { Name, Equipped, Obtained } } (siehe PetService)
 	}
 end
 

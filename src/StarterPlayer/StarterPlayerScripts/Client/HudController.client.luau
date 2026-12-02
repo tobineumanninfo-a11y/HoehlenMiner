@@ -98,7 +98,7 @@ local function render(data)
 
 	local full = data.OreCount >= derived.Capacity
 	backpackLabel.Text = if full
-		then `🎒 {data.OreCount} / {derived.Capacity} – VOLL! Zurück zur Base`
+		then `🎒 {data.OreCount} / {derived.Capacity} – VOLL! Zurück zum Grundstück`
 		else `🎒 {data.OreCount} / {derived.Capacity} Erze`
 	backpackLabel.TextColor3 = if full then COLORS.Full else COLORS.Text
 	barFill.BackgroundColor3 = if full then COLORS.Full else COLORS.Bar
@@ -173,4 +173,4 @@ end
 ClientState.Observe(render)
 Remotes.Notify.OnClientEvent:Connect(notify)
 
-task.delay(2, notify, "Willkommen! Die Höhle liegt geradeaus – bau Erze ab und bring sie zum Säurekanister.", "Info")
+task.delay(2, notify, "Willkommen auf deinem Grundstück! Bau in der Höhle (Mitte der Map) Erze ab und füll sie hier in deinen Säurekanister.", "Info")

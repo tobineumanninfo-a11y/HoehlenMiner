@@ -1,9 +1,10 @@
 -- ProcessingService (ModuleScript) · ServerScriptService/Server/Services
--- Base-Kette: Erze in den Säurekanister füllen → Auflösen (Timer) → Erzlösung fliegt durchs Rohr
+-- Säure-Maschine: Erze in den Säurekanister füllen → Auflösen (Timer) → Erzlösung fliegt durchs Rohr
 -- → Raffinerie verarbeitet (Timer) → Geld an den Besitzer.
--- Mehrspieler: Jeder Spieler hat eine eigene Warteschlange; alle Spieler werden PARALLEL verarbeitet.
+-- Jedes Grundstück (Workspace.Plots/PlotN) hat seine eigene Maschine; nur der Besitzer kann sie benutzen.
+-- Jeder Spieler hat eine eigene Warteschlange; alle Spieler werden PARALLEL verarbeitet.
 -- Die Anzeigen über den Maschinen zeigen eine Zeile (mit Fortschrittsbalken) pro laufender Ladung.
--- Erwartet im Workspace: Base/AcidCanister (Tank, Liquid, Outlet) und Base/Refinery (Body, Inlet, Lamp, Chimney, Output).
+-- Erwartet pro Grundstück: AcidCanister (Tank, Liquid, Outlet) und Refinery (Body, Inlet, Lamp, Chimney, Output).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -14,7 +15,9 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Create = require(Shared:WaitForChild("Create"))
+local PetConfig = require(Shared:WaitForChild("PetConfig"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local PlotService = require(script.Parent:WaitForChild("PlotService"))
 
 local ProcessingService = {}
 
@@ -22,18 +25,36 @@ local ACID_COLOR = Color3.fromRGB(120, 255, 90)
 local REFINERY_COLOR = Color3.fromRGB(255, 190, 40)
 local LAMP_OFF = Color3.fromRGB(70, 70, 70)
 
-type Batch = { Owner: Player, Count: number, Value: number, Color: Color3 }
+-- Eine Säure-Maschine (eine pro Grundstück)
+type Machine = {
+	Plot: Model,
+	Canister: Model,
+	Liquid: BasePart?,
+	Outlet: BasePart,
+	Inlet: BasePart,
+	Lamp: BasePart?,
+	Bubbles: ParticleEmitter?,
+	Smoke: ParticleEmitter?,
+	Coins: ParticleEmitter?,
+	AcidBoard: any,
+	RefineryBoard: any,
+	ActiveAcid: number,
+	ActiveRefine: number,
+}
+
+type Batch = { Owner: Player, Machine: Machine, Count: number, Value: number, Color: Color3 }
 
 local playerQueues: { [Player]: { Batch } } = {} -- wartende Ladungen je Spieler
 local activeWorkers: { [Player]: boolean } = {} -- läuft für den Spieler gerade ein Worker?
 local pendingCount: { [Player]: number } = {} -- Ladungen eines Spielers irgendwo in der Kette
-local activeAcid, activeRefine = 0, 0
+local machines: { [Model]: Machine } = {} -- Grundstück → Maschine
 local rng = Random.new()
 
--- Maschinen-Teile (werden in Init gesucht)
-local canister, liquid, outlet, inlet, lamp
-local bubbles, smoke, coins
-local acidBoard, refineryBoard
+-- Bonus der ausgerüsteten Pets (siehe PetConfig / PetService)
+local function getPetMultiplier(player: Player): number
+	local data = PlayerDataService.GetData(player)
+	return if data then PetConfig.GetMultiplier(data.Pets) else 1
+end
 
 -- ── Status-Anzeige mit einer Zeile pro Ladung ───────────────────
 
@@ -152,13 +173,13 @@ local function tweenColor(part: BasePart?, color: Color3)
 end
 
 -- Kleine Erzbrocken fliegen vom Spieler in den Kanister
-local function throwChunks(player: Player, ores: { [string]: number })
+local function throwChunks(player: Player, machine: Machine, ores: { [string]: number })
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not root then
 		return
 	end
-	local boxCFrame, boxSize = canister:GetBoundingBox()
+	local boxCFrame, boxSize = machine.Canister:GetBoundingBox()
 	local target = boxCFrame.Position + Vector3.new(0, boxSize.Y / 2, 0)
 	local thrown = 0
 	for oreId, amount in ores do
@@ -209,20 +230,21 @@ local function dissolve(batch: Batch)
 	local settings = Config.Processing
 	local duration = math.min(settings.AcidMaxTime, settings.AcidBaseTime + settings.AcidTimePerOre * batch.Count)
 	local name = batch.Owner.DisplayName
+	local machine = batch.Machine
 
-	activeAcid += 1
-	setEmitter(bubbles, true)
-	tweenColor(liquid, batch.Color) -- Säure färbt sich nach der neuesten Ladung
-	local row = acidBoard.AddRow()
+	machine.ActiveAcid += 1
+	setEmitter(machine.Bubbles, true)
+	tweenColor(machine.Liquid, batch.Color) -- Säure färbt sich nach der neuesten Ladung
+	local row = machine.AcidBoard.AddRow()
 	local ok, err = pcall(runTimer, duration, function(alpha)
 		row.SetProgress(alpha)
 		row.SetText(`{name}: {batch.Count} Erze lösen sich auf … {math.floor(alpha * 100)} %`)
 	end)
 	row.Remove()
-	activeAcid -= 1
-	if activeAcid == 0 then
-		setEmitter(bubbles, false)
-		tweenColor(liquid, ACID_COLOR)
+	machine.ActiveAcid -= 1
+	if machine.ActiveAcid == 0 then
+		setEmitter(machine.Bubbles, false)
+		tweenColor(machine.Liquid, ACID_COLOR)
 	end
 	if not ok then
 		error(err)
@@ -235,7 +257,7 @@ local function transfer(batch: Batch)
 		Name = "Erzloesung",
 		Shape = Enum.PartType.Ball,
 		Size = Vector3.one * 1.3,
-		CFrame = outlet.CFrame,
+		CFrame = batch.Machine.Outlet.CFrame,
 		Color = batch.Color,
 		Material = Enum.Material.Neon,
 		Anchored = true,
@@ -245,7 +267,7 @@ local function transfer(batch: Batch)
 		Parent = workspace,
 	})
 	local tween = TweenService:Create(blob, TweenInfo.new(Config.Processing.TransferTime, Enum.EasingStyle.Sine), {
-		CFrame = inlet.CFrame,
+		CFrame = batch.Machine.Inlet.CFrame,
 	})
 	tween:Play()
 	tween.Completed:Wait()
@@ -255,21 +277,22 @@ end
 -- Schritt 3: Raffinerie verarbeitet (parallel für alle Ladungen) und zahlt aus
 local function refine(batch: Batch)
 	local name = batch.Owner.DisplayName
-	activeRefine += 1
-	setEmitter(smoke, true)
-	if lamp then
-		lamp.Color = REFINERY_COLOR
+	local machine = batch.Machine
+	machine.ActiveRefine += 1
+	setEmitter(machine.Smoke, true)
+	if machine.Lamp then
+		machine.Lamp.Color = REFINERY_COLOR
 	end
-	local row = refineryBoard.AddRow()
+	local row = machine.RefineryBoard.AddRow()
 	local ok, err = pcall(runTimer, Config.Processing.RefineTime, function(alpha)
 		row.SetProgress(alpha)
 		row.SetText(`{name}: raffiniert … {math.floor(alpha * 100)} %`)
 	end)
-	activeRefine -= 1
-	if activeRefine == 0 then
-		setEmitter(smoke, false)
-		if lamp then
-			lamp.Color = LAMP_OFF
+	machine.ActiveRefine -= 1
+	if machine.ActiveRefine == 0 then
+		setEmitter(machine.Smoke, false)
+		if machine.Lamp then
+			machine.Lamp.Color = LAMP_OFF
 		end
 	end
 	if not ok then
@@ -277,13 +300,13 @@ local function refine(batch: Batch)
 		error(err)
 	end
 
-	local payout = math.floor(batch.Value * Config.Processing.PayoutMultiplier)
+	local payout = math.floor(batch.Value * Config.Processing.PayoutMultiplier * getPetMultiplier(batch.Owner))
 	if batch.Owner.Parent == Players then -- Besitzer noch im Spiel?
 		PlayerDataService.AddCash(batch.Owner, payout)
 		Remotes.Notify:FireClient(batch.Owner, `+{Config.FormatCash(payout)} verdient!`, "Cash")
 	end
-	if coins then
-		coins:Emit(30)
+	if machine.Coins then
+		machine.Coins:Emit(30)
 	end
 	row.SetProgress(1)
 	row.SetText(`✔ {name}: +{Config.FormatCash(payout)}`)
@@ -325,8 +348,14 @@ end
 
 -- ── Einfüllen ───────────────────────────────────────────────────
 
-local function onDeposit(player: Player)
+local function onDeposit(machine: Machine, player: Player)
 	if not PlayerDataService.GetData(player) then
+		return
+	end
+	if PlotService.GetOwner(machine.Plot) ~= player then
+		local own = PlotService.GetPlot(player)
+		local hint = if own then ` Deins ist Grundstück {own:GetAttribute("PlotIndex")}.` else ""
+		Remotes.Notify:FireClient(player, `Das ist nicht dein Grundstück!{hint}`, "Error")
 		return
 	end
 	if PlayerDataService.GetOreCount(player) == 0 then
@@ -354,6 +383,7 @@ local function onDeposit(player: Player)
 	playerQueues[player] = playerQueues[player] or {}
 	table.insert(playerQueues[player], {
 		Owner = player,
+		Machine = machine,
 		Count = count,
 		Value = value,
 		Color = if bestOre then bestOre.Color else ACID_COLOR,
@@ -362,26 +392,24 @@ local function onDeposit(player: Player)
 		task.spawn(runPlayerWorker, player)
 	end
 
-	throwChunks(player, ores)
-	local payout = math.floor(value * Config.Processing.PayoutMultiplier)
+	throwChunks(player, machine, ores)
+	local payout = math.floor(value * Config.Processing.PayoutMultiplier * getPetMultiplier(player))
 	Remotes.Notify:FireClient(player, `{count} Erze eingefüllt (Wert {Config.FormatCash(payout)}) – wird aufgelöst …`, "Success")
 end
 
-function ProcessingService.Init()
-	local base = workspace:FindFirstChild("Base")
-	canister = base and base:FindFirstChild("AcidCanister")
-	local refinery = base and base:FindFirstChild("Refinery")
+-- Richtet die Maschine eines Grundstücks ein (Partikel, Anzeigen, Einfüll-Prompt)
+local function setupMachine(plot: Model): Machine?
+	local canister = plot:FindFirstChild("AcidCanister")
+	local refinery = plot:FindFirstChild("Refinery")
 	if not canister or not refinery then
-		warn("[Processing] Workspace.Base.AcidCanister oder .Refinery fehlt – Verarbeitung deaktiviert.")
-		return
+		warn(`[Processing] {plot.Name}: AcidCanister oder Refinery fehlt – Maschine deaktiviert.`)
+		return nil
 	end
 
 	local tank = canister:FindFirstChild("Tank") or canister.PrimaryPart or canister:FindFirstChildWhichIsA("BasePart", true)
-	liquid = canister:FindFirstChild("Liquid")
-	outlet = canister:FindFirstChild("Outlet") or tank
+	local liquid = canister:FindFirstChild("Liquid")
 	local body = refinery:FindFirstChild("Body") or refinery.PrimaryPart or refinery:FindFirstChildWhichIsA("BasePart", true)
-	inlet = refinery:FindFirstChild("Inlet") or body
-	lamp = refinery:FindFirstChild("Lamp")
+	local bubbles, smoke
 
 	-- Partikel (Zylinder sind um 90° gedreht → "Right" zeigt bei ihnen nach oben)
 	if liquid then
@@ -414,7 +442,7 @@ function ProcessingService.Init()
 			Parent = chimney,
 		})
 	end
-	coins = Create("ParticleEmitter", {
+	local coins = Create("ParticleEmitter", {
 		Name = "Coins",
 		Rate = 0,
 		EmissionDirection = Enum.NormalId.Top,
@@ -428,8 +456,21 @@ function ProcessingService.Init()
 		Parent = refinery:FindFirstChild("Output") or body,
 	})
 
-	acidBoard = createStatusBoard(tank, "🧪 Säurekanister", 6, ACID_COLOR, "Bereit – Erze hier einfüllen")
-	refineryBoard = createStatusBoard(body, "⚙ Raffinerie", 10.5, REFINERY_COLOR, "Wartet auf Erzlösung …")
+	local machine: Machine = {
+		Plot = plot,
+		Canister = canister,
+		Liquid = liquid,
+		Outlet = canister:FindFirstChild("Outlet") or tank,
+		Inlet = refinery:FindFirstChild("Inlet") or body,
+		Lamp = refinery:FindFirstChild("Lamp"),
+		Bubbles = bubbles,
+		Smoke = smoke,
+		Coins = coins,
+		AcidBoard = createStatusBoard(tank, "🧪 Säurekanister", 6, ACID_COLOR, "Bereit – Erze hier einfüllen"),
+		RefineryBoard = createStatusBoard(body, "⚙ Raffinerie", 10.5, REFINERY_COLOR, "Wartet auf Erzlösung …"),
+		ActiveAcid = 0,
+		ActiveRefine = 0,
+	}
 
 	local prompt = Create("ProximityPrompt", {
 		Name = "DepositPrompt",
@@ -440,7 +481,21 @@ function ProcessingService.Init()
 		RequiresLineOfSight = false,
 		Parent = tank,
 	})
-	prompt.Triggered:Connect(onDeposit)
+	prompt.Triggered:Connect(function(player)
+		onDeposit(machine, player)
+	end)
+	return machine
+end
+
+function ProcessingService.Init()
+	local plots = PlotService.GetPlots()
+	if #plots == 0 then
+		warn("[Processing] Keine Grundstücke gefunden – Verarbeitung deaktiviert.")
+		return
+	end
+	for _, plot in plots do
+		machines[plot] = setupMachine(plot)
+	end
 
 	-- Wer geht, dessen wartende Ladungen verfallen
 	Players.PlayerRemoving:Connect(function(player)

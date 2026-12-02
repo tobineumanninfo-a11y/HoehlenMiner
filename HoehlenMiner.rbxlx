@@ -42,7 +42,6 @@
 			<token name="PredictiveStreamingMode">0</token>
 			<token name="RejectCharacterDeletions">0</token>
 			<token name="RenderingCacheOptimizations">0</token>
-			<token name="ReplicateInstanceDestroySetting">0</token>
 			<token name="ReplicationFrequency">0</token>
 			<token name="ReplicationThroughput">0</token>
 			<token name="Retargeting">0</token>
@@ -103,6 +102,7 @@
 			<Ref name="PrimaryPart">null</Ref>
 			<float name="ScaleFactor">1</float>
 			<SharedString name="SlimHash">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<SharedString name="SlimNormalizationData">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 			<OptionalCoordinateFrame name="WorldPivotData">
 				<CFrame>
 					<X>0</X>
@@ -430,7 +430,7 @@ gcLgc4RKxr21zq2UlJSM]]></BinaryString>
 			<bool name="BanningEnabled">true</bool>
 			<bool name="CharacterAutoLoads">true</bool>
 			<int name="MaxPlayersInternal">12</int>
-			<int name="PreferredPlayersInternal">0</int>
+			<int name="PreferredPlayersInternal">1</int>
 			<float name="RespawnTime">5</float>
 			<bool name="UseStrafingAnimations">false</bool>
 			<BinaryString name="AttributesSerialize"></BinaryString>
@@ -1011,7 +1011,7 @@ local function render(data)
 
 	local full = data.OreCount >= derived.Capacity
 	backpackLabel.Text = if full
-		then `🎒 {data.OreCount} / {derived.Capacity} – VOLL! Zurück zur Base`
+		then `🎒 {data.OreCount} / {derived.Capacity} – VOLL! Zurück zum Grundstück`
 		else `🎒 {data.OreCount} / {derived.Capacity} Erze`
 	backpackLabel.TextColor3 = if full then COLORS.Full else COLORS.Text
 	barFill.BackgroundColor3 = if full then COLORS.Full else COLORS.Bar
@@ -1086,7 +1086,7 @@ end
 ClientState.Observe(render)
 Remotes.Notify.OnClientEvent:Connect(notify)
 
-task.delay(2, notify, "Willkommen! Die Höhle liegt geradeaus – bau Erze ab und bring sie zum Säurekanister.", "Info")
+task.delay(2, notify, "Willkommen auf deinem Grundstück! Bau in der Höhle (Mitte der Map) Erze ab und füll sie hier in deinen Säurekanister.", "Info")
 ]]></ProtectedString>
 						<bool name="Disabled">false</bool>
 						<Content name="LinkedSource"><null></null></Content>
@@ -1740,6 +1740,851 @@ refreshAll()
 						<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003f2</UniqueId>
 					</Properties>
 				</Item>
+				<Item class="LocalScript" referent="RBX20AD086ED4B74A5EBBC74818FABC3B8B">
+					<Properties>
+						<ProtectedString name="Source"><![CDATA[-- PetController (LocalScript) · StarterPlayerScripts/Client
+-- Pet-UI: Egg-Shop (öffnet sich am Stand "EggShop" in der Base) und Pet-Inventar (ausrüsten/ablegen).
+-- Kaufen und Würfeln passiert nur auf dem Server; der Client schickt Anfragen und zeigt den Stand aus ClientState.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local PetConfig = require(Shared:WaitForChild("PetConfig"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Create = require(Shared:WaitForChild("Create"))
+local ClientState = require(script.Parent:WaitForChild("ClientState"))
+
+local player = Players.LocalPlayer
+
+local COLORS = {
+	Panel = Color3.fromRGB(22, 24, 30),
+	Row = Color3.fromRGB(34, 37, 45),
+	Text = Color3.fromRGB(235, 235, 240),
+	Muted = Color3.fromRGB(160, 165, 175),
+	Accent = Color3.fromRGB(255, 205, 60),
+	Buy = Color3.fromRGB(60, 170, 90),
+	Equip = Color3.fromRGB(60, 130, 220),
+	Unequip = Color3.fromRGB(200, 120, 50),
+	TooExpensive = Color3.fromRGB(150, 60, 60),
+	Success = Color3.fromRGB(110, 230, 130),
+	Error = Color3.fromRGB(255, 95, 95),
+}
+
+local gui = Create("ScreenGui", {
+	Name = "Pets",
+	ResetOnSpawn = false,
+	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	Parent = player:WaitForChild("PlayerGui"),
+})
+
+-- ── Buttons links ───────────────────────────────────────────────
+
+local function sideButton(name: string, text: string, offsetY: number): TextButton
+	return Create("TextButton", {
+		Name = name,
+		AnchorPoint = Vector2.new(0, 0.5),
+		Position = UDim2.new(0, 12, 0.5, offsetY),
+		Size = UDim2.fromOffset(140, 44),
+		BackgroundColor3 = COLORS.Panel,
+		BackgroundTransparency = 0.1,
+		Font = Enum.Font.GothamBold,
+		TextSize = 16,
+		TextColor3 = COLORS.Text,
+		Text = text,
+		Parent = gui,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(0, 10) }),
+		Create("UIStroke", { Color = COLORS.Accent, Thickness = 2, Transparency = 0.4 }),
+	})
+end
+
+local petsButton = sideButton("PetsButton", "🐾 Pets", 0)
+
+-- ── Fenster-Vorlage ─────────────────────────────────────────────
+
+local function createWindow(name: string, title: string, maxSize: Vector2)
+	local frame = Create("Frame", {
+		Name = name,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(0.92, 0.8),
+		BackgroundColor3 = COLORS.Panel,
+		Visible = false,
+		Parent = gui,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(0, 12) }),
+		Create("UISizeConstraint", { MaxSize = maxSize }),
+		Create("UIStroke", { Color = COLORS.Accent, Thickness = 2, Transparency = 0.4 }),
+	})
+	Create("TextLabel", {
+		Position = UDim2.fromOffset(16, 10),
+		Size = UDim2.new(1, -70, 0, 30),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamBlack,
+		TextSize = 20,
+		TextColor3 = COLORS.Text,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = title,
+		Parent = frame,
+	})
+	local info = Create("TextLabel", {
+		Position = UDim2.fromOffset(16, 40),
+		Size = UDim2.new(1, -32, 0, 20),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamMedium,
+		TextSize = 14,
+		TextColor3 = COLORS.Muted,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		Text = "",
+		Parent = frame,
+	})
+	local close = Create("TextButton", {
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -10, 0, 8),
+		Size = UDim2.fromOffset(36, 36),
+		BackgroundColor3 = COLORS.Row,
+		Font = Enum.Font.GothamBold,
+		TextSize = 18,
+		TextColor3 = COLORS.Text,
+		Text = "✕",
+		Parent = frame,
+	}, { Create("UICorner", { CornerRadius = UDim.new(0, 8) }) })
+	close.Activated:Connect(function()
+		frame.Visible = false
+	end)
+	local list = Create("ScrollingFrame", {
+		Position = UDim2.fromOffset(12, 68),
+		Size = UDim2.new(1, -24, 1, -108),
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		CanvasSize = UDim2.new(),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		ScrollingDirection = Enum.ScrollingDirection.Y,
+		ScrollBarThickness = 6,
+		Parent = frame,
+	}, {
+		Create("UIPadding", {
+			PaddingTop = UDim.new(0, 4),
+			PaddingBottom = UDim.new(0, 4),
+			PaddingLeft = UDim.new(0, 4),
+			PaddingRight = UDim.new(0, 10),
+		}),
+	})
+	local status = Create("TextLabel", {
+		AnchorPoint = Vector2.new(0, 1),
+		Position = UDim2.new(0, 16, 1, -8),
+		Size = UDim2.new(1, -32, 0, 26),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamBold,
+		TextSize = 15,
+		TextColor3 = COLORS.Success,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = "",
+		Parent = frame,
+	})
+
+	local token = 0
+	local function setStatus(text: string, isError: boolean)
+		token += 1
+		local current = token
+		status.Text = text
+		status.TextColor3 = if isError then COLORS.Error else COLORS.Success
+		task.delay(3, function()
+			if token == current then
+				status.Text = ""
+			end
+		end)
+	end
+
+	return { Frame = frame, Info = info, List = list, SetStatus = setStatus }
+end
+
+local eggWindow = createWindow("EggShop", "🥚 Egg-Shop", Vector2.new(520, 360))
+local petWindow = createWindow("PetInventory", "🐾 Pet-Inventar", Vector2.new(600, 470))
+
+Create("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder, Parent = eggWindow.List })
+Create("UIGridLayout", {
+	CellSize = UDim2.fromOffset(130, 146),
+	CellPadding = UDim2.fromOffset(8, 8),
+	SortOrder = Enum.SortOrder.LayoutOrder,
+	Parent = petWindow.List,
+})
+
+local emptyLabel = Create("TextLabel", {
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.new(1, -40, 0, 40),
+	BackgroundTransparency = 1,
+	Font = Enum.Font.Gotham,
+	TextSize = 16,
+	TextColor3 = COLORS.Muted,
+	TextWrapped = true,
+	Text = "Noch keine Pets – kauf ein Ei im Egg-Shop!",
+	Visible = false,
+	Parent = petWindow.Frame,
+})
+
+local function toggle(window)
+	local open = not window.Frame.Visible
+	eggWindow.Frame.Visible = false
+	petWindow.Frame.Visible = false
+	window.Frame.Visible = open
+end
+
+-- Egg-Shop öffnet sich über den Prompt am Stand (Attribut "OpensEggShop")
+ProximityPromptService.PromptTriggered:Connect(function(prompt)
+	if prompt:GetAttribute("OpensEggShop") then
+		petWindow.Frame.Visible = false
+		eggWindow.Frame.Visible = true
+	end
+end)
+
+-- Wer sich vom Stand entfernt, dem schließt sich das Egg-Shop-Fenster
+task.spawn(function()
+	while true do
+		task.wait(0.5)
+		if eggWindow.Frame.Visible then
+			local base = workspace:FindFirstChild("Base")
+			local stand = base and base:FindFirstChild("EggShop")
+			local character = player.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if stand and root and (root.Position - stand:GetPivot().Position).Magnitude > Config.Shop.Range then
+				eggWindow.Frame.Visible = false
+			end
+		end
+	end
+end)
+petsButton.Activated:Connect(function()
+	toggle(petWindow)
+end)
+
+-- ── Server-Anfragen ─────────────────────────────────────────────
+
+local busy = false
+
+local function request(remote: RemoteFunction, argument: string, window)
+	if busy then
+		return
+	end
+	busy = true
+	local ok, success, message = pcall(remote.InvokeServer, remote, argument)
+	busy = false
+	if not ok then
+		window.SetStatus("Server nicht erreichbar.", true)
+	elseif type(message) == "string" then
+		window.SetStatus(message, not success)
+	end
+end
+
+-- ── Egg-Shop ────────────────────────────────────────────────────
+
+local eggButtons: { [string]: TextButton } = {}
+
+for eggName, egg in PetConfig.Eggs do
+	local row = Create("Frame", {
+		Name = eggName,
+		LayoutOrder = egg.LayoutOrder,
+		Size = UDim2.new(1, 0, 0, 84),
+		BackgroundColor3 = COLORS.Row,
+		Parent = eggWindow.List,
+	}, { Create("UICorner", { CornerRadius = UDim.new(0, 10) }) })
+
+	Create("Frame", {
+		Position = UDim2.new(0, 12, 0.5, -28),
+		Size = UDim2.fromOffset(44, 56),
+		BackgroundColor3 = egg.Color,
+		Parent = row,
+	}, { Create("UICorner", { CornerRadius = UDim.new(0.5, 0) }) })
+
+	Create("TextLabel", {
+		Position = UDim2.fromOffset(68, 10),
+		Size = UDim2.new(1, -200, 0, 24),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamBold,
+		TextSize = 18,
+		TextColor3 = COLORS.Text,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = eggName,
+		Parent = row,
+	})
+
+	local chances = {}
+	for _, entry in egg.Chances do
+		table.insert(chances, string.format("%s %g %%", entry.Pet, PetConfig.GetChancePercent(eggName, entry.Pet)))
+	end
+	Create("TextLabel", {
+		Position = UDim2.fromOffset(68, 36),
+		Size = UDim2.new(1, -200, 0, 38),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.Gotham,
+		TextSize = 13,
+		TextColor3 = COLORS.Muted,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Top,
+		TextWrapped = true,
+		Text = table.concat(chances, " · "),
+		Parent = row,
+	})
+
+	local button = Create("TextButton", {
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, -12, 0.5, 0),
+		Size = UDim2.fromOffset(116, 52),
+		BackgroundColor3 = COLORS.Buy,
+		Font = Enum.Font.GothamBold,
+		TextSize = 15,
+		TextColor3 = COLORS.Text,
+		Text = `Kaufen\n{Config.FormatCash(egg.Price)}`,
+		Parent = row,
+	}, { Create("UICorner", { CornerRadius = UDim.new(0, 8) }) })
+	button.Activated:Connect(function()
+		request(Remotes.BuyEgg, eggName, eggWindow)
+	end)
+	eggButtons[eggName] = button
+end
+
+-- ── Inventar ────────────────────────────────────────────────────
+
+local function sortedPets(pets)
+	local list = {}
+	for id, pet in pets do
+		if type(pet) == "table" and PetConfig.Pets[pet.Name] then
+			table.insert(list, { Id = id, Name = pet.Name, Equipped = pet.Equipped == true })
+		end
+	end
+	table.sort(list, function(a, b)
+		if a.Equipped ~= b.Equipped then
+			return a.Equipped
+		end
+		local multiplierA = PetConfig.Pets[a.Name].Multiplier
+		local multiplierB = PetConfig.Pets[b.Name].Multiplier
+		if multiplierA ~= multiplierB then
+			return multiplierA > multiplierB
+		end
+		return a.Id < b.Id
+	end)
+	return list
+end
+
+local function createPetCard(pet, index: number)
+	local definition = PetConfig.Pets[pet.Name]
+	local rarityColor = PetConfig.RarityColors[definition.Rarity] or COLORS.Muted
+
+	local card = Create("Frame", {
+		Name = pet.Id,
+		LayoutOrder = index,
+		BackgroundColor3 = COLORS.Row,
+		Parent = petWindow.List,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(0, 10) }),
+		Create("UIStroke", { Color = if pet.Equipped then COLORS.Success else rarityColor, Thickness = 2 }),
+	})
+	Create("Frame", {
+		Position = UDim2.new(0.5, -22, 0, 10),
+		Size = UDim2.fromOffset(44, 44),
+		BackgroundColor3 = definition.Color,
+		Parent = card,
+	}, { Create("UICorner", { CornerRadius = UDim.new(0.5, 0) }) })
+	Create("TextLabel", {
+		Position = UDim2.fromOffset(4, 58),
+		Size = UDim2.new(1, -8, 0, 20),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamBold,
+		TextSize = 16,
+		TextColor3 = COLORS.Text,
+		Text = definition.DisplayName,
+		Parent = card,
+	})
+	Create("TextLabel", {
+		Position = UDim2.fromOffset(4, 78),
+		Size = UDim2.new(1, -8, 0, 18),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.Gotham,
+		TextSize = 13,
+		TextColor3 = rarityColor,
+		Text = string.format("%s · x%.1f", definition.Rarity, definition.Multiplier),
+		Parent = card,
+	})
+	local button = Create("TextButton", {
+		Position = UDim2.fromOffset(8, 104),
+		Size = UDim2.new(1, -16, 0, 32),
+		BackgroundColor3 = if pet.Equipped then COLORS.Unequip else COLORS.Equip,
+		Font = Enum.Font.GothamBold,
+		TextSize = 14,
+		TextColor3 = COLORS.Text,
+		Text = if pet.Equipped then "Ablegen" else "Ausrüsten",
+		Parent = card,
+	}, { Create("UICorner", { CornerRadius = UDim.new(0, 8) }) })
+	button.Activated:Connect(function()
+		request(if pet.Equipped then Remotes.UnequipPet else Remotes.EquipPet, pet.Id, petWindow)
+	end)
+end
+
+local lastSignature = nil
+
+local function render(data)
+	local pets = if type(data.Pets) == "table" then data.Pets else {}
+
+	eggWindow.Info.Text = `Dein Geld: {Config.FormatCash(data.Cash)}`
+	for eggName, button in eggButtons do
+		button.BackgroundColor3 = if data.Cash >= PetConfig.Eggs[eggName].Price then COLORS.Buy else COLORS.TooExpensive
+	end
+
+	-- Karten nur neu bauen, wenn sich die Pets wirklich geändert haben (DataUpdated kommt auch bei jedem Erz)
+	local list = sortedPets(pets)
+	local parts = {}
+	for _, pet in list do
+		table.insert(parts, pet.Id .. (if pet.Equipped then "+" else "-"))
+	end
+	local signature = table.concat(parts, ",")
+	if signature ~= lastSignature then
+		lastSignature = signature
+		for _, child in petWindow.List:GetChildren() do
+			if child:IsA("GuiObject") then
+				child:Destroy()
+			end
+		end
+		for index, pet in list do
+			createPetCard(pet, index)
+		end
+	end
+
+	local total, equipped = PetConfig.CountPets(pets)
+	emptyLabel.Visible = total == 0
+	petWindow.Info.Text = string.format(
+		"Pets %d/%d · Ausgerüstet %d/%d · Bonus x%.2f auf Raffinerie-Geld",
+		total,
+		PetConfig.MaxInventory,
+		equipped,
+		PetConfig.MaxEquipped,
+		PetConfig.GetMultiplier(pets)
+	)
+	petsButton.Text = `🐾 Pets ({total})`
+end
+
+ClientState.Observe(render)
+]]></ProtectedString>
+						<bool name="Disabled">false</bool>
+						<Content name="LinkedSource"><null></null></Content>
+						<token name="RunContext">0</token>
+						<string name="ScriptGuid">{EBE03CA0-501A-485E-B406-54FC60F763E8}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">PetController</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">67a8694c412477b80b21a1170000083e</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="LocalScript" referent="RBX464F320BDE7546B99172909342009BEE">
+					<Properties>
+						<ProtectedString name="Source"><![CDATA[-- EggHatchController (LocalScript) · StarterPlayerScripts/Client
+-- Spielt die Schlüpf-Animation ab, wenn der Server ein Ei vergibt (Remotes.EggHatched):
+-- Das Ei wackelt in drei immer stärkeren Stößen und bekommt Risse, zittert zum Schluss,
+-- dann Blitz und das Pet erscheint. Mehrere Eier kurz hintereinander werden nacheinander gezeigt.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local PetConfig = require(Shared:WaitForChild("PetConfig"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Create = require(Shared:WaitForChild("Create"))
+
+local player = Players.LocalPlayer
+
+-- ── Einstellungen ───────────────────────────────────────────────────
+
+local WOBBLES = { -- drei Wackel-Stöße, jeder stärker als der vorige
+	{ Duration = 0.55, Angle = 10, Speed = 22 },
+	{ Duration = 0.6, Angle = 18, Speed = 26 },
+	{ Duration = 0.65, Angle = 28, Speed = 30 },
+}
+local PAUSE = 0.3 -- Ruhe zwischen den Stößen
+local SHAKE_TIME = 0.6 -- schnelles Zittern direkt vor dem Aufbrechen
+local SHOW_TIME = 3.5 -- so lange bleibt das Pet sichtbar (Klick schließt früher)
+
+local EGG_SIZE = Vector2.new(150, 190)
+
+-- ── Oberfläche ──────────────────────────────────────────────────────
+
+local gui = Create("ScreenGui", {
+	Name = "EggHatch",
+	ResetOnSpawn = false,
+	IgnoreGuiInset = true,
+	DisplayOrder = 50,
+	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	Enabled = false,
+	Parent = player:WaitForChild("PlayerGui"),
+})
+
+-- Abgedunkelter Hintergrund; ein Klick darauf schließt die Anzeige, sobald das Pet da ist
+local backdrop = Create("TextButton", {
+	Name = "Backdrop",
+	Size = UDim2.fromScale(1, 1),
+	BackgroundColor3 = Color3.new(0, 0, 0),
+	BackgroundTransparency = 1,
+	AutoButtonColor = false,
+	Text = "",
+	Parent = gui,
+})
+
+local function lighten(color: Color3, amount: number): Color3
+	return color:Lerp(Color3.new(1, 1, 1), amount)
+end
+
+local function darken(color: Color3, amount: number): Color3
+	return color:Lerp(Color3.new(0, 0, 0), amount)
+end
+
+local function tween(instance: Instance, time: number, props, style: Enum.EasingStyle?, direction: Enum.EasingDirection?)
+	local t = TweenService:Create(
+		instance,
+		TweenInfo.new(time, style or Enum.EasingStyle.Quad, direction or Enum.EasingDirection.Out),
+		props
+	)
+	t:Play()
+	return t
+end
+
+-- Ein Riss: zwei schräge dunkle Striche im Zickzack
+local function addCrack(egg: Frame, x: number, y: number, angle: number)
+	local crack = Create("Frame", {
+		Name = "Crack",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(x, y),
+		Size = UDim2.fromOffset(46, 46),
+		BackgroundTransparency = 1,
+		Rotation = angle,
+		ZIndex = 3,
+		Parent = egg,
+	})
+	for i, segment in { { -10, -6, 40 }, { 6, 4, -35 }, { 18, -4, 30 } } do
+		Create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, segment[1], 0.5, segment[2]),
+			Size = UDim2.fromOffset(if i == 1 then 18 else 16, 3),
+			Rotation = segment[3],
+			BackgroundColor3 = Color3.fromRGB(40, 30, 25),
+			BorderSizePixel = 0,
+			ZIndex = 3,
+			Parent = crack,
+		})
+	end
+	local scale = Create("UIScale", { Scale = 0, Parent = crack })
+	tween(scale, 0.15, { Scale = 1 }, Enum.EasingStyle.Back)
+end
+
+local function buildEgg(eggColor: Color3)
+	local holder = Create("Frame", {
+		Name = "EggHolder",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(0.5, 0, 0.5, EGG_SIZE.Y / 2),
+		Size = UDim2.fromOffset(EGG_SIZE.X, EGG_SIZE.Y),
+		BackgroundTransparency = 1,
+		Parent = gui,
+	})
+	-- Schatten unter dem Ei
+	local shadow = Create("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0.5, 0, 1, 4),
+		Size = UDim2.fromOffset(EGG_SIZE.X * 0.8, 22),
+		BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0.6,
+		Parent = holder,
+	}, { Create("UICorner", { CornerRadius = UDim.new(0.5, 0) }) })
+
+	-- Das Ei dreht sich um seinen Boden (AnchorPoint unten), damit es wie ein echtes Ei kippelt
+	local egg = Create("Frame", {
+		Name = "Egg",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.fromScale(0.5, 1),
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = Color3.new(1, 1, 1),
+		ZIndex = 2,
+		Parent = holder,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(0.5, 0) }),
+		Create("UIStroke", { Color = darken(eggColor, 0.45), Thickness = 4 }),
+		Create("UIGradient", {
+			Rotation = 60,
+			Color = ColorSequence.new({
+				ColorSequenceKeypoint.new(0, lighten(eggColor, 0.55)),
+				ColorSequenceKeypoint.new(0.45, eggColor),
+				ColorSequenceKeypoint.new(1, darken(eggColor, 0.3)),
+			}),
+		}),
+	})
+	-- Punkte auf der Schale
+	for _, spot in { { 0.3, 0.35, 26 }, { 0.68, 0.55, 20 }, { 0.42, 0.75, 16 }, { 0.7, 0.25, 12 } } do
+		Create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(spot[1], spot[2]),
+			Size = UDim2.fromOffset(spot[3], spot[3]),
+			BackgroundColor3 = darken(eggColor, 0.2),
+			BackgroundTransparency = 0.2,
+			ZIndex = 2,
+			Parent = egg,
+		}, { Create("UICorner", { CornerRadius = UDim.new(0.5, 0) }) })
+	end
+	-- Glanzpunkt
+	Create("Frame", {
+		Position = UDim2.fromScale(0.22, 0.12),
+		Size = UDim2.fromOffset(22, 34),
+		Rotation = 20,
+		BackgroundColor3 = Color3.new(1, 1, 1),
+		BackgroundTransparency = 0.35,
+		ZIndex = 2,
+		Parent = egg,
+	}, { Create("UICorner", { CornerRadius = UDim.new(0.5, 0) }) })
+
+	local scale = Create("UIScale", { Scale = 1, Parent = holder })
+	return holder, egg, scale, shadow
+end
+
+-- Wackelt das Ei für die Dauer eines Stoßes (Ausschlag schwillt an und wieder ab)
+local function wobble(egg: Frame, duration: number, maxAngle: number, speed: number)
+	local elapsed = 0
+	local done = false
+	local connection
+	connection = RunService.RenderStepped:Connect(function(dt)
+		elapsed += dt
+		local p = math.clamp(elapsed / duration, 0, 1)
+		local envelope = math.sin(p * math.pi) -- 0 → 1 → 0
+		egg.Rotation = math.sin(elapsed * speed) * maxAngle * envelope
+		if p >= 1 then
+			egg.Rotation = 0
+			connection:Disconnect()
+			done = true
+		end
+	end)
+	while not done do
+		task.wait()
+	end
+end
+
+-- Schnelles Zittern (Position + Drehung) während das Ei anschwillt
+local function shake(holder: Frame, egg: Frame, scale: UIScale, duration: number)
+	local basePosition = holder.Position
+	local elapsed = 0
+	local done = false
+	local connection
+	connection = RunService.RenderStepped:Connect(function(dt)
+		elapsed += dt
+		local p = math.clamp(elapsed / duration, 0, 1)
+		local strength = 2 + 6 * p
+		holder.Position = basePosition + UDim2.fromOffset(math.random(-10, 10) / 10 * strength, math.random(-10, 10) / 10 * strength * 0.5)
+		egg.Rotation = math.random(-10, 10) / 10 * (4 + 8 * p)
+		scale.Scale = 1 + 0.15 * p
+		if p >= 1 then
+			holder.Position = basePosition
+			connection:Disconnect()
+			done = true
+		end
+	end)
+	while not done do
+		task.wait()
+	end
+end
+
+local function hop(holder: Frame, height: number)
+	local base = holder.Position
+	tween(holder, 0.12, { Position = base - UDim2.fromOffset(0, height) }, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	task.delay(0.12, function()
+		tween(holder, 0.16, { Position = base }, Enum.EasingStyle.Bounce, Enum.EasingDirection.Out)
+	end)
+end
+
+-- Pet-Anzeige nach dem Aufbrechen
+local function buildReveal(definition)
+	local rarityColor = PetConfig.RarityColors[definition.Rarity] or Color3.new(1, 1, 1)
+	local reveal = Create("Frame", {
+		Name = "Reveal",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(360, 360),
+		BackgroundTransparency = 1,
+		Parent = gui,
+	})
+	-- Strahlen: zwei gedrehte Quadrate in Seltenheitsfarbe, die sich langsam drehen
+	local rays = {}
+	for i = 1, 2 do
+		table.insert(rays, Create("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.4),
+			Size = UDim2.fromOffset(200, 200),
+			Rotation = (i - 1) * 45,
+			BackgroundColor3 = rarityColor,
+			BackgroundTransparency = 0.55,
+			BorderSizePixel = 0,
+			Parent = reveal,
+		}, { Create("UICorner", { CornerRadius = UDim.new(0, 18) }) }))
+	end
+	Create("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.4),
+		Size = UDim2.fromOffset(140, 140),
+		BackgroundColor3 = definition.Color,
+		ZIndex = 2,
+		Parent = reveal,
+	}, {
+		Create("UICorner", { CornerRadius = UDim.new(0.5, 0) }),
+		Create("UIStroke", { Color = rarityColor, Thickness = 5 }),
+	})
+	Create("TextLabel", {
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.72),
+		Size = UDim2.new(1, 0, 0, 40),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamBlack,
+		TextSize = 34,
+		TextColor3 = Color3.new(1, 1, 1),
+		TextStrokeTransparency = 0.3,
+		Text = definition.DisplayName .. "!",
+		ZIndex = 2,
+		Parent = reveal,
+	})
+	Create("TextLabel", {
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.84),
+		Size = UDim2.new(1, 0, 0, 26),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamBold,
+		TextSize = 20,
+		TextColor3 = rarityColor,
+		TextStrokeTransparency = 0.4,
+		Text = string.format("%s · x%.1f Raffinerie-Bonus", definition.Rarity, definition.Multiplier),
+		ZIndex = 2,
+		Parent = reveal,
+	})
+	local scale = Create("UIScale", { Scale = 0, Parent = reveal })
+	return reveal, scale, rays
+end
+
+-- ── Ablauf ────────────────────────────────────────────────────────────
+
+local CRACKS = { { 0.45, 0.3, 10 }, { 0.62, 0.5, -25 }, { 0.38, 0.62, 35 } }
+
+local function playHatch(eggName: string, petName: string)
+	local egg = PetConfig.Eggs[eggName]
+	local definition = PetConfig.Pets[petName]
+	if not egg or not definition then
+		return
+	end
+
+	gui.Enabled = true
+	backdrop.BackgroundTransparency = 1
+	tween(backdrop, 0.3, { BackgroundTransparency = 0.35 })
+
+	local holder, eggFrame, eggScale = buildEgg(egg.Color)
+
+	-- Ei fällt von oben herein
+	local restPosition = holder.Position
+	holder.Position = restPosition - UDim2.fromScale(0, 0.6)
+	tween(holder, 0.45, { Position = restPosition }, Enum.EasingStyle.Bounce, Enum.EasingDirection.Out)
+	task.wait(0.7)
+
+	-- Drei Wackel-Stöße, nach jedem ein neuer Riss
+	for i, w in WOBBLES do
+		hop(holder, 6 + i * 4)
+		wobble(eggFrame, w.Duration, w.Angle, w.Speed)
+		addCrack(eggFrame, CRACKS[i][1], CRACKS[i][2], CRACKS[i][3])
+		task.wait(PAUSE)
+	end
+
+	-- Zittern und Anschwellen, dann Blitz
+	shake(holder, eggFrame, eggScale, SHAKE_TIME)
+
+	local flash = Create("Frame", {
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = Color3.new(1, 1, 1),
+		BackgroundTransparency = 0,
+		ZIndex = 10,
+		Parent = gui,
+	})
+	holder:Destroy()
+
+	local reveal, revealScale, rays = buildReveal(definition)
+	tween(flash, 0.6, { BackgroundTransparency = 1 })
+	tween(revealScale, 0.45, { Scale = 1 }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+
+	-- Strahlen drehen, bis geschlossen wird
+	local spin = RunService.RenderStepped:Connect(function(dt)
+		for i, ray in rays do
+			ray.Rotation += dt * (if i == 1 then 40 else -30)
+		end
+	end)
+
+	-- Schließen nach SHOW_TIME oder per Klick
+	local closed = false
+	local click = backdrop.Activated:Connect(function()
+		closed = true
+	end)
+	local started = os.clock()
+	while not closed and os.clock() - started < SHOW_TIME do
+		task.wait()
+	end
+	click:Disconnect()
+
+	tween(revealScale, 0.2, { Scale = 0 }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+	tween(backdrop, 0.25, { BackgroundTransparency = 1 })
+	task.wait(0.25)
+	spin:Disconnect()
+	reveal:Destroy()
+	flash:Destroy()
+end
+
+-- Warteschlange, damit mehrere Eier nacheinander schlüpfen
+local queue = {}
+local running = false
+
+Remotes.EggHatched.OnClientEvent:Connect(function(eggName, petName)
+	table.insert(queue, { eggName, petName })
+	if running then
+		return
+	end
+	running = true
+	while #queue > 0 do
+		local entry = table.remove(queue, 1)
+		local ok, err = pcall(playHatch, entry[1], entry[2])
+		if not ok then
+			warn("[EggHatch] Animation fehlgeschlagen:", err)
+		end
+		-- Reste aufräumen, falls die Animation abgebrochen ist
+		for _, child in gui:GetChildren() do
+			if child ~= backdrop then
+				child:Destroy()
+			end
+		end
+	end
+	gui.Enabled = false
+	running = false
+end)
+]]></ProtectedString>
+						<bool name="Disabled">false</bool>
+						<Content name="LinkedSource"><null></null></Content>
+						<token name="RunContext">0</token>
+						<string name="ScriptGuid">{1E07B1DF-3396-4FAB-9FBE-EAE173EC971C}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">EggHatchController</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">166d7f9ffa58e8680b21f26500001407</UniqueId>
+					</Properties>
+				</Item>
 			</Item>
 		</Item>
 		<Item class="StarterCharacterScripts" referent="RBX0E10AC92E2804886999664D59D632891">
@@ -1772,6 +2617,7 @@ refreshAll()
 	<Item class="StarterGui" referent="RBXD2125827C9BB46BF9550227B3389FB55">
 		<Properties>
 			<token name="ClipsDescendantsSupportsRotation">0</token>
+			<token name="InteractionMode">0</token>
 			<bool name="ResetPlayerGuiOnSpawn">true</bool>
 			<token name="RtlTextSupport">0</token>
 			<token name="ScreenOrientation">2</token>
@@ -2023,21 +2869,6 @@ refreshAll()
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003b7</UniqueId>
-		</Properties>
-	</Item>
-	<Item class="ServiceVisibilityService" referent="RBX6991CD26964446D99FBFF3E042462686">
-		<Properties>
-			<BinaryString name="HiddenServices">AAAAAA==</BinaryString>
-			<BinaryString name="VisibleServices">AAAAAA==</BinaryString>
-			<BinaryString name="AttributesSerialize"></BinaryString>
-			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
-			<bool name="DefinesCapabilities">false</bool>
-			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-			<string name="Name">ServiceVisibilityService</string>
-			<BinaryString name="SerializedOverrides"></BinaryString>
-			<int64 name="SourceAssetId">-1</int64>
-			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
-			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003c0</UniqueId>
 		</Properties>
 	</Item>
 	<Item class="LuaWebService" referent="RBX8EA0BED24F194AFAB20895314381B6CF">
@@ -2337,9 +3168,13 @@ local DEFINITIONS = {
 	BuyPickaxe = "RemoteFunction", -- (pickaxeId) → success, message
 	EquipPickaxe = "RemoteFunction", -- (pickaxeId) → success, message
 	BuyUpgrade = "RemoteFunction", -- (upgradeId) → success, message
+	BuyEgg = "RemoteFunction", -- (eggName) → success, message
+	EquipPet = "RemoteFunction", -- (petId) → success, message
+	UnequipPet = "RemoteFunction", -- (petId) → success, message
 	-- Server → Client
 	DataUpdated = "RemoteEvent", -- (snapshot) neue Spielerdaten
 	Notify = "RemoteEvent", -- (text, kind) Hinweis einblenden
+	EggHatched = "RemoteEvent", -- (eggName, petName) Ei-Wackel- und Schlüpf-Animation abspielen
 }
 
 local Remotes = {}
@@ -2379,6 +3214,128 @@ return Remotes
 					<int64 name="SourceAssetId">-1</int64>
 					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 					<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e2</UniqueId>
+				</Properties>
+			</Item>
+			<Item class="ModuleScript" referent="RBX557AFD3D0F5A49D7AA2598F1B75D13A8">
+				<Properties>
+					<Content name="LinkedSource"><null></null></Content>
+					<ProtectedString name="Source"><![CDATA[-- PetConfig (ModuleScript) · ReplicatedStorage/Shared/PetConfig
+-- Eier, Pets, Wahrscheinlichkeiten und Multiplikatoren (Server & Client).
+-- Gewürfelt wird NUR auf dem Server (PetService); der Client nutzt die Werte nur zur Anzeige.
+
+local PetConfig = {}
+
+PetConfig.MaxEquipped = 3 -- max. gleichzeitig ausgerüstete Pets
+PetConfig.MaxInventory = 100 -- max. Pets im Inventar
+PetConfig.ActionCooldown = 0.25 -- Sekunden zwischen Pet-Aktionen (Spam-Schutz)
+
+PetConfig.RarityColors = {
+	Common = Color3.fromRGB(190, 190, 190),
+	Uncommon = Color3.fromRGB(90, 200, 110),
+	Legendary = Color3.fromRGB(255, 190, 40),
+}
+
+PetConfig.Pets = {
+	Cat = { DisplayName = "Cat", Multiplier = 1.2, Rarity = "Common", Color = Color3.fromRGB(255, 170, 80) },
+	Dog = { DisplayName = "Dog", Multiplier = 1.5, Rarity = "Uncommon", Color = Color3.fromRGB(150, 110, 70) },
+	Dragon = { DisplayName = "Dragon", Multiplier = 3.0, Rarity = "Legendary", Color = Color3.fromRGB(220, 50, 50) },
+}
+
+-- Preis in Geld (Cash aus dem PlayerDataService)
+PetConfig.Eggs = {
+	["Starter Egg"] = {
+		Price = 100,
+		LayoutOrder = 1,
+		Color = Color3.fromRGB(240, 230, 200),
+		Chances = {
+			{ Pet = "Cat", Weight = 70 },
+			{ Pet = "Dog", Weight = 25 },
+			{ Pet = "Dragon", Weight = 5 },
+		},
+	},
+	["Rare Egg"] = {
+		Price = 500,
+		LayoutOrder = 2,
+		Color = Color3.fromRGB(120, 170, 255),
+		Chances = {
+			{ Pet = "Cat", Weight = 70 },
+			{ Pet = "Dog", Weight = 25 },
+			{ Pet = "Dragon", Weight = 5 },
+		},
+	},
+}
+
+function PetConfig.GetTotalWeight(eggName: string): number
+	local egg = PetConfig.Eggs[eggName]
+	if not egg then
+		return 0
+	end
+	local total = 0
+	for _, entry in egg.Chances do
+		total += entry.Weight
+	end
+	return total
+end
+
+-- Wahrscheinlichkeit in Prozent (nur Anzeige)
+function PetConfig.GetChancePercent(eggName: string, petName: string): number
+	local egg = PetConfig.Eggs[eggName]
+	local total = PetConfig.GetTotalWeight(eggName)
+	if not egg or total <= 0 then
+		return 0
+	end
+	for _, entry in egg.Chances do
+		if entry.Pet == petName then
+			return entry.Weight / total * 100
+		end
+	end
+	return 0
+end
+
+-- pets = { [PetId] = { Name, Equipped } } → (Anzahl gesamt, Anzahl ausgerüstet)
+function PetConfig.CountPets(pets): (number, number)
+	local total, equipped = 0, 0
+	if type(pets) ~= "table" then
+		return 0, 0
+	end
+	for _, pet in pets do
+		if type(pet) == "table" and PetConfig.Pets[pet.Name] then
+			total += 1
+			if pet.Equipped then
+				equipped += 1
+			end
+		end
+	end
+	return total, equipped
+end
+
+-- Additiver Bonus: 1 + Summe(Multiplikator - 1) aller ausgerüsteten Pets
+function PetConfig.GetMultiplier(pets): number
+	local multiplier = 1
+	if type(pets) ~= "table" then
+		return multiplier
+	end
+	for _, pet in pets do
+		local definition = type(pet) == "table" and pet.Equipped and PetConfig.Pets[pet.Name]
+		if definition then
+			multiplier += definition.Multiplier - 1
+		end
+	end
+	return math.floor(multiplier * 100 + 0.5) / 100
+end
+
+return PetConfig
+]]></ProtectedString>
+					<string name="ScriptGuid">{2D9EE99B-AD90-4259-A910-05E5BA1B5B8E}</string>
+					<BinaryString name="AttributesSerialize"></BinaryString>
+					<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+					<bool name="DefinesCapabilities">false</bool>
+					<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+					<string name="Name">PetConfig</string>
+					<BinaryString name="SerializedOverrides"></BinaryString>
+					<int64 name="SourceAssetId">-1</int64>
+					<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+					<UniqueId name="UniqueId">67a8694c412477b80b21a11700000839</UniqueId>
 				</Properties>
 			</Item>
 		</Item>
@@ -2747,7 +3704,7 @@ local function onMineRequest(player: Player, node: any)
 		return
 	end
 	if PlayerDataService.GetOreCount(player) >= stats.Capacity then
-		warnPlayer(player, "Rucksack voll! Bring deine Erze zum Säurekanister in der Base.")
+		warnPlayer(player, "Rucksack voll! Bring deine Erze zum Säurekanister auf deinem Grundstück.")
 		return
 	end
 
@@ -2858,6 +3815,7 @@ local function getDefaultData()
 		Upgrades = { Speed = 0, MiningSpeed = 0, Strength = 0, Backpack = 0 },
 		Ores = {}, -- getragene Erze: { [OreId] = Anzahl }
 		Stats = { TotalMined = 0, TotalEarned = 0 },
+		Pets = {}, -- { [PetId] = { Name, Equipped, Obtained } } (siehe PetService)
 	}
 end
 
@@ -3128,11 +4086,12 @@ return PlayerDataService
 					<Properties>
 						<Content name="LinkedSource"><null></null></Content>
 						<ProtectedString name="Source"><![CDATA[-- ProcessingService (ModuleScript) · ServerScriptService/Server/Services
--- Base-Kette: Erze in den Säurekanister füllen → Auflösen (Timer) → Erzlösung fliegt durchs Rohr
+-- Säure-Maschine: Erze in den Säurekanister füllen → Auflösen (Timer) → Erzlösung fliegt durchs Rohr
 -- → Raffinerie verarbeitet (Timer) → Geld an den Besitzer.
--- Mehrspieler: Jeder Spieler hat eine eigene Warteschlange; alle Spieler werden PARALLEL verarbeitet.
+-- Jedes Grundstück (Workspace.Plots/PlotN) hat seine eigene Maschine; nur der Besitzer kann sie benutzen.
+-- Jeder Spieler hat eine eigene Warteschlange; alle Spieler werden PARALLEL verarbeitet.
 -- Die Anzeigen über den Maschinen zeigen eine Zeile (mit Fortschrittsbalken) pro laufender Ladung.
--- Erwartet im Workspace: Base/AcidCanister (Tank, Liquid, Outlet) und Base/Refinery (Body, Inlet, Lamp, Chimney, Output).
+-- Erwartet pro Grundstück: AcidCanister (Tank, Liquid, Outlet) und Refinery (Body, Inlet, Lamp, Chimney, Output).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -3143,7 +4102,9 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Create = require(Shared:WaitForChild("Create"))
+local PetConfig = require(Shared:WaitForChild("PetConfig"))
 local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+local PlotService = require(script.Parent:WaitForChild("PlotService"))
 
 local ProcessingService = {}
 
@@ -3151,18 +4112,36 @@ local ACID_COLOR = Color3.fromRGB(120, 255, 90)
 local REFINERY_COLOR = Color3.fromRGB(255, 190, 40)
 local LAMP_OFF = Color3.fromRGB(70, 70, 70)
 
-type Batch = { Owner: Player, Count: number, Value: number, Color: Color3 }
+-- Eine Säure-Maschine (eine pro Grundstück)
+type Machine = {
+	Plot: Model,
+	Canister: Model,
+	Liquid: BasePart?,
+	Outlet: BasePart,
+	Inlet: BasePart,
+	Lamp: BasePart?,
+	Bubbles: ParticleEmitter?,
+	Smoke: ParticleEmitter?,
+	Coins: ParticleEmitter?,
+	AcidBoard: any,
+	RefineryBoard: any,
+	ActiveAcid: number,
+	ActiveRefine: number,
+}
+
+type Batch = { Owner: Player, Machine: Machine, Count: number, Value: number, Color: Color3 }
 
 local playerQueues: { [Player]: { Batch } } = {} -- wartende Ladungen je Spieler
 local activeWorkers: { [Player]: boolean } = {} -- läuft für den Spieler gerade ein Worker?
 local pendingCount: { [Player]: number } = {} -- Ladungen eines Spielers irgendwo in der Kette
-local activeAcid, activeRefine = 0, 0
+local machines: { [Model]: Machine } = {} -- Grundstück → Maschine
 local rng = Random.new()
 
--- Maschinen-Teile (werden in Init gesucht)
-local canister, liquid, outlet, inlet, lamp
-local bubbles, smoke, coins
-local acidBoard, refineryBoard
+-- Bonus der ausgerüsteten Pets (siehe PetConfig / PetService)
+local function getPetMultiplier(player: Player): number
+	local data = PlayerDataService.GetData(player)
+	return if data then PetConfig.GetMultiplier(data.Pets) else 1
+end
 
 -- ── Status-Anzeige mit einer Zeile pro Ladung ───────────────────
 
@@ -3281,13 +4260,13 @@ local function tweenColor(part: BasePart?, color: Color3)
 end
 
 -- Kleine Erzbrocken fliegen vom Spieler in den Kanister
-local function throwChunks(player: Player, ores: { [string]: number })
+local function throwChunks(player: Player, machine: Machine, ores: { [string]: number })
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not root then
 		return
 	end
-	local boxCFrame, boxSize = canister:GetBoundingBox()
+	local boxCFrame, boxSize = machine.Canister:GetBoundingBox()
 	local target = boxCFrame.Position + Vector3.new(0, boxSize.Y / 2, 0)
 	local thrown = 0
 	for oreId, amount in ores do
@@ -3338,20 +4317,21 @@ local function dissolve(batch: Batch)
 	local settings = Config.Processing
 	local duration = math.min(settings.AcidMaxTime, settings.AcidBaseTime + settings.AcidTimePerOre * batch.Count)
 	local name = batch.Owner.DisplayName
+	local machine = batch.Machine
 
-	activeAcid += 1
-	setEmitter(bubbles, true)
-	tweenColor(liquid, batch.Color) -- Säure färbt sich nach der neuesten Ladung
-	local row = acidBoard.AddRow()
+	machine.ActiveAcid += 1
+	setEmitter(machine.Bubbles, true)
+	tweenColor(machine.Liquid, batch.Color) -- Säure färbt sich nach der neuesten Ladung
+	local row = machine.AcidBoard.AddRow()
 	local ok, err = pcall(runTimer, duration, function(alpha)
 		row.SetProgress(alpha)
 		row.SetText(`{name}: {batch.Count} Erze lösen sich auf … {math.floor(alpha * 100)} %`)
 	end)
 	row.Remove()
-	activeAcid -= 1
-	if activeAcid == 0 then
-		setEmitter(bubbles, false)
-		tweenColor(liquid, ACID_COLOR)
+	machine.ActiveAcid -= 1
+	if machine.ActiveAcid == 0 then
+		setEmitter(machine.Bubbles, false)
+		tweenColor(machine.Liquid, ACID_COLOR)
 	end
 	if not ok then
 		error(err)
@@ -3364,7 +4344,7 @@ local function transfer(batch: Batch)
 		Name = "Erzloesung",
 		Shape = Enum.PartType.Ball,
 		Size = Vector3.one * 1.3,
-		CFrame = outlet.CFrame,
+		CFrame = batch.Machine.Outlet.CFrame,
 		Color = batch.Color,
 		Material = Enum.Material.Neon,
 		Anchored = true,
@@ -3374,7 +4354,7 @@ local function transfer(batch: Batch)
 		Parent = workspace,
 	})
 	local tween = TweenService:Create(blob, TweenInfo.new(Config.Processing.TransferTime, Enum.EasingStyle.Sine), {
-		CFrame = inlet.CFrame,
+		CFrame = batch.Machine.Inlet.CFrame,
 	})
 	tween:Play()
 	tween.Completed:Wait()
@@ -3384,21 +4364,22 @@ end
 -- Schritt 3: Raffinerie verarbeitet (parallel für alle Ladungen) und zahlt aus
 local function refine(batch: Batch)
 	local name = batch.Owner.DisplayName
-	activeRefine += 1
-	setEmitter(smoke, true)
-	if lamp then
-		lamp.Color = REFINERY_COLOR
+	local machine = batch.Machine
+	machine.ActiveRefine += 1
+	setEmitter(machine.Smoke, true)
+	if machine.Lamp then
+		machine.Lamp.Color = REFINERY_COLOR
 	end
-	local row = refineryBoard.AddRow()
+	local row = machine.RefineryBoard.AddRow()
 	local ok, err = pcall(runTimer, Config.Processing.RefineTime, function(alpha)
 		row.SetProgress(alpha)
 		row.SetText(`{name}: raffiniert … {math.floor(alpha * 100)} %`)
 	end)
-	activeRefine -= 1
-	if activeRefine == 0 then
-		setEmitter(smoke, false)
-		if lamp then
-			lamp.Color = LAMP_OFF
+	machine.ActiveRefine -= 1
+	if machine.ActiveRefine == 0 then
+		setEmitter(machine.Smoke, false)
+		if machine.Lamp then
+			machine.Lamp.Color = LAMP_OFF
 		end
 	end
 	if not ok then
@@ -3406,13 +4387,13 @@ local function refine(batch: Batch)
 		error(err)
 	end
 
-	local payout = math.floor(batch.Value * Config.Processing.PayoutMultiplier)
+	local payout = math.floor(batch.Value * Config.Processing.PayoutMultiplier * getPetMultiplier(batch.Owner))
 	if batch.Owner.Parent == Players then -- Besitzer noch im Spiel?
 		PlayerDataService.AddCash(batch.Owner, payout)
 		Remotes.Notify:FireClient(batch.Owner, `+{Config.FormatCash(payout)} verdient!`, "Cash")
 	end
-	if coins then
-		coins:Emit(30)
+	if machine.Coins then
+		machine.Coins:Emit(30)
 	end
 	row.SetProgress(1)
 	row.SetText(`✔ {name}: +{Config.FormatCash(payout)}`)
@@ -3454,8 +4435,14 @@ end
 
 -- ── Einfüllen ───────────────────────────────────────────────────
 
-local function onDeposit(player: Player)
+local function onDeposit(machine: Machine, player: Player)
 	if not PlayerDataService.GetData(player) then
+		return
+	end
+	if PlotService.GetOwner(machine.Plot) ~= player then
+		local own = PlotService.GetPlot(player)
+		local hint = if own then ` Deins ist Grundstück {own:GetAttribute("PlotIndex")}.` else ""
+		Remotes.Notify:FireClient(player, `Das ist nicht dein Grundstück!{hint}`, "Error")
 		return
 	end
 	if PlayerDataService.GetOreCount(player) == 0 then
@@ -3483,6 +4470,7 @@ local function onDeposit(player: Player)
 	playerQueues[player] = playerQueues[player] or {}
 	table.insert(playerQueues[player], {
 		Owner = player,
+		Machine = machine,
 		Count = count,
 		Value = value,
 		Color = if bestOre then bestOre.Color else ACID_COLOR,
@@ -3491,26 +4479,24 @@ local function onDeposit(player: Player)
 		task.spawn(runPlayerWorker, player)
 	end
 
-	throwChunks(player, ores)
-	local payout = math.floor(value * Config.Processing.PayoutMultiplier)
+	throwChunks(player, machine, ores)
+	local payout = math.floor(value * Config.Processing.PayoutMultiplier * getPetMultiplier(player))
 	Remotes.Notify:FireClient(player, `{count} Erze eingefüllt (Wert {Config.FormatCash(payout)}) – wird aufgelöst …`, "Success")
 end
 
-function ProcessingService.Init()
-	local base = workspace:FindFirstChild("Base")
-	canister = base and base:FindFirstChild("AcidCanister")
-	local refinery = base and base:FindFirstChild("Refinery")
+-- Richtet die Maschine eines Grundstücks ein (Partikel, Anzeigen, Einfüll-Prompt)
+local function setupMachine(plot: Model): Machine?
+	local canister = plot:FindFirstChild("AcidCanister")
+	local refinery = plot:FindFirstChild("Refinery")
 	if not canister or not refinery then
-		warn("[Processing] Workspace.Base.AcidCanister oder .Refinery fehlt – Verarbeitung deaktiviert.")
-		return
+		warn(`[Processing] {plot.Name}: AcidCanister oder Refinery fehlt – Maschine deaktiviert.`)
+		return nil
 	end
 
 	local tank = canister:FindFirstChild("Tank") or canister.PrimaryPart or canister:FindFirstChildWhichIsA("BasePart", true)
-	liquid = canister:FindFirstChild("Liquid")
-	outlet = canister:FindFirstChild("Outlet") or tank
+	local liquid = canister:FindFirstChild("Liquid")
 	local body = refinery:FindFirstChild("Body") or refinery.PrimaryPart or refinery:FindFirstChildWhichIsA("BasePart", true)
-	inlet = refinery:FindFirstChild("Inlet") or body
-	lamp = refinery:FindFirstChild("Lamp")
+	local bubbles, smoke
 
 	-- Partikel (Zylinder sind um 90° gedreht → "Right" zeigt bei ihnen nach oben)
 	if liquid then
@@ -3543,7 +4529,7 @@ function ProcessingService.Init()
 			Parent = chimney,
 		})
 	end
-	coins = Create("ParticleEmitter", {
+	local coins = Create("ParticleEmitter", {
 		Name = "Coins",
 		Rate = 0,
 		EmissionDirection = Enum.NormalId.Top,
@@ -3557,8 +4543,21 @@ function ProcessingService.Init()
 		Parent = refinery:FindFirstChild("Output") or body,
 	})
 
-	acidBoard = createStatusBoard(tank, "🧪 Säurekanister", 6, ACID_COLOR, "Bereit – Erze hier einfüllen")
-	refineryBoard = createStatusBoard(body, "⚙ Raffinerie", 10.5, REFINERY_COLOR, "Wartet auf Erzlösung …")
+	local machine: Machine = {
+		Plot = plot,
+		Canister = canister,
+		Liquid = liquid,
+		Outlet = canister:FindFirstChild("Outlet") or tank,
+		Inlet = refinery:FindFirstChild("Inlet") or body,
+		Lamp = refinery:FindFirstChild("Lamp"),
+		Bubbles = bubbles,
+		Smoke = smoke,
+		Coins = coins,
+		AcidBoard = createStatusBoard(tank, "🧪 Säurekanister", 6, ACID_COLOR, "Bereit – Erze hier einfüllen"),
+		RefineryBoard = createStatusBoard(body, "⚙ Raffinerie", 10.5, REFINERY_COLOR, "Wartet auf Erzlösung …"),
+		ActiveAcid = 0,
+		ActiveRefine = 0,
+	}
 
 	local prompt = Create("ProximityPrompt", {
 		Name = "DepositPrompt",
@@ -3569,7 +4568,21 @@ function ProcessingService.Init()
 		RequiresLineOfSight = false,
 		Parent = tank,
 	})
-	prompt.Triggered:Connect(onDeposit)
+	prompt.Triggered:Connect(function(player)
+		onDeposit(machine, player)
+	end)
+	return machine
+end
+
+function ProcessingService.Init()
+	local plots = PlotService.GetPlots()
+	if #plots == 0 then
+		warn("[Processing] Keine Grundstücke gefunden – Verarbeitung deaktiviert.")
+		return
+	end
+	for _, plot in plots do
+		machines[plot] = setupMachine(plot)
+	end
 
 	-- Wer geht, dessen wartende Ladungen verfallen
 	Players.PlayerRemoving:Connect(function(player)
@@ -3832,6 +4845,461 @@ return ShopService
 						<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003e8</UniqueId>
 					</Properties>
 				</Item>
+				<Item class="ModuleScript" referent="RBX408C36FF734B4B7EB093BEDF5D7BD282">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[-- PetService (ModuleScript) · ServerScriptService/Server/Services
+-- Pet-System: Eier kaufen (serverseitiges RNG), Inventar, Ausrüsten/Ablegen, Pets am Charakter.
+-- Pets liegen in den Spielerdaten (data.Pets = { [PetId] = { Name, Equipped, Obtained } })
+-- und werden zusammen mit dem Spielstand vom PlayerDataService gespeichert.
+-- Der Multiplikator der ausgerüsteten Pets erhöht die Auszahlung der Raffinerie (ProcessingService).
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local HttpService = game:GetService("HttpService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local PetConfig = require(Shared:WaitForChild("PetConfig"))
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local Create = require(Shared:WaitForChild("Create"))
+local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"))
+
+local PetService = {}
+
+local MAX_ID_LENGTH = 64
+local rng = Random.new()
+local lastAction: { [Player]: number } = {}
+
+local function isThrottled(player: Player): boolean
+	local now = os.clock()
+	if now - (lastAction[player] or 0) < PetConfig.ActionCooldown then
+		return true
+	end
+	lastAction[player] = now
+	return false
+end
+
+-- Gewichteter Zufall über die Chancen des Eis
+-- Eier kaufen nur am Egg-Shop-Stand (Schutz gegen Exploits, die Remotes von überall feuern)
+local function isNearEggShop(player: Player): boolean
+	local base = workspace:FindFirstChild("Base")
+	local stand = base and base:FindFirstChild("EggShop")
+	if not stand then
+		return true -- kein Stand im Workspace → Check überspringen
+	end
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return false
+	end
+	return (root.Position - stand:GetPivot().Position).Magnitude <= Config.Shop.Range
+end
+
+local function rollPet(eggName: string): string?
+	local egg = PetConfig.Eggs[eggName]
+	local total = PetConfig.GetTotalWeight(eggName)
+	if not egg or total <= 0 then
+		return nil
+	end
+	local roll = rng:NextNumber(0, total)
+	local cumulative = 0
+	for _, entry in egg.Chances do
+		cumulative += entry.Weight
+		if roll < cumulative then
+			return entry.Pet
+		end
+	end
+	return egg.Chances[#egg.Chances].Pet
+end
+
+-- Bereinigt geladene Pets (unbekannte raus, Limits für Inventar & Ausrüstung einhalten)
+local function sanitizePets(data)
+	if type(data.Pets) ~= "table" then
+		data.Pets = {}
+		return
+	end
+	local clean, count, equipped = {}, 0, 0
+	for id, pet in data.Pets do
+		if count >= PetConfig.MaxInventory then
+			break
+		end
+		if type(id) == "string" and #id <= MAX_ID_LENGTH and type(pet) == "table" and PetConfig.Pets[pet.Name] then
+			local isEquipped = pet.Equipped == true and equipped < PetConfig.MaxEquipped
+			if isEquipped then
+				equipped += 1
+			end
+			clean[id] = {
+				Name = pet.Name,
+				Equipped = isEquipped,
+				Obtained = if type(pet.Obtained) == "number" then pet.Obtained else os.time(),
+			}
+			count += 1
+		end
+	end
+	data.Pets = clean
+end
+
+-- Ausgerüstete Pets als Kugeln mit Namensschild hinter dem Spieler
+local function refreshVisuals(player: Player)
+	local data = PlayerDataService.GetData(player)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not data or not root then
+		return
+	end
+	local old = character:FindFirstChild("EquippedPets")
+	if old then
+		old:Destroy()
+	end
+
+	local ids = {}
+	for id, pet in data.Pets do
+		if pet.Equipped then
+			table.insert(ids, id)
+		end
+	end
+	if #ids == 0 then
+		return
+	end
+	table.sort(ids)
+
+	local folder = Create("Folder", { Name = "EquippedPets" })
+	for index, id in ids do
+		local pet = data.Pets[id]
+		local definition = PetConfig.Pets[pet.Name]
+		local offsetX = (index - (#ids + 1) / 2) * 2.5
+		local part = Create("Part", {
+			Name = pet.Name,
+			Shape = Enum.PartType.Ball,
+			Size = Vector3.one * 1.5,
+			Color = definition.Color,
+			Material = Enum.Material.SmoothPlastic,
+			CanCollide = false,
+			CanQuery = false,
+			CanTouch = false,
+			Massless = true,
+			CastShadow = false,
+			CFrame = root.CFrame * CFrame.new(offsetX, 1, 3.5),
+			Attributes = { PetId = id },
+		})
+		Create("WeldConstraint", { Part0 = root, Part1 = part, Parent = part })
+		Create("BillboardGui", {
+			Size = UDim2.fromOffset(100, 24),
+			StudsOffset = Vector3.new(0, 1.4, 0),
+			AlwaysOnTop = true,
+			MaxDistance = 60,
+			Parent = part,
+		}, {
+			Create("TextLabel", {
+				Size = UDim2.fromScale(1, 1),
+				BackgroundTransparency = 1,
+				Font = Enum.Font.GothamBold,
+				TextScaled = true,
+				TextColor3 = PetConfig.RarityColors[definition.Rarity] or Color3.new(1, 1, 1),
+				TextStrokeTransparency = 0.4,
+				Text = definition.DisplayName,
+			}),
+		})
+		part.Parent = folder
+	end
+	folder.Parent = character
+end
+
+-- Nach jeder Pet-Änderung: Multiplikator-Attribut, Client-Sync, Modelle
+local function afterChange(player: Player)
+	local data = PlayerDataService.GetData(player)
+	if data then
+		player:SetAttribute("PetMultiplier", PetConfig.GetMultiplier(data.Pets))
+	end
+	PlayerDataService.Sync(player)
+	refreshVisuals(player)
+end
+
+function PetService.GetMultiplier(player: Player): number
+	local data = PlayerDataService.GetData(player)
+	return if data then PetConfig.GetMultiplier(data.Pets) else 1
+end
+
+-- Gibt dem Spieler ein Ei: würfelt das Pet, speichert es und spielt beim Client die Schlüpf-Animation ab.
+-- Für jede Ei-Quelle nutzen (Kauf, Belohnung, Geschenk ...). Gibt den Pet-Namen zurück oder nil + Grund.
+function PetService.GiveEgg(player: Player, eggName: string): (string?, string?)
+	local data = PlayerDataService.GetData(player)
+	if not data or not PetConfig.Eggs[eggName] then
+		return nil, "Unbekanntes Ei."
+	end
+	if PetConfig.CountPets(data.Pets) >= PetConfig.MaxInventory then
+		return nil, "Dein Pet-Inventar ist voll."
+	end
+	local petName = rollPet(eggName)
+	if not petName or not PetConfig.Pets[petName] then
+		return nil, "Fehler beim Öffnen des Eis."
+	end
+	data.Pets[HttpService:GenerateGUID(false)] = { Name = petName, Equipped = false, Obtained = os.time() }
+	afterChange(player)
+	Remotes.EggHatched:FireClient(player, eggName, petName)
+	return petName, nil
+end
+
+-- ── Remote-Handler (geben success, message zurück) ──────────────
+
+local function buyEgg(player: Player, eggName: any)
+	local data = PlayerDataService.GetData(player)
+	local egg = type(eggName) == "string" and PetConfig.Eggs[eggName]
+	if not data or not egg then
+		return false, "Unbekanntes Ei."
+	end
+	if not isNearEggShop(player) then
+		return false, "Du musst am Egg-Shop stehen."
+	end
+	if isThrottled(player) then
+		return false, "Nicht so schnell!"
+	end
+	if PetConfig.CountPets(data.Pets) >= PetConfig.MaxInventory then
+		return false, "Dein Pet-Inventar ist voll."
+	end
+	if not PlayerDataService.SpendCash(player, egg.Price) then
+		return false, `Nicht genug Geld ({Config.FormatCash(egg.Price)} benötigt).`
+	end
+
+	-- Ergebnis zeigt die Schlüpf-Animation (EggHatched), nicht der Status-Text
+	local petName, reason = PetService.GiveEgg(player, eggName)
+	if not petName then
+		-- Geld zurück, falls doch etwas schiefging (nicht über AddCash, das zählt als "verdient")
+		data.Cash += egg.Price
+		PlayerDataService.Sync(player)
+		return false, reason
+	end
+	return true, "🥚 Ei gekauft!"
+end
+
+local function getOwnedPet(player: Player, petId: any)
+	local data = PlayerDataService.GetData(player)
+	if not data or type(petId) ~= "string" or #petId > MAX_ID_LENGTH then
+		return nil, nil
+	end
+	return data, data.Pets[petId]
+end
+
+local function equipPet(player: Player, petId: any)
+	local data, pet = getOwnedPet(player, petId)
+	if not pet then
+		return false, "Pet nicht gefunden."
+	end
+	if isThrottled(player) then
+		return false, "Nicht so schnell!"
+	end
+	if pet.Equipped then
+		return true, "Schon ausgerüstet."
+	end
+	local _, equipped = PetConfig.CountPets(data.Pets)
+	if equipped >= PetConfig.MaxEquipped then
+		return false, `Maximal {PetConfig.MaxEquipped} Pets gleichzeitig ausrüstbar.`
+	end
+	pet.Equipped = true
+	afterChange(player)
+	return true, `{pet.Name} ausgerüstet.`
+end
+
+local function unequipPet(player: Player, petId: any)
+	local _, pet = getOwnedPet(player, petId)
+	if not pet then
+		return false, "Pet nicht gefunden."
+	end
+	if isThrottled(player) then
+		return false, "Nicht so schnell!"
+	end
+	if not pet.Equipped then
+		return true, "Ist nicht ausgerüstet."
+	end
+	pet.Equipped = false
+	afterChange(player)
+	return true, `{pet.Name} abgelegt.`
+end
+
+local function onCharacterAdded(player: Player, character: Model)
+	if character:WaitForChild("HumanoidRootPart", 10) then
+		refreshVisuals(player)
+	end
+end
+
+function PetService.Init()
+	Remotes.BuyEgg.OnServerInvoke = buyEgg
+	Remotes.EquipPet.OnServerInvoke = equipPet
+	Remotes.UnequipPet.OnServerInvoke = unequipPet
+
+	PlayerDataService.OnPlayerLoaded(function(player, data)
+		sanitizePets(data)
+		player:SetAttribute("PetMultiplier", PetConfig.GetMultiplier(data.Pets))
+		PlayerDataService.Sync(player)
+		player.CharacterAdded:Connect(function(character)
+			onCharacterAdded(player, character)
+		end)
+		if player.Character then
+			task.spawn(onCharacterAdded, player, player.Character)
+		end
+	end)
+
+	Players.PlayerRemoving:Connect(function(player)
+		lastAction[player] = nil
+	end)
+end
+
+return PetService
+]]></ProtectedString>
+						<string name="ScriptGuid">{5A230B72-5096-4277-A23B-5104153AD7E7}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">PetService</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">67a8694c412477b80b21a1170000083c</UniqueId>
+					</Properties>
+				</Item>
+				<Item class="ModuleScript" referent="RBX0E4BCE590A904E008FCBE51D9F4A6B37">
+					<Properties>
+						<Content name="LinkedSource"><null></null></Content>
+						<ProtectedString name="Source"><![CDATA[-- PlotService (ModuleScript) · ServerScriptService/Server/Services
+-- Grundstücke: Jeder Spieler bekommt beim Beitreten automatisch ein freies Grundstück aus Workspace.Plots,
+-- erscheint dort und sieht seinen Namen auf dem Schild am Eingang. Beim Verlassen wird es wieder frei.
+-- Erwartet: Workspace.Plots/PlotN (Model mit Attribut PlotIndex, Teilen OwnerSign und PlotSpawn).
+
+local Players = game:GetService("Players")
+
+local PlotService = {}
+
+local plots: { Model } = {} -- nach PlotIndex sortiert
+local plotOwner: { [Model]: Player } = {}
+local playerPlot: { [Player]: Model } = {}
+local assignedCallbacks: { (Player, Model) -> () } = {}
+
+local function setSignText(plot: Model, text: string)
+	local sign = plot:FindFirstChild("OwnerSign")
+	if not sign then
+		return
+	end
+	for _, gui in sign:GetChildren() do
+		local label = gui:IsA("SurfaceGui") and gui:FindFirstChild("Info")
+		if label then
+			label.Text = text
+		end
+	end
+end
+
+local function freeText(plot: Model): string
+	return `Grundstück {plot:GetAttribute("PlotIndex")} · Frei`
+end
+
+-- Charakter auf das eigene Grundstück setzen
+local function teleportToPlot(player: Player, character: Model)
+	local plot = playerPlot[player]
+	local spawn = plot and plot:FindFirstChild("PlotSpawn")
+	if not spawn or not character:WaitForChild("HumanoidRootPart", 10) then
+		return
+	end
+	task.wait() -- erst nach dem Standard-Spawn versetzen
+	if character.Parent then
+		character:PivotTo(spawn.CFrame + Vector3.new(0, 3, 0))
+	end
+end
+
+local function assign(player: Player)
+	if playerPlot[player] then
+		return
+	end
+	for _, plot in plots do
+		if not plotOwner[plot] then
+			plotOwner[plot] = player
+			playerPlot[player] = plot
+			plot:SetAttribute("OwnerUserId", player.UserId)
+			player:SetAttribute("PlotIndex", plot:GetAttribute("PlotIndex"))
+			setSignText(plot, `{player.DisplayName}s Grundstück`)
+			for _, callback in assignedCallbacks do
+				task.spawn(callback, player, plot)
+			end
+			return
+		end
+	end
+	warn(`[Plots] Kein freies Grundstück für {player.Name}`)
+end
+
+local function release(player: Player)
+	local plot = playerPlot[player]
+	if not plot then
+		return
+	end
+	playerPlot[player] = nil
+	plotOwner[plot] = nil
+	plot:SetAttribute("OwnerUserId", nil)
+	setSignText(plot, freeText(plot))
+end
+
+function PlotService.GetPlot(player: Player): Model?
+	return playerPlot[player]
+end
+
+function PlotService.GetOwner(plot: Model): Player?
+	return plotOwner[plot]
+end
+
+function PlotService.GetPlots(): { Model }
+	return plots
+end
+
+-- callback(player, plot), sobald ein Spieler ein Grundstück bekommt
+function PlotService.OnAssigned(callback: (Player, Model) -> ())
+	table.insert(assignedCallbacks, callback)
+end
+
+function PlotService.Init()
+	local folder = workspace:FindFirstChild("Plots")
+	if not folder then
+		warn("[Plots] Workspace.Plots fehlt – keine Grundstücke.")
+		return
+	end
+	for _, plot in folder:GetChildren() do
+		if plot:IsA("Model") and plot:GetAttribute("PlotIndex") then
+			table.insert(plots, plot)
+			setSignText(plot, freeText(plot))
+		end
+	end
+	table.sort(plots, function(a, b)
+		return a:GetAttribute("PlotIndex") < b:GetAttribute("PlotIndex")
+	end)
+
+	local function onPlayerAdded(player: Player)
+		assign(player)
+		player.CharacterAdded:Connect(function(character)
+			teleportToPlot(player, character)
+		end)
+		if player.Character then
+			task.spawn(teleportToPlot, player, player.Character)
+		end
+	end
+	Players.PlayerAdded:Connect(onPlayerAdded)
+	for _, player in Players:GetPlayers() do
+		task.spawn(onPlayerAdded, player)
+	end
+	Players.PlayerRemoving:Connect(release)
+end
+
+return PlotService
+]]></ProtectedString>
+						<string name="ScriptGuid">{39BC28C7-C806-41C4-B6A7-00DAEA03E26B}</string>
+						<BinaryString name="AttributesSerialize"></BinaryString>
+						<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+						<bool name="DefinesCapabilities">false</bool>
+						<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+						<string name="Name">PlotService</string>
+						<BinaryString name="SerializedOverrides"></BinaryString>
+						<int64 name="SourceAssetId">-1</int64>
+						<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+						<UniqueId name="UniqueId">0068c0551f6078bd0b21f9060000083d</UniqueId>
+					</Properties>
+				</Item>
 			</Item>
 			<Item class="Script" referent="RBX13">
 				<Properties>
@@ -3850,7 +5318,20 @@ require(Server:WaitForChild("MapBuilder")).BuildIfMissing()
 local PlayerDataService = require(Services:WaitForChild("PlayerDataService"))
 require(Services:WaitForChild("ShopService")).Init()
 require(Services:WaitForChild("MiningService")).Init()
+require(Services:WaitForChild("PlotService")).Init() -- vor ProcessingService: die Maschinen stehen auf den Grundstücken
 require(Services:WaitForChild("ProcessingService")).Init()
+require(Services:WaitForChild("PetService")).Init()
+
+-- Nur zum Testen in Roblox Studio: Startgeld, damit man Eier & Shop sofort ausprobieren kann.
+-- Im echten Spiel (nicht Studio) passiert hier nichts. Auf 0 setzen zum Abschalten.
+local STUDIO_TEST_CASH = 1000
+if game:GetService("RunService"):IsStudio() and STUDIO_TEST_CASH > 0 then
+	PlayerDataService.OnPlayerLoaded(function(player, data)
+		data.Cash += STUDIO_TEST_CASH
+		PlayerDataService.Sync(player)
+		print(`[Studio-Test] {player.Name} bekommt {STUDIO_TEST_CASH} Test-Geld`)
+	end)
+end
 
 -- Zuletzt: Spielerdaten laden (alle Services haben ihre Callbacks dann registriert)
 PlayerDataService.Start()
@@ -3879,7 +5360,9 @@ print("[HöhlenMiner] Server gestartet")
 -- Baut eine Prototyp-Map, FALLS im Workspace noch keine existiert:
 --   Workspace.World – Boden, Felsen & Höhleneingang
 --   Workspace.Cave  – Eingangstunnel + 4 Zonen (Räume) mit Tunneln, Toren, Fackeln, Erz-Spawnpunkten
---   Workspace.Base  – Spawn, Säurekanister → Rohr → Raffinerie, Shop, Infotafel
+--   Workspace.Base  – Spawn, Shop, Egg-Shop, Infotafel
+--   Workspace.Plots – 8 eingezäunte Grundstücke (je 4 links/rechts der Base), jedes mit
+--                     eigener Säure-Maschine: Säurekanister → Rohr → Raffinerie
 -- Eigene Map? Lege Modelle/Ordner mit denselben Namen in den Workspace – dann wird hier nichts gebaut.
 -- Tipp: Play → im Explorer World, Cave & Base kopieren → Stop → einfügen. Dann kannst du alles frei bearbeiten.
 
@@ -3888,6 +5371,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
+local PetConfig = require(Shared:WaitForChild("PetConfig"))
 local Create = require(Shared:WaitForChild("Create"))
 
 local MapBuilder = {}
@@ -4250,6 +5734,72 @@ local function buildShop(parent, cframe: CFrame)
 	model.Parent = parent
 end
 
+-- Egg-Shop: Stand mit den Eiern aus der PetConfig auf der Theke (Prompt öffnet das Fenster im PetController)
+local EGG_SHOP_CFRAME = CFrame.new(34, 1, -34) * CFrame.Angles(0, math.pi / 2, 0) -- Front zeigt zum Spawn
+
+local function buildEggShop(parent, cframe: CFrame)
+	local model = Create("Model", { Name = "EggShop" })
+	local wood = Color3.fromRGB(125, 90, 150)
+	local counter = block({ Name = "Counter", Size = Vector3.new(12, 3.5, 3), CFrame = cframe * CFrame.new(0, 1.75, 0), Color = wood, Material = Enum.Material.Wood, Parent = model })
+	block({ Name = "CounterTop", Size = Vector3.new(12.4, 0.4, 3.4), CFrame = cframe * CFrame.new(0, 3.7, 0), Color = wood:Lerp(Color3.new(0, 0, 0), 0.3), Material = Enum.Material.Wood, Parent = model })
+	for _, x in { -6, 6 } do
+		block({ Name = "Post", Size = Vector3.new(0.6, 8, 0.6), CFrame = cframe * CFrame.new(x, 4, 1.5), Color = wood, Material = Enum.Material.Wood, Parent = model })
+	end
+	block({ Name = "Roof", Size = Vector3.new(14, 0.6, 6), CFrame = cframe * CFrame.new(0, 8.3, 0.5), Color = Color3.fromRGB(90, 170, 255), Material = Enum.Material.Fabric, Parent = model })
+	local sign = block({ Name = "Sign", Size = Vector3.new(10, 2.5, 0.4), CFrame = cframe * CFrame.new(0, 9.9, -1), Color = Color3.fromRGB(35, 35, 40), Material = Enum.Material.SmoothPlastic, Parent = model })
+	addText(sign, Enum.NormalId.Front, "🥚 EGG SHOP", Color3.fromRGB(255, 230, 150))
+
+	local eggs = {}
+	for eggName, egg in PetConfig.Eggs do
+		table.insert(eggs, { Name = eggName, Egg = egg })
+	end
+	table.sort(eggs, function(a, b)
+		return a.Egg.LayoutOrder < b.Egg.LayoutOrder
+	end)
+	for index, entry in eggs do
+		local x = ((#eggs + 1) / 2 - index) * 4 -- von vorne gesehen: erstes Ei links
+		local eggPart = block({
+			Name = entry.Name,
+			Size = Vector3.new(1.6, 2.2, 1.6),
+			CFrame = cframe * CFrame.new(x, 5, 0),
+			Color = entry.Egg.Color,
+			Material = Enum.Material.SmoothPlastic,
+			CanCollide = false,
+			Parent = model,
+		})
+		Create("SpecialMesh", { MeshType = Enum.MeshType.Sphere, Parent = eggPart })
+		Create("BillboardGui", {
+			Size = UDim2.fromOffset(130, 40),
+			StudsOffset = Vector3.new(0, 2.1, 0),
+			MaxDistance = 50,
+			LightInfluence = 0,
+			Parent = eggPart,
+		}, {
+			Create("TextLabel", {
+				Size = UDim2.fromScale(1, 1),
+				BackgroundTransparency = 1,
+				Font = Enum.Font.GothamBold,
+				TextScaled = true,
+				TextColor3 = Color3.new(1, 1, 1),
+				TextStrokeTransparency = 0.3,
+				Text = `{entry.Name}\n{Config.FormatCash(entry.Egg.Price)}`,
+			}),
+		})
+	end
+
+	Create("ProximityPrompt", {
+		ActionText = "Egg-Shop öffnen",
+		ObjectText = "Eier kaufen",
+		HoldDuration = 0,
+		MaxActivationDistance = 10,
+		RequiresLineOfSight = false,
+		Attributes = { OpensEggShop = true },
+		Parent = counter,
+	})
+	model.PrimaryPart = counter
+	model.Parent = parent
+end
+
 local function buildBase()
 	local base = Create("Model", { Name = "Base" })
 	local spawnPosition = Vector3.new(0, 1.5, -38)
@@ -4267,23 +5817,7 @@ local function buildBase()
 		Parent = base,
 	})
 
-	-- Verarbeitungskette: Kanister (links) → Rohr (über Kopfhöhe) → Raffinerie (rechts)
-	buildAcidCanister(base, Vector3.new(-20, 1, -10))
-	buildRefinery(base, Vector3.new(20, 1, -10))
-	local pipeStart, pipeEnd = Vector3.new(-15, 8.5, -10), Vector3.new(14, 8.5, -10)
-	block({
-		Name = "Pipe",
-		Shape = Enum.PartType.Cylinder,
-		Size = Vector3.new((pipeEnd - pipeStart).Magnitude, 1.8, 1.8),
-		CFrame = CFrame.new((pipeStart + pipeEnd) / 2),
-		Color = Color3.fromRGB(180, 255, 190),
-		Material = Enum.Material.Glass,
-		Transparency = 0.5,
-		Parent = base,
-	})
-	for _, x in { -6, 6 } do
-		block({ Name = "PipeSupport", Size = Vector3.new(0.6, 7, 0.6), CFrame = CFrame.new(x, 4.5, -10), Color = DARK_METAL, Material = Enum.Material.Metal, Parent = base })
-	end
+	-- Die Säure-Maschinen stehen jetzt auf den Grundstücken (siehe buildPlots)
 
 	-- Shop (Front zeigt zum Spawn) & Infotafel
 	buildShop(base, CFrame.new(-28, 1, -36) * CFrame.Angles(0, -math.pi / 2, 0))
@@ -4292,7 +5826,7 @@ local function buildBase()
 		block({ Name = "BoardPost", Size = Vector3.new(0.5, 5, 0.5), CFrame = boardCFrame * CFrame.new(x, 2.5, 0.3), Color = DARK_METAL, Material = Enum.Material.Metal, Parent = base })
 	end
 	local board = block({ Name = "InfoBoard", Size = Vector3.new(10, 6, 0.4), CFrame = boardCFrame * CFrame.new(0, 6, 0), Color = Color3.fromRGB(40, 44, 52), Material = Enum.Material.SmoothPlastic, Parent = base })
-	addText(board, Enum.NormalId.Front, "SO FUNKTIONIERT'S\n1. Erze in der Höhle abbauen\n2. Erze in den Säurekanister füllen\n3. Raffinerie zahlt Geld aus\n4. Im Shop upgraden", Color3.new(1, 1, 1))
+	addText(board, Enum.NormalId.Front, "SO FUNKTIONIERT'S\n1. Erze in der Höhle abbauen\n2. Auf DEINEM Grundstück in den Säurekanister füllen\n3. Raffinerie zahlt Geld aus\n4. Im Shop upgraden", Color3.new(1, 1, 1))
 
 	-- Laternen
 	for _, position in { Vector3.new(-42, 1, -48), Vector3.new(42, 1, -48), Vector3.new(-42, 1, 18), Vector3.new(42, 1, 18) } do
@@ -4302,6 +5836,126 @@ local function buildBase()
 	end
 
 	base.Parent = workspace
+end
+
+-- ── Grundstücke ──────────────────────────────────────────────────────────
+
+local PLOT_WIDTH, PLOT_DEPTH = 40, 34 -- Breite (entlang der Front) × Tiefe
+local PLOT_INNER_X = 56 -- Abstand der Grundstücks-Front von der Mitte (Base-Plattform endet bei 45)
+local PLOT_ROWS_Z = { -96, -52, -8, 36 } -- je 4 Grundstücke links und rechts
+local PLOT_COLORS = {
+	Color3.fromRGB(255, 90, 90),
+	Color3.fromRGB(90, 160, 255),
+	Color3.fromRGB(110, 220, 110),
+	Color3.fromRGB(255, 200, 60),
+	Color3.fromRGB(200, 110, 255),
+	Color3.fromRGB(255, 150, 60),
+	Color3.fromRGB(70, 220, 220),
+	Color3.fromRGB(255, 120, 200),
+}
+local FENCE_WOOD = Color3.fromRGB(150, 105, 60)
+local ENTRANCE_WIDTH = 12
+
+-- Zaun von a nach b (lokale Koordinaten, Boden-Oberkante y = 1)
+local function fence(parent, a: Vector3, b: Vector3)
+	local offset = b - a
+	local length = offset.Magnitude
+	local cf = CFrame.lookAt(a, b)
+	local posts = math.max(1, math.floor(length / 4))
+	for i = 0, posts do
+		block({ Name = "FencePost", Size = Vector3.new(0.6, 3.6, 0.6), CFrame = cf * CFrame.new(0, 2.8, -length * i / posts), Color = FENCE_WOOD, Material = Enum.Material.Wood, Parent = parent })
+	end
+	for _, height in { 2.2, 3.8 } do
+		block({ Name = "FenceRail", Size = Vector3.new(0.3, 0.5, length), CFrame = cf * CFrame.new(0, height, -length / 2), Color = FENCE_WOOD, Material = Enum.Material.Wood, Parent = parent })
+	end
+end
+
+-- Ein Grundstück wird um den Ursprung gebaut (Front/Eingang zeigt nach -Z) und danach an seinen Platz gedreht
+local function buildPlot(parent, index: number, targetCFrame: CFrame)
+	local accent = PLOT_COLORS[(index - 1) % #PLOT_COLORS + 1]
+	local plot = Create("Model", { Name = `Plot{index}`, Attributes = { PlotIndex = index } })
+	local halfW, halfD = PLOT_WIDTH / 2, PLOT_DEPTH / 2
+
+	local floor = block({ Name = "Floor", Size = Vector3.new(PLOT_WIDTH, 1, PLOT_DEPTH), CFrame = CFrame.new(0, 0.5, 0), Color = Color3.fromRGB(118, 160, 84), Material = Enum.Material.Grass, Parent = plot })
+	-- farbiger Rand in der Farbe des Grundstücks
+	for _, edge in { { 0, -halfD + 0.5, PLOT_WIDTH, 1 }, { 0, halfD - 0.5, PLOT_WIDTH, 1 }, { -halfW + 0.5, 0, 1, PLOT_DEPTH }, { halfW - 0.5, 0, 1, PLOT_DEPTH } } do
+		block({ Name = "Border", Size = Vector3.new(edge[3], 0.2, edge[4]), CFrame = CFrame.new(edge[1], 1.1, edge[2]), Color = accent, Material = Enum.Material.SmoothPlastic, CanCollide = false, Parent = plot })
+	end
+
+	-- Zaun rundum, vorne mit Eingang
+	local fences = Create("Folder", { Name = "Fence", Parent = plot })
+	local gap = ENTRANCE_WIDTH / 2
+	fence(fences, Vector3.new(-halfW, 0, -halfD), Vector3.new(-gap, 0, -halfD))
+	fence(fences, Vector3.new(gap, 0, -halfD), Vector3.new(halfW, 0, -halfD))
+	fence(fences, Vector3.new(-halfW, 0, halfD), Vector3.new(halfW, 0, halfD))
+	fence(fences, Vector3.new(-halfW, 0, -halfD), Vector3.new(-halfW, 0, halfD))
+	fence(fences, Vector3.new(halfW, 0, -halfD), Vector3.new(halfW, 0, halfD))
+
+	-- Eingangstor mit Namensschild (PlotService schreibt den Besitzer hinein)
+	for _, side in { -1, 1 } do
+		block({ Name = "GatePillar", Size = Vector3.new(1.2, 10, 1.2), CFrame = CFrame.new(side * (gap + 0.6), 6, -halfD), Color = accent, Material = Enum.Material.SmoothPlastic, Parent = plot })
+	end
+	local sign = block({ Name = "OwnerSign", Size = Vector3.new(ENTRANCE_WIDTH + 3, 2.6, 0.6), CFrame = CFrame.new(0, 11.6, -halfD), Color = Color3.fromRGB(35, 35, 40), Material = Enum.Material.SmoothPlastic, Parent = plot })
+	addText(sign, Enum.NormalId.Front, `Grundstück {index} · Frei`, Color3.new(1, 1, 1))
+	addText(sign, Enum.NormalId.Back, `Grundstück {index} · Frei`, Color3.new(1, 1, 1))
+
+	-- Spawnpunkt kurz hinter dem Eingang, Blick zur Maschine
+	block({
+		Name = "PlotSpawn",
+		Size = Vector3.new(4, 1, 4),
+		CFrame = CFrame.lookAt(Vector3.new(0, 1.5, -halfD + 6), Vector3.new(0, 1.5, halfD)),
+		Transparency = 1,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		Parent = plot,
+	})
+
+	-- Säure-Maschine: Kanister (links) → Rohr → Raffinerie (rechts)
+	buildAcidCanister(plot, Vector3.new(-11, 1, 6))
+	buildRefinery(plot, Vector3.new(11, 1, 6))
+	local pipeStart, pipeEnd = Vector3.new(-6.5, 8.5, 6), Vector3.new(5.5, 8.5, 6)
+	block({
+		Name = "Pipe",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new((pipeEnd - pipeStart).Magnitude, 1.8, 1.8),
+		CFrame = CFrame.new((pipeStart + pipeEnd) / 2),
+		Color = Color3.fromRGB(180, 255, 190),
+		Material = Enum.Material.Glass,
+		Transparency = 0.5,
+		Parent = plot,
+	})
+	block({ Name = "PipeSupport", Size = Vector3.new(0.6, 7, 0.6), CFrame = CFrame.new(-0.5, 4.5, 6), Color = DARK_METAL, Material = Enum.Material.Metal, Parent = plot })
+
+	plot.PrimaryPart = floor
+	plot:PivotTo(targetCFrame)
+	plot.Parent = parent
+end
+
+local function buildPlots()
+	local plots = Create("Folder", { Name = "Plots" })
+	local centerX = PLOT_INNER_X + PLOT_DEPTH / 2
+	local index = 0
+	for _, side in { -1, 1 } do -- links, rechts
+		for _, z in PLOT_ROWS_Z do
+			index += 1
+			-- y = 0.5: Pivot ist der Boden (Mitte), dessen Oberkante so auf Höhe 1 liegt wie die Base
+			local center = Vector3.new(side * centerX, 0.5, z)
+			-- Eingang (-Z lokal) zeigt zur Mitte der Map
+			buildPlot(plots, index, CFrame.lookAt(center, Vector3.new(0, 0.5, z)))
+		end
+		-- Weg zwischen Base und den Grundstücken
+		local first, last = PLOT_ROWS_Z[1] - PLOT_WIDTH / 2, PLOT_ROWS_Z[#PLOT_ROWS_Z] + PLOT_WIDTH / 2
+		block({
+			Name = "Walkway",
+			Size = Vector3.new(PLOT_INNER_X - 45 + 1, 1, last - first),
+			CFrame = CFrame.new(side * (45 + PLOT_INNER_X) / 2, 0.5, (first + last) / 2),
+			Color = Color3.fromRGB(160, 140, 100),
+			Material = Enum.Material.Ground,
+			Parent = plots,
+		})
+	end
+	plots.Parent = workspace
 end
 
 -- ── Licht & Atmosphäre ──────────────────────────────────────────
@@ -4332,6 +5986,15 @@ function MapBuilder.BuildIfMissing()
 	if not workspace:FindFirstChild("Base") then
 		buildBase()
 		built = true
+	end
+	if not workspace:FindFirstChild("Plots") then
+		buildPlots()
+		built = true
+	end
+	-- Egg-Shop auch in eigene/ältere Base-Modelle einfügen
+	local base = workspace:FindFirstChild("Base")
+	if base and not base:FindFirstChild("EggShop") then
+		buildEggShop(base, EGG_SHOP_CFRAME)
 	end
 	if built then
 		setupLighting()
@@ -4366,6 +6029,21 @@ return MapBuilder
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003d7</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="ServiceVisibilityService" referent="RBX6991CD26964446D99FBFF3E042462686">
+		<Properties>
+			<BinaryString name="HiddenServices">AAAAAA==</BinaryString>
+			<BinaryString name="VisibleServices">AAAAAA==</BinaryString>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">ServiceVisibilityService</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">66de96e73de3b3370b208d20000003c0</UniqueId>
 		</Properties>
 	</Item>
 	<Item class="VideoService" referent="RBX120FBCE6157C45CA9B3D33E0B5B8B9A1">
@@ -4438,7 +6116,8 @@ return MapBuilder
 			<float name="ShadowSoftness">0.5</float>
 			<token name="Technology">4</token>
 			<string name="TimeOfDay">14:00:00</string>
-			<BinaryString name="AttributesSerialize">AQAAACYAAABSQlhfTGlnaHRpbmdUZWNobm9sb2d5VW5pZmllZE1pZ3JhdGlvbgMB</BinaryString>
+			<BinaryString name="AttributesSerialize"><![CDATA[AgAAACYAAABSQlhfTGlnaHRpbmdUZWNobm9sb2d5VW5pZmllZE1pZ3JhdGlvbgMBIAAAAFJC
+WF9PcmlnaW5hbFRlY2hub2xvZ3lPbkZpbGVMb2FkBAQAAAA=]]></BinaryString>
 			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
 			<bool name="DefinesCapabilities">false</bool>
 			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
@@ -4521,6 +6200,19 @@ return MapBuilder
 			<int64 name="SourceAssetId">-1</int64>
 			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
 			<UniqueId name="UniqueId">66de96e73de3b3370b208d200000069a</UniqueId>
+		</Properties>
+	</Item>
+	<Item class="Teams" referent="RBXE8C5E3C5DC344B90A84EF359DA829972">
+		<Properties>
+			<BinaryString name="AttributesSerialize"></BinaryString>
+			<SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+			<bool name="DefinesCapabilities">false</bool>
+			<UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
+			<string name="Name">Teams</string>
+			<BinaryString name="SerializedOverrides"></BinaryString>
+			<int64 name="SourceAssetId">-1</int64>
+			<SharedString name="Tags">yuZpQdnvvUBOTYh1jqZ2cA==</SharedString>
+			<UniqueId name="UniqueId">3089a298f09c03f70b20c25e000013a5</UniqueId>
 		</Properties>
 	</Item>
 	<SharedStrings>

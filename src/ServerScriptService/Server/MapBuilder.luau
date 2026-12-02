@@ -2,7 +2,9 @@
 -- Baut eine Prototyp-Map, FALLS im Workspace noch keine existiert:
 --   Workspace.World – Boden, Felsen & Höhleneingang
 --   Workspace.Cave  – Eingangstunnel + 4 Zonen (Räume) mit Tunneln, Toren, Fackeln, Erz-Spawnpunkten
---   Workspace.Base  – Spawn, Säurekanister → Rohr → Raffinerie, Shop, Infotafel
+--   Workspace.Base  – Spawn, Shop, Egg-Shop, Infotafel
+--   Workspace.Plots – 8 eingezäunte Grundstücke (je 4 links/rechts der Base), jedes mit
+--                     eigener Säure-Maschine: Säurekanister → Rohr → Raffinerie
 -- Eigene Map? Lege Modelle/Ordner mit denselben Namen in den Workspace – dann wird hier nichts gebaut.
 -- Tipp: Play → im Explorer World, Cave & Base kopieren → Stop → einfügen. Dann kannst du alles frei bearbeiten.
 
@@ -11,6 +13,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
+local PetConfig = require(Shared:WaitForChild("PetConfig"))
 local Create = require(Shared:WaitForChild("Create"))
 
 local MapBuilder = {}
@@ -373,6 +376,72 @@ local function buildShop(parent, cframe: CFrame)
 	model.Parent = parent
 end
 
+-- Egg-Shop: Stand mit den Eiern aus der PetConfig auf der Theke (Prompt öffnet das Fenster im PetController)
+local EGG_SHOP_CFRAME = CFrame.new(34, 1, -34) * CFrame.Angles(0, math.pi / 2, 0) -- Front zeigt zum Spawn
+
+local function buildEggShop(parent, cframe: CFrame)
+	local model = Create("Model", { Name = "EggShop" })
+	local wood = Color3.fromRGB(125, 90, 150)
+	local counter = block({ Name = "Counter", Size = Vector3.new(12, 3.5, 3), CFrame = cframe * CFrame.new(0, 1.75, 0), Color = wood, Material = Enum.Material.Wood, Parent = model })
+	block({ Name = "CounterTop", Size = Vector3.new(12.4, 0.4, 3.4), CFrame = cframe * CFrame.new(0, 3.7, 0), Color = wood:Lerp(Color3.new(0, 0, 0), 0.3), Material = Enum.Material.Wood, Parent = model })
+	for _, x in { -6, 6 } do
+		block({ Name = "Post", Size = Vector3.new(0.6, 8, 0.6), CFrame = cframe * CFrame.new(x, 4, 1.5), Color = wood, Material = Enum.Material.Wood, Parent = model })
+	end
+	block({ Name = "Roof", Size = Vector3.new(14, 0.6, 6), CFrame = cframe * CFrame.new(0, 8.3, 0.5), Color = Color3.fromRGB(90, 170, 255), Material = Enum.Material.Fabric, Parent = model })
+	local sign = block({ Name = "Sign", Size = Vector3.new(10, 2.5, 0.4), CFrame = cframe * CFrame.new(0, 9.9, -1), Color = Color3.fromRGB(35, 35, 40), Material = Enum.Material.SmoothPlastic, Parent = model })
+	addText(sign, Enum.NormalId.Front, "🥚 EGG SHOP", Color3.fromRGB(255, 230, 150))
+
+	local eggs = {}
+	for eggName, egg in PetConfig.Eggs do
+		table.insert(eggs, { Name = eggName, Egg = egg })
+	end
+	table.sort(eggs, function(a, b)
+		return a.Egg.LayoutOrder < b.Egg.LayoutOrder
+	end)
+	for index, entry in eggs do
+		local x = ((#eggs + 1) / 2 - index) * 4 -- von vorne gesehen: erstes Ei links
+		local eggPart = block({
+			Name = entry.Name,
+			Size = Vector3.new(1.6, 2.2, 1.6),
+			CFrame = cframe * CFrame.new(x, 5, 0),
+			Color = entry.Egg.Color,
+			Material = Enum.Material.SmoothPlastic,
+			CanCollide = false,
+			Parent = model,
+		})
+		Create("SpecialMesh", { MeshType = Enum.MeshType.Sphere, Parent = eggPart })
+		Create("BillboardGui", {
+			Size = UDim2.fromOffset(130, 40),
+			StudsOffset = Vector3.new(0, 2.1, 0),
+			MaxDistance = 50,
+			LightInfluence = 0,
+			Parent = eggPart,
+		}, {
+			Create("TextLabel", {
+				Size = UDim2.fromScale(1, 1),
+				BackgroundTransparency = 1,
+				Font = Enum.Font.GothamBold,
+				TextScaled = true,
+				TextColor3 = Color3.new(1, 1, 1),
+				TextStrokeTransparency = 0.3,
+				Text = `{entry.Name}\n{Config.FormatCash(entry.Egg.Price)}`,
+			}),
+		})
+	end
+
+	Create("ProximityPrompt", {
+		ActionText = "Egg-Shop öffnen",
+		ObjectText = "Eier kaufen",
+		HoldDuration = 0,
+		MaxActivationDistance = 10,
+		RequiresLineOfSight = false,
+		Attributes = { OpensEggShop = true },
+		Parent = counter,
+	})
+	model.PrimaryPart = counter
+	model.Parent = parent
+end
+
 local function buildBase()
 	local base = Create("Model", { Name = "Base" })
 	local spawnPosition = Vector3.new(0, 1.5, -38)
@@ -390,23 +459,7 @@ local function buildBase()
 		Parent = base,
 	})
 
-	-- Verarbeitungskette: Kanister (links) → Rohr (über Kopfhöhe) → Raffinerie (rechts)
-	buildAcidCanister(base, Vector3.new(-20, 1, -10))
-	buildRefinery(base, Vector3.new(20, 1, -10))
-	local pipeStart, pipeEnd = Vector3.new(-15, 8.5, -10), Vector3.new(14, 8.5, -10)
-	block({
-		Name = "Pipe",
-		Shape = Enum.PartType.Cylinder,
-		Size = Vector3.new((pipeEnd - pipeStart).Magnitude, 1.8, 1.8),
-		CFrame = CFrame.new((pipeStart + pipeEnd) / 2),
-		Color = Color3.fromRGB(180, 255, 190),
-		Material = Enum.Material.Glass,
-		Transparency = 0.5,
-		Parent = base,
-	})
-	for _, x in { -6, 6 } do
-		block({ Name = "PipeSupport", Size = Vector3.new(0.6, 7, 0.6), CFrame = CFrame.new(x, 4.5, -10), Color = DARK_METAL, Material = Enum.Material.Metal, Parent = base })
-	end
+	-- Die Säure-Maschinen stehen jetzt auf den Grundstücken (siehe buildPlots)
 
 	-- Shop (Front zeigt zum Spawn) & Infotafel
 	buildShop(base, CFrame.new(-28, 1, -36) * CFrame.Angles(0, -math.pi / 2, 0))
@@ -415,7 +468,7 @@ local function buildBase()
 		block({ Name = "BoardPost", Size = Vector3.new(0.5, 5, 0.5), CFrame = boardCFrame * CFrame.new(x, 2.5, 0.3), Color = DARK_METAL, Material = Enum.Material.Metal, Parent = base })
 	end
 	local board = block({ Name = "InfoBoard", Size = Vector3.new(10, 6, 0.4), CFrame = boardCFrame * CFrame.new(0, 6, 0), Color = Color3.fromRGB(40, 44, 52), Material = Enum.Material.SmoothPlastic, Parent = base })
-	addText(board, Enum.NormalId.Front, "SO FUNKTIONIERT'S\n1. Erze in der Höhle abbauen\n2. Erze in den Säurekanister füllen\n3. Raffinerie zahlt Geld aus\n4. Im Shop upgraden", Color3.new(1, 1, 1))
+	addText(board, Enum.NormalId.Front, "SO FUNKTIONIERT'S\n1. Erze in der Höhle abbauen\n2. Auf DEINEM Grundstück in den Säurekanister füllen\n3. Raffinerie zahlt Geld aus\n4. Im Shop upgraden", Color3.new(1, 1, 1))
 
 	-- Laternen
 	for _, position in { Vector3.new(-42, 1, -48), Vector3.new(42, 1, -48), Vector3.new(-42, 1, 18), Vector3.new(42, 1, 18) } do
@@ -425,6 +478,126 @@ local function buildBase()
 	end
 
 	base.Parent = workspace
+end
+
+-- ── Grundstücke ──────────────────────────────────────────────────────────
+
+local PLOT_WIDTH, PLOT_DEPTH = 40, 34 -- Breite (entlang der Front) × Tiefe
+local PLOT_INNER_X = 56 -- Abstand der Grundstücks-Front von der Mitte (Base-Plattform endet bei 45)
+local PLOT_ROWS_Z = { -96, -52, -8, 36 } -- je 4 Grundstücke links und rechts
+local PLOT_COLORS = {
+	Color3.fromRGB(255, 90, 90),
+	Color3.fromRGB(90, 160, 255),
+	Color3.fromRGB(110, 220, 110),
+	Color3.fromRGB(255, 200, 60),
+	Color3.fromRGB(200, 110, 255),
+	Color3.fromRGB(255, 150, 60),
+	Color3.fromRGB(70, 220, 220),
+	Color3.fromRGB(255, 120, 200),
+}
+local FENCE_WOOD = Color3.fromRGB(150, 105, 60)
+local ENTRANCE_WIDTH = 12
+
+-- Zaun von a nach b (lokale Koordinaten, Boden-Oberkante y = 1)
+local function fence(parent, a: Vector3, b: Vector3)
+	local offset = b - a
+	local length = offset.Magnitude
+	local cf = CFrame.lookAt(a, b)
+	local posts = math.max(1, math.floor(length / 4))
+	for i = 0, posts do
+		block({ Name = "FencePost", Size = Vector3.new(0.6, 3.6, 0.6), CFrame = cf * CFrame.new(0, 2.8, -length * i / posts), Color = FENCE_WOOD, Material = Enum.Material.Wood, Parent = parent })
+	end
+	for _, height in { 2.2, 3.8 } do
+		block({ Name = "FenceRail", Size = Vector3.new(0.3, 0.5, length), CFrame = cf * CFrame.new(0, height, -length / 2), Color = FENCE_WOOD, Material = Enum.Material.Wood, Parent = parent })
+	end
+end
+
+-- Ein Grundstück wird um den Ursprung gebaut (Front/Eingang zeigt nach -Z) und danach an seinen Platz gedreht
+local function buildPlot(parent, index: number, targetCFrame: CFrame)
+	local accent = PLOT_COLORS[(index - 1) % #PLOT_COLORS + 1]
+	local plot = Create("Model", { Name = `Plot{index}`, Attributes = { PlotIndex = index } })
+	local halfW, halfD = PLOT_WIDTH / 2, PLOT_DEPTH / 2
+
+	local floor = block({ Name = "Floor", Size = Vector3.new(PLOT_WIDTH, 1, PLOT_DEPTH), CFrame = CFrame.new(0, 0.5, 0), Color = Color3.fromRGB(118, 160, 84), Material = Enum.Material.Grass, Parent = plot })
+	-- farbiger Rand in der Farbe des Grundstücks
+	for _, edge in { { 0, -halfD + 0.5, PLOT_WIDTH, 1 }, { 0, halfD - 0.5, PLOT_WIDTH, 1 }, { -halfW + 0.5, 0, 1, PLOT_DEPTH }, { halfW - 0.5, 0, 1, PLOT_DEPTH } } do
+		block({ Name = "Border", Size = Vector3.new(edge[3], 0.2, edge[4]), CFrame = CFrame.new(edge[1], 1.1, edge[2]), Color = accent, Material = Enum.Material.SmoothPlastic, CanCollide = false, Parent = plot })
+	end
+
+	-- Zaun rundum, vorne mit Eingang
+	local fences = Create("Folder", { Name = "Fence", Parent = plot })
+	local gap = ENTRANCE_WIDTH / 2
+	fence(fences, Vector3.new(-halfW, 0, -halfD), Vector3.new(-gap, 0, -halfD))
+	fence(fences, Vector3.new(gap, 0, -halfD), Vector3.new(halfW, 0, -halfD))
+	fence(fences, Vector3.new(-halfW, 0, halfD), Vector3.new(halfW, 0, halfD))
+	fence(fences, Vector3.new(-halfW, 0, -halfD), Vector3.new(-halfW, 0, halfD))
+	fence(fences, Vector3.new(halfW, 0, -halfD), Vector3.new(halfW, 0, halfD))
+
+	-- Eingangstor mit Namensschild (PlotService schreibt den Besitzer hinein)
+	for _, side in { -1, 1 } do
+		block({ Name = "GatePillar", Size = Vector3.new(1.2, 10, 1.2), CFrame = CFrame.new(side * (gap + 0.6), 6, -halfD), Color = accent, Material = Enum.Material.SmoothPlastic, Parent = plot })
+	end
+	local sign = block({ Name = "OwnerSign", Size = Vector3.new(ENTRANCE_WIDTH + 3, 2.6, 0.6), CFrame = CFrame.new(0, 11.6, -halfD), Color = Color3.fromRGB(35, 35, 40), Material = Enum.Material.SmoothPlastic, Parent = plot })
+	addText(sign, Enum.NormalId.Front, `Grundstück {index} · Frei`, Color3.new(1, 1, 1))
+	addText(sign, Enum.NormalId.Back, `Grundstück {index} · Frei`, Color3.new(1, 1, 1))
+
+	-- Spawnpunkt kurz hinter dem Eingang, Blick zur Maschine
+	block({
+		Name = "PlotSpawn",
+		Size = Vector3.new(4, 1, 4),
+		CFrame = CFrame.lookAt(Vector3.new(0, 1.5, -halfD + 6), Vector3.new(0, 1.5, halfD)),
+		Transparency = 1,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		Parent = plot,
+	})
+
+	-- Säure-Maschine: Kanister (links) → Rohr → Raffinerie (rechts)
+	buildAcidCanister(plot, Vector3.new(-11, 1, 6))
+	buildRefinery(plot, Vector3.new(11, 1, 6))
+	local pipeStart, pipeEnd = Vector3.new(-6.5, 8.5, 6), Vector3.new(5.5, 8.5, 6)
+	block({
+		Name = "Pipe",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new((pipeEnd - pipeStart).Magnitude, 1.8, 1.8),
+		CFrame = CFrame.new((pipeStart + pipeEnd) / 2),
+		Color = Color3.fromRGB(180, 255, 190),
+		Material = Enum.Material.Glass,
+		Transparency = 0.5,
+		Parent = plot,
+	})
+	block({ Name = "PipeSupport", Size = Vector3.new(0.6, 7, 0.6), CFrame = CFrame.new(-0.5, 4.5, 6), Color = DARK_METAL, Material = Enum.Material.Metal, Parent = plot })
+
+	plot.PrimaryPart = floor
+	plot:PivotTo(targetCFrame)
+	plot.Parent = parent
+end
+
+local function buildPlots()
+	local plots = Create("Folder", { Name = "Plots" })
+	local centerX = PLOT_INNER_X + PLOT_DEPTH / 2
+	local index = 0
+	for _, side in { -1, 1 } do -- links, rechts
+		for _, z in PLOT_ROWS_Z do
+			index += 1
+			-- y = 0.5: Pivot ist der Boden (Mitte), dessen Oberkante so auf Höhe 1 liegt wie die Base
+			local center = Vector3.new(side * centerX, 0.5, z)
+			-- Eingang (-Z lokal) zeigt zur Mitte der Map
+			buildPlot(plots, index, CFrame.lookAt(center, Vector3.new(0, 0.5, z)))
+		end
+		-- Weg zwischen Base und den Grundstücken
+		local first, last = PLOT_ROWS_Z[1] - PLOT_WIDTH / 2, PLOT_ROWS_Z[#PLOT_ROWS_Z] + PLOT_WIDTH / 2
+		block({
+			Name = "Walkway",
+			Size = Vector3.new(PLOT_INNER_X - 45 + 1, 1, last - first),
+			CFrame = CFrame.new(side * (45 + PLOT_INNER_X) / 2, 0.5, (first + last) / 2),
+			Color = Color3.fromRGB(160, 140, 100),
+			Material = Enum.Material.Ground,
+			Parent = plots,
+		})
+	end
+	plots.Parent = workspace
 end
 
 -- ── Licht & Atmosphäre ──────────────────────────────────────────
@@ -455,6 +628,15 @@ function MapBuilder.BuildIfMissing()
 	if not workspace:FindFirstChild("Base") then
 		buildBase()
 		built = true
+	end
+	if not workspace:FindFirstChild("Plots") then
+		buildPlots()
+		built = true
+	end
+	-- Egg-Shop auch in eigene/ältere Base-Modelle einfügen
+	local base = workspace:FindFirstChild("Base")
+	if base and not base:FindFirstChild("EggShop") then
+		buildEggShop(base, EGG_SHOP_CFRAME)
 	end
 	if built then
 		setupLighting()

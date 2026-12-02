@@ -13,9 +13,13 @@ local DEFINITIONS = {
 	BuyPickaxe = "RemoteFunction", -- (pickaxeId) → success, message
 	EquipPickaxe = "RemoteFunction", -- (pickaxeId) → success, message
 	BuyUpgrade = "RemoteFunction", -- (upgradeId) → success, message
+	BuyEgg = "RemoteFunction", -- (eggName) → success, message
+	EquipPet = "RemoteFunction", -- (petId) → success, message
+	UnequipPet = "RemoteFunction", -- (petId) → success, message
 	-- Server → Client
 	DataUpdated = "RemoteEvent", -- (snapshot) neue Spielerdaten
 	Notify = "RemoteEvent", -- (text, kind) Hinweis einblenden
+	EggHatched = "RemoteEvent", -- (eggName, petName) Ei-Wackel- und Schlüpf-Animation abspielen
 }
 
 local Remotes = {}

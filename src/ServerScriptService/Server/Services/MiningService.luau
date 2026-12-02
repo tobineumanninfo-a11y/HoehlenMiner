@@ -306,7 +306,7 @@ local function onMineRequest(player: Player, node: any)
 		return
 	end
 	if PlayerDataService.GetOreCount(player) >= stats.Capacity then
-		warnPlayer(player, "Rucksack voll! Bring deine Erze zum Säurekanister in der Base.")
+		warnPlayer(player, "Rucksack voll! Bring deine Erze zum Säurekanister auf deinem Grundstück.")
 		return
 	end
 
