@@ -6,3 +6,9 @@
 
 # Rojo / Werkzeuge
 sourcemap.json
+
+# Python-Cache der Blender-Skripte
+__pycache__/
+
+# Blender-Sicherungskopien
+*.blend1

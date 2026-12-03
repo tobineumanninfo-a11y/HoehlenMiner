@@ -5358,8 +5358,9 @@ print("[HöhlenMiner] Server gestartet")
 					<Content name="LinkedSource"><null></null></Content>
 					<ProtectedString name="Source"><![CDATA[-- MapBuilder (ModuleScript) · ServerScriptService/Server
 -- Baut eine Prototyp-Map, FALLS im Workspace noch keine existiert:
---   Workspace.World – Boden, Felsen & Höhleneingang
---   Workspace.Cave  – Eingangstunnel + 4 Zonen (Räume) mit Tunneln, Toren, Fackeln, Erz-Spawnpunkten
+--   Terrain         – Berg über der Mine, Hügel rund ums Tal, massiver Fels mit hineingegrabenen Höhlen
+--   Workspace.World – Boden, Felsen, Höhleneingang & unsichtbare Grenzen (nicht hinter/auf den Berg)
+--   Workspace.Cave  – Fackeln, Felsen, Tore & Erz-Spawnpunkte der 4 Zonen (die Räume selbst sind Terrain)
 --   Workspace.Base  – Spawn, Shop, Egg-Shop, Infotafel
 --   Workspace.Plots – 8 eingezäunte Grundstücke (je 4 links/rechts der Base), jedes mit
 --                     eigener Säure-Maschine: Säurekanister → Rohr → Raffinerie
@@ -5378,18 +5379,16 @@ local MapBuilder = {}
 
 local rng = Random.new(1337) -- fester Seed → die Map sieht auf jedem Server gleich aus
 
-local DOOR_WIDTH, DOOR_HEIGHT = 12, 14
-local TUNNEL_WIDTH, TUNNEL_HEIGHT = 12, 12
-local WALL = 2
+local TUNNEL_WIDTH, TUNNEL_HEIGHT = 12, 12 -- Öffnung im Boden am Höhleneingang
 local ENTRANCE_START = Vector3.new(0, 0, 50) -- Höhleneingang an der Oberfläche
 
 -- Höhlenabschnitte (Index = ZoneId): Z = Innenkante Eingangswand, FloorY = Bodenhöhe
 local CHAMBERS = {
 -- Spawns ist für bis zu 8 Spieler gleichzeitig ausgelegt
-	{ Z = 150, FloorY = -40, Width = 80, Length = 80, Height = 30, Spawns = 30, Color = Color3.fromRGB(92, 78, 66) },
-	{ Z = 280, FloorY = -60, Width = 90, Length = 90, Height = 34, Spawns = 28, Color = Color3.fromRGB(74, 66, 86) },
-	{ Z = 420, FloorY = -80, Width = 100, Length = 100, Height = 40, Spawns = 26, Color = Color3.fromRGB(62, 76, 70) },
-	{ Z = 570, FloorY = -100, Width = 100, Length = 100, Height = 44, Spawns = 24, Color = Color3.fromRGB(66, 44, 40), Lava = true },
+	{ Z = 150, FloorY = -40, Width = 80, Length = 80, Height = 30, Spawns = 30, Color = Color3.fromRGB(92, 78, 66), WallMaterial = Enum.Material.Limestone, FloorMaterial = Enum.Material.Ground },
+	{ Z = 280, FloorY = -60, Width = 90, Length = 90, Height = 34, Spawns = 28, Color = Color3.fromRGB(74, 66, 86), WallMaterial = Enum.Material.Slate, FloorMaterial = Enum.Material.Slate },
+	{ Z = 420, FloorY = -80, Width = 100, Length = 100, Height = 40, Spawns = 26, Color = Color3.fromRGB(62, 76, 70), WallMaterial = Enum.Material.Basalt, FloorMaterial = Enum.Material.Basalt },
+	{ Z = 570, FloorY = -100, Width = 100, Length = 100, Height = 44, Spawns = 24, Color = Color3.fromRGB(66, 44, 40), Lava = true, WallMaterial = Enum.Material.Sandstone, FloorMaterial = Enum.Material.Sandstone },
 }
 
 -- ── Bausteine ───────────────────────────────────────────────────
@@ -5459,43 +5458,204 @@ end
 
 -- ── Höhle ───────────────────────────────────────────────────────
 
--- Schräger, geschlossener Tunnel. Die Boden-Oberkante verläuft genau von startPos nach endPos.
-local function buildTunnel(parent, startPos: Vector3, endPos: Vector3, color: Color3, lightColor: Color3)
-	local offset = endPos - startPos
-	local length = offset.Magnitude + 2 -- 2 Studs Überlappung am unteren Ende
-	local cf = CFrame.lookAt(startPos, endPos) * CFrame.new(0, 0, -length / 2)
-	rock(parent, Vector3.new(TUNNEL_WIDTH + 2, 1, length), cf * CFrame.new(0, -0.5, 0), color)
-	rock(parent, Vector3.new(TUNNEL_WIDTH + 2, 1, length), cf * CFrame.new(0, TUNNEL_HEIGHT + 0.5, 0), color)
-	for _, side in { -1, 1 } do
-		rock(parent, Vector3.new(1, TUNNEL_HEIGHT + 2, length), cf * CFrame.new(side * (TUNNEL_WIDTH / 2 + 0.5), TUNNEL_HEIGHT / 2, 0), color)
+-- ── Gelände (Terrain) ───────────────────────────────────────────────
+-- Berg über der Mine, Hügel rund ums Tal und massiver Fels, in den die Höhle gegraben wird.
+
+local Terrain = workspace.Terrain
+local AIR = Enum.Material.Air
+local TUNNEL_RADIUS = 7 -- runde Tunnel, Boden liegt 2 Studs unter der Mittellinie
+local MOUNTAIN_FRONT_Z = 58 -- hier beginnt der Berg (Höhleneingang bei Z = 50)
+local MOUNTAIN_BARRIER_Z = 70 -- unsichtbare Wand am Berghang (erst ab Höhe 16, der Eingang bleibt frei)
+local VALLEY_HALF_X = 120 -- spielbares Tal: |X| bis hier …
+local VALLEY_BACK_Z = -150 -- … und nach hinten bis hier
+local LAND_MIN = Vector3.new(-300, 0, -220)
+local LAND_MAX = Vector3.new(300, 260, 768)
+
+-- Farben der Terrain-Materialien (gelten für die ganze Map)
+local TERRAIN_COLORS = {
+	[Enum.Material.Grass] = Color3.fromRGB(84, 132, 60),
+	[Enum.Material.Rock] = Color3.fromRGB(112, 106, 98),
+	[Enum.Material.Limestone] = Color3.fromRGB(120, 104, 88),
+	[Enum.Material.Ground] = Color3.fromRGB(92, 78, 66),
+	[Enum.Material.Slate] = Color3.fromRGB(82, 74, 96),
+	[Enum.Material.Basalt] = Color3.fromRGB(60, 74, 68),
+	[Enum.Material.Sandstone] = Color3.fromRGB(96, 56, 46),
+}
+
+local terrainParams = RaycastParams.new()
+terrainParams.FilterType = Enum.RaycastFilterType.Include
+terrainParams.FilterDescendantsInstances = { Terrain }
+
+local function smoothstep(edge0: number, edge1: number, x: number): number
+	local t = math.clamp((x - edge0) / (edge1 - edge0), 0, 1)
+	return t * t * (3 - 2 * t)
+end
+
+-- Höhe der Landschaft an (x, z); 0 = flaches Tal
+local function surfaceHeight(x: number, z: number): number
+	local mountain = smoothstep(MOUNTAIN_FRONT_Z, MOUNTAIN_FRONT_Z + 70, z)
+		* smoothstep(LAND_MAX.Z, LAND_MAX.Z - 60, z)
+		* (90 + 80 * math.exp(-(x / 110) ^ 2) + 35 * math.exp(-((z - 380) / 170) ^ 2)) -- Gipfel über der Mine
+	local hills = 55 * math.max(
+		smoothstep(VALLEY_HALF_X - 5, VALLEY_HALF_X + 50, math.abs(x)),
+		smoothstep(VALLEY_BACK_Z + 5, VALLEY_BACK_Z - 45, z)
+	)
+	local height = math.max(mountain, hills)
+	if height <= 0 then
+		return 0
 	end
-	for z = -length / 2 + 8, length / 2 - 8, 20 do
+	local detail = math.noise(x / 75, z / 75, 0.37) * 24 + math.noise(x / 24, z / 24, 4.1) * 7
+	return math.max(height + detail * math.min(height / 40, 1), 0)
+end
+
+local function surfaceMaterial(height: number, slope: number, x: number, z: number): Enum.Material
+	if height > 165 + math.noise(x / 40, z / 40, 9.2) * 15 then
+		return Enum.Material.Snow
+	end
+	if slope > 0.85 or height > 115 then
+		return Enum.Material.Rock
+	end
+	return Enum.Material.Grass
+end
+
+-- Berg & Hügel per WriteVoxels, danach massiver Fels unter dem Berg
+local function buildLandscape()
+	for material, color in TERRAIN_COLORS do
+		Terrain:SetMaterialColor(material, color)
+	end
+
+	local nx = (LAND_MAX.X - LAND_MIN.X) / 4
+	local ny = (LAND_MAX.Y - LAND_MIN.Y) / 4
+	local nz = (LAND_MAX.Z - LAND_MIN.Z) / 4
+	local heights = {}
+	for ix = 0, nx + 1 do
+		local column = {}
+		local x = LAND_MIN.X + (ix - 0.5) * 4
+		for iz = 0, nz + 1 do
+			column[iz] = surfaceHeight(x, LAND_MIN.Z + (iz - 0.5) * 4)
+		end
+		heights[ix] = column
+	end
+
+	local CHUNK = 16 -- Voxel-Scheiben entlang Z pro WriteVoxels-Aufruf
+	for z0 = 1, nz, CHUNK do
+		local depth = math.min(CHUNK, nz - z0 + 1)
+		local materials, occupancy = table.create(nx), table.create(nx)
+		for ix = 1, nx do
+			local matX, occX = table.create(ny), table.create(ny)
+			for iy = 1, ny do
+				matX[iy] = table.create(depth, AIR)
+				occX[iy] = table.create(depth, 0)
+			end
+			local x = LAND_MIN.X + (ix - 0.5) * 4
+			for dz = 1, depth do
+				local iz = z0 + dz - 1
+				local height = heights[ix][iz]
+				if height > 0 then
+					local slope = math.max(
+						math.abs(heights[ix + 1][iz] - heights[ix - 1][iz]),
+						math.abs(heights[ix][iz + 1] - heights[ix][iz - 1])
+					) / 8
+					local top = surfaceMaterial(height, slope, x, LAND_MIN.Z + (iz - 0.5) * 4)
+					for iy = 1, math.min(ny, math.ceil(height / 4)) do
+						local bottom = LAND_MIN.Y + (iy - 1) * 4
+						matX[iy][dz] = if bottom + 4 > height - 8 then top else Enum.Material.Rock
+						occX[iy][dz] = math.clamp((height - bottom) / 4, 0, 1)
+					end
+				end
+			end
+			materials[ix], occupancy[ix] = matX, occX
+		end
+		local zStart = LAND_MIN.Z + (z0 - 1) * 4
+		local region = Region3.new(Vector3.new(LAND_MIN.X, LAND_MIN.Y, zStart), Vector3.new(LAND_MAX.X, LAND_MAX.Y, zStart + depth * 4))
+		Terrain:WriteVoxels(region, 4, materials, occupancy)
+		task.wait()
+	end
+
+	-- Massiver Fels unter dem Berg (y -154 bis 0), in den die Höhle gegraben wird.
+	-- Vorne (Z < 70) nur bis -4, damit er nicht mit dem Boden-Part flackert.
+	Terrain:FillBlock(CFrame.new(0, -79, 370), Vector3.new(170, 150, 660), Enum.Material.Rock)
+	Terrain:FillBlock(CFrame.new(0, -2, 385), Vector3.new(170, 4, 630), Enum.Material.Rock)
+end
+
+-- Punkt auf der Tunnel-Mittellinie (Boden), leicht geschlängelt; die Enden liegen genau auf start/finish
+local function tunnelPoint(start: Vector3, finish: Vector3, t: number, seed: number): Vector3
+	local sway = math.noise(t * 3, seed, 0.5) * 10 * math.sin(t * math.pi)
+	return start:Lerp(finish, t) + Vector3.new(sway, 0, 0)
+end
+
+-- Runden Tunnel aus Kugeln ins Gestein graben
+local function carveTunnel(start: Vector3, finish: Vector3, seed: number)
+	local steps = math.ceil((finish - start).Magnitude / 3)
+	for i = 0, steps do
+		local point = tunnelPoint(start, finish, i / steps, seed)
+		Terrain:FillBall(point + Vector3.new(0, TUNNEL_RADIUS - 2, 0), TUNNEL_RADIUS, AIR)
+	end
+end
+
+-- Fackel genau an die nächste Felswand in Richtung `direction` hängen
+local function wallTorch(parent, origin: Vector3, direction: Vector3, color: Color3)
+	local hit = workspace:Raycast(origin, direction, terrainParams)
+	if hit then
+		torch(parent, hit.Position + hit.Normal * 0.8, color)
+	end
+end
+
+local function lightTunnel(parent, start: Vector3, finish: Vector3, seed: number, color: Color3)
+	local length = (finish - start).Magnitude
+	local right = CFrame.lookAt(start, finish).RightVector
+	for d = 8, length - 8, 20 do
+		local point = tunnelPoint(start, finish, d / length, seed) + Vector3.new(0, 6, 0)
 		for _, side in { -1, 1 } do
-			torch(parent, (cf * CFrame.new(side * (TUNNEL_WIDTH / 2 - 0.4), 7, z)).Position, lightColor)
+			wallTorch(parent, point, right * side * 20, color)
 		end
 	end
 end
 
--- Geschlossener Raum mit Türöffnungen in der Vorder- (Eingang) und Rückwand (Ausgang)
-local function buildChamber(parent, c, hasEntry: boolean, hasExit: boolean)
+-- Höhlenraum ins Gestein graben: Grundraum (Width × Length × Height) mit unregelmäßigen Wänden
+-- und Decke, Felsvorsprüngen und ebenem Boden (wichtig für die Erz-Spawnpunkte).
+local function carveChamber(c)
 	local centerZ = c.Z + c.Length / 2
 	local y = c.FloorY
-	local fullWidth, fullLength = c.Width + WALL * 2, c.Length + WALL * 2
-	rock(parent, Vector3.new(fullWidth, WALL, fullLength), CFrame.new(0, y - WALL / 2, centerZ), c.Color)
-	rock(parent, Vector3.new(fullWidth, WALL, fullLength), CFrame.new(0, y + c.Height + WALL / 2, centerZ), c.Color)
-	for _, side in { -1, 1 } do
-		rock(parent, Vector3.new(WALL, c.Height, fullLength), CFrame.new(side * (c.Width / 2 + WALL / 2), y + c.Height / 2, centerZ), c.Color)
-	end
-	for _, wall in { { c.Z - WALL / 2, hasEntry }, { c.Z + c.Length + WALL / 2, hasExit } } do
-		local z, hasDoor = wall[1], wall[2]
-		if hasDoor then
-			local sideWidth = (c.Width - DOOR_WIDTH) / 2
-			for _, side in { -1, 1 } do
-				rock(parent, Vector3.new(sideWidth, c.Height, WALL), CFrame.new(side * (DOOR_WIDTH / 2 + sideWidth / 2), y + c.Height / 2, z), c.Color)
-			end
-			rock(parent, Vector3.new(DOOR_WIDTH, c.Height - DOOR_HEIGHT, WALL), CFrame.new(0, y + DOOR_HEIGHT + (c.Height - DOOR_HEIGHT) / 2, z), c.Color)
+
+	-- Hülle aus dem Gestein der Zone
+	local shellBottom, shellTop = y - 24, math.min(y + c.Height + 20, -4)
+	Terrain:FillBlock(
+		CFrame.new(0, (shellBottom + shellTop) / 2, centerZ),
+		Vector3.new(c.Width + 40, shellTop - shellBottom, c.Length + 30),
+		c.WallMaterial
+	)
+	-- Grundraum
+	Terrain:FillBlock(CFrame.new(0, y + c.Height / 2, centerZ), Vector3.new(c.Width, c.Height, c.Length), AIR)
+
+	-- Buchten in den Seitenwänden und Gewölbe in der Decke (nicht hinter Vorder-/Rückwand → Tore bleiben dicht)
+	for _ = 1, math.floor((c.Width + c.Length * 2) / 5) do
+		local radius = rng:NextNumber(5, 11)
+		local z = rng:NextNumber(c.Z + radius, c.Z + c.Length - radius)
+		local center
+		if rng:NextNumber() < 0.6 then
+			local side = if rng:NextNumber() < 0.5 then -1 else 1
+			center = Vector3.new(side * (c.Width / 2 + rng:NextNumber(-1, 3)), rng:NextNumber(y + radius * 0.4, y + c.Height - 2), z)
 		else
-			rock(parent, Vector3.new(c.Width, c.Height, WALL), CFrame.new(0, y + c.Height / 2, z), c.Color)
+			center = Vector3.new(rng:NextNumber(-c.Width / 2 + 4, c.Width / 2 - 4), y + c.Height + rng:NextNumber(-2, 4), z)
+		end
+		Terrain:FillBall(center, radius, AIR)
+	end
+
+	-- Felsvorsprünge, die in den Raum ragen
+	for _ = 1, 8 do
+		local side = if rng:NextNumber() < 0.5 then -1 else 1
+		local center = Vector3.new(side * (c.Width / 2 + 3), rng:NextNumber(y + 6, y + c.Height - 4), rng:NextNumber(c.Z + 10, c.Z + c.Length - 10))
+		Terrain:FillBall(center, rng:NextNumber(4, 6), c.WallMaterial)
+	end
+
+	-- Ebener Boden auf genau FloorY (auch in den Buchten)
+	Terrain:FillBlock(CFrame.new(0, y - 6, centerZ), Vector3.new(c.Width + 44, 12, c.Length), c.FloorMaterial)
+
+	-- Lava-Zone: glühender Boden nur entlang der Wände (dort fließen die Lavaströme)
+	if c.Lava then
+		for _, side in { -1, 1 } do
+			Terrain:FillBlock(CFrame.new(side * (c.Width / 2 + 2), y - 2, centerZ), Vector3.new(16, 4, c.Length), Enum.Material.CrackedLava)
 		end
 	end
 end
@@ -5503,26 +5663,38 @@ end
 -- Felsbrocken, Stalaktiten, Fackeln, Licht (und Lava in der tiefsten Zone)
 local function decorateChamber(geometry, lights, c, zone)
 	local centerZ = c.Z + c.Length / 2
-	local darker = c.Color:Lerp(Color3.new(0, 0, 0), 0.25)
+	-- Felsbrocken & Stalaktiten aus demselben Gestein wie die Wände der Zone
+	local stoneColor = (TERRAIN_COLORS[c.WallMaterial] or c.Color):Lerp(Color3.new(0, 0, 0), 0.15)
+	local function stone(size: Vector3, cframe: CFrame)
+		return block({ Size = size, CFrame = cframe, Color = stoneColor, Material = c.WallMaterial, Parent = geometry })
+	end
 
 	for _ = 1, 16 do
 		local size = rng:NextNumber(4, 9)
 		local side = if rng:NextNumber() < 0.5 then -1 else 1
 		local position = Vector3.new(side * (c.Width / 2 - rng:NextNumber(0.5, 3)), c.FloorY + size * 0.25, rng:NextNumber(c.Z + 4, c.Z + c.Length - 4))
-		rock(geometry, Vector3.new(size, size * rng:NextNumber(0.7, 1.3), size), CFrame.new(position) * randomRotation(), darker)
+		stone(Vector3.new(size, size * rng:NextNumber(0.7, 1.3), size), CFrame.new(position) * randomRotation())
 	end
 
 	for _ = 1, 22 do
 		local length = rng:NextNumber(3, 9)
-		local top = Vector3.new(rng:NextNumber(-c.Width / 2 + 3, c.Width / 2 - 3), c.FloorY + c.Height, rng:NextNumber(c.Z + 3, c.Z + c.Length - 3))
+		-- Stalaktit hängt an der echten (unregelmäßigen) Decke
+		local below = Vector3.new(rng:NextNumber(-c.Width / 2 + 3, c.Width / 2 - 3), c.FloorY + 4, rng:NextNumber(c.Z + 3, c.Z + c.Length - 3))
+		local hit = workspace:Raycast(below, Vector3.new(0, c.Height + 30, 0), terrainParams)
+		local top = if hit then hit.Position + Vector3.new(0, 1, 0) else below + Vector3.new(0, c.Height - 4, 0)
 		local spin = CFrame.Angles(0, rng:NextNumber(0, math.pi), 0)
-		rock(geometry, Vector3.new(2, length * 0.6, 2), CFrame.new(top - Vector3.new(0, length * 0.3, 0)) * spin, darker)
-		rock(geometry, Vector3.new(1, length * 0.4, 1), CFrame.new(top - Vector3.new(0, length * 0.8, 0)) * spin, darker)
+		-- nach unten spitz zulaufend: drei immer dünnere Stücke
+		local y = 0
+		for _, piece in { { 2.4, 0.45 }, { 1.5, 0.35 }, { 0.7, 0.3 } } do
+			local pieceLength = length * piece[2]
+			stone(Vector3.new(piece[1], pieceLength + 0.4, piece[1]), CFrame.new(top - Vector3.new(0, y + pieceLength / 2, 0)) * spin)
+			y += pieceLength
+		end
 	end
 
 	for z = c.Z + 10, c.Z + c.Length - 10, 22 do
 		for _, side in { -1, 1 } do
-			torch(lights, Vector3.new(side * (c.Width / 2 - 0.5), c.FloorY + 11, z), zone.LightColor)
+			wallTorch(lights, Vector3.new(0, c.FloorY + 9, z), Vector3.new(side * (c.Width / 2 + 30), 0, 0), zone.LightColor)
 		end
 	end
 	for _, offset in { -0.25, 0.25 } do
@@ -5584,8 +5756,8 @@ end
 local function buildGate(zoneFolder, c, zoneId: number, zone)
 	local gate = block({
 		Name = "Gate",
-		Size = Vector3.new(DOOR_WIDTH, DOOR_HEIGHT, 0.6),
-		CFrame = CFrame.new(0, c.FloorY + DOOR_HEIGHT / 2, c.Z - WALL / 2),
+		Size = Vector3.new(TUNNEL_RADIUS * 2 + 6, TUNNEL_RADIUS * 2 + 6, 0.6), -- größer als der runde Tunnel
+		CFrame = CFrame.new(0, c.FloorY + TUNNEL_RADIUS - 2, c.Z - 1),
 		Color = Color3.fromRGB(255, 70, 70),
 		Material = Enum.Material.Neon,
 		Transparency = 0.55,
@@ -5601,24 +5773,43 @@ local function buildCave()
 	local tunnels = Create("Folder", { Name = "Tunnels", Parent = cave })
 	local zones = Create("Folder", { Name = "Zones", Parent = cave })
 
+	-- 1. Räume und Tunnel ins Gestein graben
+	for _, c in CHAMBERS do
+		carveChamber(c)
+		task.wait()
+	end
 	local first = CHAMBERS[1]
-	buildTunnel(tunnels, ENTRANCE_START, Vector3.new(0, first.FloorY, first.Z), Color3.fromRGB(96, 86, 76), Color3.fromRGB(255, 170, 90))
+	local tunnelList = { { ENTRANCE_START, Vector3.new(0, first.FloorY, first.Z), Color3.fromRGB(255, 170, 90) } }
+	for zoneId, c in CHAMBERS do
+		local nextChamber = CHAMBERS[zoneId + 1]
+		if nextChamber then
+			local from, to = Vector3.new(0, c.FloorY, c.Z + c.Length), Vector3.new(0, nextChamber.FloorY, nextChamber.Z)
+			table.insert(tunnelList, { from, to, Config.Zones[zoneId].LightColor })
+		end
+	end
+	for index, tunnel in tunnelList do
+		carveTunnel(tunnel[1], tunnel[2], index * 7.3)
+	end
+	-- Höhlenmund in der Bergwand
+	for z = ENTRANCE_START.Z + 4, ENTRANCE_START.Z + 24, 4 do
+		Terrain:FillBall(Vector3.new(0, 5, z), 9, AIR)
+	end
+	task.wait() -- Terrain-Änderungen übernehmen, bevor Fackeln & Stalaktiten per Raycast platziert werden
 
+	-- 2. Fackeln, Deko, Erz-Spawnpunkte, Tore
+	for index, tunnel in tunnelList do
+		lightTunnel(tunnels, tunnel[1], tunnel[2], index * 7.3, tunnel[3])
+	end
 	for zoneId, c in CHAMBERS do
 		local zone = Config.Zones[zoneId]
-		local nextChamber = CHAMBERS[zoneId + 1]
 		local zoneFolder = Create("Folder", { Name = `Zone{zoneId}`, Attributes = { ZoneId = zoneId, ZoneName = zone.Name }, Parent = zones })
 		local geometry = Create("Folder", { Name = "Geometry", Parent = zoneFolder })
 		local lights = Create("Folder", { Name = "Lights", Parent = zoneFolder })
 
-		buildChamber(geometry, c, true, nextChamber ~= nil)
 		decorateChamber(geometry, lights, c, zone)
 		placeSpawns(zoneFolder, c, zoneId)
 		if zone.RequiredPower > 0 then
 			buildGate(zoneFolder, c, zoneId, zone)
-		end
-		if nextChamber then
-			buildTunnel(tunnels, Vector3.new(0, c.FloorY, c.Z + c.Length), Vector3.new(0, nextChamber.FloorY, nextChamber.Z), c.Color, zone.LightColor)
 		end
 	end
 	cave.Parent = workspace
@@ -5665,6 +5856,18 @@ local function buildWorld()
 	end
 	local sign = block({ Name = "CaveSign", Size = Vector3.new(18, 4, 1), CFrame = CFrame.new(0, 17, ENTRANCE_START.Z - 1), Color = wood, Material = Enum.Material.Wood, Parent = world })
 	addText(sign, Enum.NormalId.Front, "⛏ KRISTALLHÖHLE ⛏", Color3.fromRGB(255, 220, 140))
+
+	-- Unsichtbare Grenzen: nicht aus dem Tal, nicht hinter den Berg und nicht den Berg hinauf.
+	-- Die Wand am Berghang beginnt erst auf Höhe 16 – darunter liegt der Höhleneingang.
+	local function barrier(size: Vector3, position: Vector3)
+		block({ Name = "Boundary", Size = size, CFrame = CFrame.new(position), Transparency = 1, Parent = world })
+	end
+	local length = LAND_MAX.Z - LAND_MIN.Z
+	for _, side in { -1, 1 } do
+		barrier(Vector3.new(2, 600, length), Vector3.new(side * (VALLEY_HALF_X + 1), 300, (LAND_MIN.Z + LAND_MAX.Z) / 2))
+	end
+	barrier(Vector3.new(VALLEY_HALF_X * 2, 600, 2), Vector3.new(0, 300, VALLEY_BACK_Z - 1))
+	barrier(Vector3.new(VALLEY_HALF_X * 2, 600, 2), Vector3.new(0, 16 + 300, MOUNTAIN_BARRIER_Z))
 
 	world.Parent = workspace
 end
@@ -5977,6 +6180,7 @@ end
 function MapBuilder.BuildIfMissing()
 	local built = false
 	if not workspace:FindFirstChild("Cave") then
+		buildLandscape() -- zuerst Berg & Fels, dann die Höhle hineingraben
 		buildCave()
 		if not workspace:FindFirstChild("World") then
 			buildWorld()

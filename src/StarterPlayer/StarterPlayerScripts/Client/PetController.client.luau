@@ -12,6 +12,7 @@ local PetConfig = require(Shared:WaitForChild("PetConfig"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Create = require(Shared:WaitForChild("Create"))
 local ClientState = require(script.Parent:WaitForChild("ClientState"))
+local PetViewport = require(script.Parent:WaitForChild("PetViewport"))
 
 local player = Players.LocalPlayer
 
@@ -164,7 +165,7 @@ local petWindow = createWindow("PetInventory", "🐾 Pet-Inventar", Vector2.new(
 
 Create("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder, Parent = eggWindow.List })
 Create("UIGridLayout", {
-	CellSize = UDim2.fromOffset(130, 146),
+	CellSize = UDim2.fromOffset(130, 172),
 	CellPadding = UDim2.fromOffset(8, 8),
 	SortOrder = Enum.SortOrder.LayoutOrder,
 	Parent = petWindow.List,
@@ -204,8 +205,10 @@ task.spawn(function()
 	while true do
 		task.wait(0.5)
 		if eggWindow.Frame.Visible then
+			-- neuer Pet-Egg-Store (Messpunkt in der Mitte), sonst der alte Stand in der Base
+			local store = workspace:FindFirstChild("PetEggStore")
 			local base = workspace:FindFirstChild("Base")
-			local stand = base and base:FindFirstChild("EggShop")
+			local stand = (store and store:FindFirstChild("EggPoint")) or (base and base:FindFirstChild("EggShop"))
 			local character = player.Character
 			local root = character and character:FindFirstChild("HumanoidRootPart")
 			if stand and root and (root.Position - stand:GetPivot().Position).Magnitude > Config.Shop.Range then
@@ -239,6 +242,18 @@ end
 -- ── Egg-Shop ────────────────────────────────────────────────────
 
 local eggButtons: { [string]: TextButton } = {}
+local chanceLabels: { [string]: TextLabel } = {}
+
+-- Chancen-Text; Pets, die man noch nie gezogen hat, heißen "???"
+local function chanceText(eggName: string, pets): string
+	local chances = {}
+	for _, entry in PetConfig.Eggs[eggName].Chances do
+		local definition = PetConfig.Pets[entry.Pet]
+		local name = if PetViewport.HasPet(pets, entry.Pet) and definition then definition.DisplayName else "???"
+		table.insert(chances, string.format("%s %g %%", name, PetConfig.GetChancePercent(eggName, entry.Pet)))
+	end
+	return table.concat(chances, " · ")
+end
 
 for eggName, egg in PetConfig.Eggs do
 	local row = Create("Frame", {
@@ -268,11 +283,7 @@ for eggName, egg in PetConfig.Eggs do
 		Parent = row,
 	})
 
-	local chances = {}
-	for _, entry in egg.Chances do
-		table.insert(chances, string.format("%s %g %%", entry.Pet, PetConfig.GetChancePercent(eggName, entry.Pet)))
-	end
-	Create("TextLabel", {
+	local chanceLabel = Create("TextLabel", {
 		Position = UDim2.fromOffset(68, 36),
 		Size = UDim2.new(1, -200, 0, 38),
 		BackgroundTransparency = 1,
@@ -282,9 +293,10 @@ for eggName, egg in PetConfig.Eggs do
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextYAlignment = Enum.TextYAlignment.Top,
 		TextWrapped = true,
-		Text = table.concat(chances, " · "),
+		Text = "",
 		Parent = row,
 	})
+	chanceLabels[eggName] = chanceLabel
 
 	local button = Create("TextButton", {
 		AnchorPoint = Vector2.new(1, 0.5),
@@ -339,14 +351,14 @@ local function createPetCard(pet, index: number)
 		Create("UICorner", { CornerRadius = UDim.new(0, 10) }),
 		Create("UIStroke", { Color = if pet.Equipped then COLORS.Success else rarityColor, Thickness = 2 }),
 	})
-	Create("Frame", {
-		Position = UDim2.new(0.5, -22, 0, 10),
-		Size = UDim2.fromOffset(44, 44),
-		BackgroundColor3 = definition.Color,
+	PetViewport.Create(pet.Name, false, {
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, 4),
+		Size = UDim2.fromOffset(76, 76),
 		Parent = card,
-	}, { Create("UICorner", { CornerRadius = UDim.new(0.5, 0) }) })
+	})
 	Create("TextLabel", {
-		Position = UDim2.fromOffset(4, 58),
+		Position = UDim2.fromOffset(4, 84),
 		Size = UDim2.new(1, -8, 0, 20),
 		BackgroundTransparency = 1,
 		Font = Enum.Font.GothamBold,
@@ -356,7 +368,7 @@ local function createPetCard(pet, index: number)
 		Parent = card,
 	})
 	Create("TextLabel", {
-		Position = UDim2.fromOffset(4, 78),
+		Position = UDim2.fromOffset(4, 104),
 		Size = UDim2.new(1, -8, 0, 18),
 		BackgroundTransparency = 1,
 		Font = Enum.Font.Gotham,
@@ -366,7 +378,7 @@ local function createPetCard(pet, index: number)
 		Parent = card,
 	})
 	local button = Create("TextButton", {
-		Position = UDim2.fromOffset(8, 104),
+		Position = UDim2.fromOffset(8, 130),
 		Size = UDim2.new(1, -16, 0, 32),
 		BackgroundColor3 = if pet.Equipped then COLORS.Unequip else COLORS.Equip,
 		Font = Enum.Font.GothamBold,
@@ -388,6 +400,9 @@ local function render(data)
 	eggWindow.Info.Text = `Dein Geld: {Config.FormatCash(data.Cash)}`
 	for eggName, button in eggButtons do
 		button.BackgroundColor3 = if data.Cash >= PetConfig.Eggs[eggName].Price then COLORS.Buy else COLORS.TooExpensive
+	end
+	for eggName, label in chanceLabels do
+		label.Text = chanceText(eggName, pets)
 	end
 
 	-- Karten nur neu bauen, wenn sich die Pets wirklich geändert haben (DataUpdated kommt auch bei jedem Erz)

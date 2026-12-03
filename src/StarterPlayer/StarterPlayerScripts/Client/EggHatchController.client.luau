@@ -97,14 +97,14 @@ local function addCrack(egg: Frame, x: number, y: number, angle: number)
 	tween(scale, 0.15, { Scale = 1 }, Enum.EasingStyle.Back)
 end
 
-local function buildEgg(eggColor: Color3)
+local function buildEgg(eggColor: Color3, parent: GuiObject, offsetX: number)
 	local holder = Create("Frame", {
 		Name = "EggHolder",
 		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 0.5, EGG_SIZE.Y / 2),
+		Position = UDim2.new(0.5, offsetX, 0.5, EGG_SIZE.Y / 2),
 		Size = UDim2.fromOffset(EGG_SIZE.X, EGG_SIZE.Y),
 		BackgroundTransparency = 1,
-		Parent = gui,
+		Parent = parent,
 	})
 	-- Schatten unter dem Ei
 	local shadow = Create("Frame", {
@@ -218,15 +218,51 @@ local function hop(holder: Frame, height: number)
 end
 
 -- Pet-Anzeige nach dem Aufbrechen
-local function buildReveal(definition)
+-- 3D-Pet (ReplicatedStorage.PetModels) in einem ViewportFrame, das sich langsam dreht
+local function addPetViewport(parent: Frame, petName: string, rarityColor: Color3): ((number) -> ())?
+	local petModels = ReplicatedStorage:FindFirstChild("PetModels")
+	local template = petModels and petModels:FindFirstChild(petName)
+	if not template or not template:IsA("Model") then
+		return nil
+	end
+	local viewport = Create("ViewportFrame", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.4),
+		Size = UDim2.fromOffset(240, 240),
+		BackgroundTransparency = 1,
+		Ambient = Color3.fromRGB(170, 170, 180),
+		LightColor = Color3.new(1, 1, 1),
+		LightDirection = Vector3.new(-0.4, -1, -0.6),
+		ZIndex = 3,
+		Parent = parent,
+	})
+	local model = template:Clone()
+	model:PivotTo(CFrame.new())
+	model.Parent = viewport
+	local _, size = model:GetBoundingBox()
+	local height = size.Y
+	local camera = Create("Camera", { FieldOfView = 40, Parent = viewport })
+	viewport.CurrentCamera = camera
+	-- Kamera vor dem Gesicht (das Modell schaut nach -Z), Abstand passend zur Größe
+	local target = Vector3.new(0, height * 0.5, 0)
+	local distance = math.max(size.X, size.Y, size.Z) * 1.6
+	camera.CFrame = CFrame.lookAt(target + Vector3.new(0, height * 0.12, -distance), target)
+	local angle = 0
+	return function(dt: number)
+		angle += dt
+		model:PivotTo(CFrame.Angles(0, math.sin(angle * 1.5) * 0.6, 0))
+	end
+end
+
+local function buildReveal(definition, petName: string, parent: GuiObject, offsetX: number)
 	local rarityColor = PetConfig.RarityColors[definition.Rarity] or Color3.new(1, 1, 1)
 	local reveal = Create("Frame", {
 		Name = "Reveal",
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.5),
+		Position = UDim2.new(0.5, offsetX, 0.5, 0),
 		Size = UDim2.fromOffset(360, 360),
 		BackgroundTransparency = 1,
-		Parent = gui,
+		Parent = parent,
 	})
 	-- Strahlen: zwei gedrehte Quadrate in Seltenheitsfarbe, die sich langsam drehen
 	local rays = {}
@@ -242,7 +278,7 @@ local function buildReveal(definition)
 			Parent = reveal,
 		}, { Create("UICorner", { CornerRadius = UDim.new(0, 18) }) }))
 	end
-	Create("Frame", {
+	local circle = Create("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.4),
 		Size = UDim2.fromOffset(140, 140),
@@ -253,6 +289,12 @@ local function buildReveal(definition)
 		Create("UICorner", { CornerRadius = UDim.new(0.5, 0) }),
 		Create("UIStroke", { Color = rarityColor, Thickness = 5 }),
 	})
+	local turnPet = addPetViewport(reveal, petName, rarityColor)
+	if turnPet then
+		-- Mit 3D-Modell: Kreis wird zum dunklen Hintergrund-Teller, damit sich das Pet gut abhebt
+		circle.BackgroundColor3 = darken(definition.Color, 0.65)
+		circle.BackgroundTransparency = 0.1
+	end
 	Create("TextLabel", {
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(0.5, 0.72),
@@ -269,9 +311,10 @@ local function buildReveal(definition)
 	Create("TextLabel", {
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(0.5, 0.84),
-		Size = UDim2.new(1, 0, 0, 26),
+		Size = UDim2.new(0.86, 0, 0, 26), -- schmaler, damit nebeneinander stehende Pets nicht überlappen
 		BackgroundTransparency = 1,
 		Font = Enum.Font.GothamBold,
+		TextScaled = true,
 		TextSize = 20,
 		TextColor3 = rarityColor,
 		TextStrokeTransparency = 0.4,
@@ -280,17 +323,47 @@ local function buildReveal(definition)
 		Parent = reveal,
 	})
 	local scale = Create("UIScale", { Scale = 0, Parent = reveal })
-	return reveal, scale, rays
+	return reveal, scale, rays, turnPet
 end
 
 -- ── Ablauf ────────────────────────────────────────────────────────────
+-- Mehrere Eier (z. B. "Kaufen 3") stehen nebeneinander, wackeln gleichzeitig und brechen zusammen auf.
 
 local CRACKS = { { 0.45, 0.3, 10 }, { 0.62, 0.5, -25 }, { 0.38, 0.62, 35 } }
+local MAX_PARALLEL = 3 -- so viele Eier höchstens gleichzeitig auf dem Bildschirm
+local GROUP_WINDOW = 0.25 -- Eier, die so kurz nacheinander ankommen, schlüpfen zusammen
+local EGG_SPACING = 210 -- Abstand der Eier (Pixel)
+local REVEAL_SPACING = 360 -- Abstand der Pet-Anzeigen (Pixel)
+local STAGE_SIZE = Vector2.new(1100, 520)
 
-local function playHatch(eggName: string, petName: string)
-	local egg = PetConfig.Eggs[eggName]
-	local definition = PetConfig.Pets[petName]
-	if not egg or not definition then
+-- Startet alle Funktionen gleichzeitig und wartet, bis alle fertig sind
+local function runParallel(functions: { () -> () })
+	local remaining = #functions
+	for _, fn in functions do
+		task.spawn(function()
+			local ok, err = pcall(fn)
+			if not ok then
+				warn("[EggHatch]", err)
+			end
+			remaining -= 1
+		end)
+	end
+	while remaining > 0 do
+		task.wait()
+	end
+end
+
+local function playHatch(entries: { { string } })
+	local items = {}
+	for _, entry in entries do
+		local egg = PetConfig.Eggs[entry[1]]
+		local definition = PetConfig.Pets[entry[2]]
+		if egg and definition then
+			table.insert(items, { Egg = egg, Definition = definition, PetName = entry[2] })
+		end
+	end
+	local count = #items
+	if count == 0 then
 		return
 	end
 
@@ -298,24 +371,57 @@ local function playHatch(eggName: string, petName: string)
 	backdrop.BackgroundTransparency = 1
 	tween(backdrop, 0.3, { BackgroundTransparency = 0.35 })
 
-	local holder, eggFrame, eggScale = buildEgg(egg.Color)
+	-- Bühne in der Bildschirmmitte; auf kleinen Bildschirmen (Handy) wird sie verkleinert
+	local stage = Create("Frame", {
+		Name = "Stage",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(STAGE_SIZE.X, STAGE_SIZE.Y),
+		BackgroundTransparency = 1,
+		Parent = gui,
+	})
+	local screen = gui.AbsoluteSize
+	local needed = if count > 1 then STAGE_SIZE else Vector2.new(400, 420)
+	Create("UIScale", {
+		Scale = math.clamp(math.min((screen.X - 20) / needed.X, (screen.Y - 20) / needed.Y), 0.35, 1),
+		Parent = stage,
+	})
 
-	-- Ei fällt von oben herein
-	local restPosition = holder.Position
-	holder.Position = restPosition - UDim2.fromScale(0, 0.6)
-	tween(holder, 0.45, { Position = restPosition }, Enum.EasingStyle.Bounce, Enum.EasingDirection.Out)
-	task.wait(0.7)
+	-- Eier fallen nacheinander herein
+	for i, item in items do
+		local offsetX = (i - (count + 1) / 2) * EGG_SPACING
+		item.Holder, item.EggFrame, item.EggScale = buildEgg(item.Egg.Color, stage, offsetX)
+		local rest = item.Holder.Position
+		item.Holder.Position = rest - UDim2.fromScale(0, 0.9)
+		task.delay((i - 1) * 0.1, function()
+			tween(item.Holder, 0.45, { Position = rest }, Enum.EasingStyle.Bounce, Enum.EasingDirection.Out)
+		end)
+	end
+	task.wait(0.7 + (count - 1) * 0.1)
 
-	-- Drei Wackel-Stöße, nach jedem ein neuer Riss
-	for i, w in WOBBLES do
-		hop(holder, 6 + i * 4)
-		wobble(eggFrame, w.Duration, w.Angle, w.Speed)
-		addCrack(eggFrame, CRACKS[i][1], CRACKS[i][2], CRACKS[i][3])
+	-- Drei Wackel-Stöße gleichzeitig, jedes Ei etwas anders (Stärke/Tempo), nach jedem Stoß ein Riss
+	for w, wob in WOBBLES do
+		local jobs = {}
+		for i, item in items do
+			table.insert(jobs, function()
+				local variation = 1 + ((i * 37) % 7 - 3) * 0.05
+				hop(item.Holder, 6 + w * 4)
+				wobble(item.EggFrame, wob.Duration, wob.Angle * variation, wob.Speed * (2 - variation))
+				addCrack(item.EggFrame, CRACKS[w][1], CRACKS[w][2], CRACKS[w][3])
+			end)
+		end
+		runParallel(jobs)
 		task.wait(PAUSE)
 	end
 
-	-- Zittern und Anschwellen, dann Blitz
-	shake(holder, eggFrame, eggScale, SHAKE_TIME)
+	-- Alle zittern und schwellen an, dann ein gemeinsamer Blitz
+	local shakes = {}
+	for _, item in items do
+		table.insert(shakes, function()
+			shake(item.Holder, item.EggFrame, item.EggScale, SHAKE_TIME)
+		end)
+	end
+	runParallel(shakes)
 
 	local flash = Create("Frame", {
 		Size = UDim2.fromScale(1, 1),
@@ -324,39 +430,57 @@ local function playHatch(eggName: string, petName: string)
 		ZIndex = 10,
 		Parent = gui,
 	})
-	holder:Destroy()
+	for _, item in items do
+		item.Holder:Destroy()
+	end
 
-	local reveal, revealScale, rays = buildReveal(definition)
+	-- Pets nebeneinander zeigen (kurz versetzt aufploppen)
+	local reveals = {}
+	for i, item in items do
+		local offsetX = (i - (count + 1) / 2) * REVEAL_SPACING
+		local reveal, revealScale, rays, turnPet = buildReveal(item.Definition, item.PetName, stage, offsetX)
+		table.insert(reveals, { Frame = reveal, Scale = revealScale, Rays = rays, Turn = turnPet })
+		task.delay((i - 1) * 0.12, function()
+			tween(revealScale, 0.45, { Scale = 1 }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+		end)
+	end
 	tween(flash, 0.6, { BackgroundTransparency = 1 })
-	tween(revealScale, 0.45, { Scale = 1 }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 
-	-- Strahlen drehen, bis geschlossen wird
+	-- Strahlen drehen und Pets schwenken, bis geschlossen wird
 	local spin = RunService.RenderStepped:Connect(function(dt)
-		for i, ray in rays do
-			ray.Rotation += dt * (if i == 1 then 40 else -30)
+		for _, r in reveals do
+			for i, ray in r.Rays do
+				ray.Rotation += dt * (if i == 1 then 40 else -30)
+			end
+			if r.Turn then
+				r.Turn(dt)
+			end
 		end
 	end)
 
-	-- Schließen nach SHOW_TIME oder per Klick
+	-- Schließen nach SHOW_TIME (bei mehreren Eiern etwas länger) oder per Klick
 	local closed = false
 	local click = backdrop.Activated:Connect(function()
 		closed = true
 	end)
 	local started = os.clock()
-	while not closed and os.clock() - started < SHOW_TIME do
+	local showTime = SHOW_TIME + (count - 1) * 0.5
+	while not closed and os.clock() - started < showTime do
 		task.wait()
 	end
 	click:Disconnect()
 
-	tween(revealScale, 0.2, { Scale = 0 }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+	for _, r in reveals do
+		tween(r.Scale, 0.2, { Scale = 0 }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+	end
 	tween(backdrop, 0.25, { BackgroundTransparency = 1 })
 	task.wait(0.25)
 	spin:Disconnect()
-	reveal:Destroy()
+	stage:Destroy()
 	flash:Destroy()
 end
 
--- Warteschlange, damit mehrere Eier nacheinander schlüpfen
+-- Warteschlange: Eier, die (fast) gleichzeitig ankommen, schlüpfen zusammen nebeneinander
 local queue = {}
 local running = false
 
@@ -366,9 +490,13 @@ Remotes.EggHatched.OnClientEvent:Connect(function(eggName, petName)
 		return
 	end
 	running = true
+	task.wait(GROUP_WINDOW) -- kurz sammeln (bei "Kaufen 3" kommen drei Eier direkt hintereinander)
 	while #queue > 0 do
-		local entry = table.remove(queue, 1)
-		local ok, err = pcall(playHatch, entry[1], entry[2])
+		local batch = {}
+		while #queue > 0 and #batch < MAX_PARALLEL do
+			table.insert(batch, table.remove(queue, 1))
+		end
+		local ok, err = pcall(playHatch, batch)
 		if not ok then
 			warn("[EggHatch] Animation fehlgeschlagen:", err)
 		end

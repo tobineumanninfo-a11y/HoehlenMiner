@@ -56,6 +56,19 @@ local function getPetMultiplier(player: Player): number
 	return if data then PetConfig.GetMultiplier(data.Pets) else 1
 end
 
+-- Glücks-Klee vom Markt (Config.Boosts.Cash): Faktor zum Zeitpunkt der Auszahlung
+local function getCashBoost(player: Player): number
+	local data = PlayerDataService.GetData(player)
+	if not data then
+		return 1
+	end
+	local factor = if Config.IsBoostActive(data.Boosts, "Cash") then Config.Boosts.Cash.Amount else 1
+	if type(data.GamePasses) == "table" and data.GamePasses.DoubleCash then
+		factor *= 2 -- Spielpass "x2 Geld" (RobuxShop)
+	end
+	return factor
+end
+
 -- ── Status-Anzeige mit einer Zeile pro Ladung ───────────────────
 
 local function createStatusBoard(adornee: BasePart, title: string, heightOffset: number, accent: Color3, idleText: string)
@@ -63,7 +76,9 @@ local function createStatusBoard(adornee: BasePart, title: string, heightOffset:
 		Name = "StatusBoard",
 		Size = UDim2.fromOffset(280, 360),
 		SizeOffset = Vector2.new(0, 0.5), -- Unterkante der Anzeige sitzt am Ankerpunkt
-		StudsOffsetWorldSpace = Vector3.new(0, heightOffset, 0),
+		-- StudsOffsetWorldSpace rechnet in der Drehung des Teils (der Kanister ist ein gedrehter Zylinder)
+		-- → "nach oben" in die Teil-Richtung umrechnen, sonst hängt das Schild seitlich daneben
+		StudsOffsetWorldSpace = adornee.CFrame:VectorToObjectSpace(Vector3.new(0, heightOffset, 0)),
 		MaxDistance = 90,
 		LightInfluence = 0,
 		Parent = adornee,
@@ -300,10 +315,12 @@ local function refine(batch: Batch)
 		error(err)
 	end
 
-	local payout = math.floor(batch.Value * Config.Processing.PayoutMultiplier * getPetMultiplier(batch.Owner))
+	local cashBoost = getCashBoost(batch.Owner)
+	local payout = math.floor(batch.Value * Config.Processing.PayoutMultiplier * getPetMultiplier(batch.Owner) * cashBoost)
 	if batch.Owner.Parent == Players then -- Besitzer noch im Spiel?
 		PlayerDataService.AddCash(batch.Owner, payout)
-		Remotes.Notify:FireClient(batch.Owner, `+{Config.FormatCash(payout)} verdient!`, "Cash")
+		local suffix = if cashBoost > 1 then ` ({Config.Boosts.Cash.Icon} ×{cashBoost})` else ""
+		Remotes.Notify:FireClient(batch.Owner, `+{Config.FormatCash(payout)} verdient!{suffix}`, "Cash")
 	end
 	if machine.Coins then
 		machine.Coins:Emit(30)
@@ -393,7 +410,7 @@ local function onDeposit(machine: Machine, player: Player)
 	end
 
 	throwChunks(player, machine, ores)
-	local payout = math.floor(value * Config.Processing.PayoutMultiplier * getPetMultiplier(player))
+	local payout = math.floor(value * Config.Processing.PayoutMultiplier * getPetMultiplier(player) * getCashBoost(player))
 	Remotes.Notify:FireClient(player, `{count} Erze eingefüllt (Wert {Config.FormatCash(payout)}) – wird aufgelöst …`, "Success")
 end
 

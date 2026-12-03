@@ -314,8 +314,10 @@ task.spawn(function()
 	while true do
 		task.wait(0.5)
 		if gui.Enabled then
+			-- neuer Spitzhacken-Shop (Punkt vor der Tür), sonst der alte Stand in der Base
+			local building = workspace:FindFirstChild("PickaxeShop")
 			local base = workspace:FindFirstChild("Base")
-			local shop = base and base:FindFirstChild("ShopStand")
+			local shop = (building and building:FindFirstChild("ShopPoint")) or (base and base:FindFirstChild("ShopStand"))
 			local character = player.Character
 			local root = character and character:FindFirstChild("HumanoidRootPart")
 			if shop and root and (root.Position - shop:GetPivot().Position).Magnitude > Config.Shop.Range + 4 then

@@ -13,12 +13,16 @@ local DEFINITIONS = {
 	BuyPickaxe = "RemoteFunction", -- (pickaxeId) → success, message
 	EquipPickaxe = "RemoteFunction", -- (pickaxeId) → success, message
 	BuyUpgrade = "RemoteFunction", -- (upgradeId) → success, message
-	BuyEgg = "RemoteFunction", -- (eggName) → success, message
+	BuyEgg = "RemoteFunction", -- (eggName, count 1|3) → success, message
 	EquipPet = "RemoteFunction", -- (petId) → success, message
 	UnequipPet = "RemoteFunction", -- (petId) → success, message
+	Teleport = "RemoteFunction", -- (targetId) → success, message ("PickaxeShop", "EggStore", "Plot", "Zone1"..)
+	ClaimFreePet = "RemoteFunction", -- () → success, message (Gratis-Pet im Robux-Shop, einmal pro Spieler)
+	BuyZone = "RemoteFunction", -- (zoneId) → success, message (Zone mit Geld freikaufen, siehe ZoneService)
 	-- Server → Client
 	DataUpdated = "RemoteEvent", -- (snapshot) neue Spielerdaten
 	Notify = "RemoteEvent", -- (text, kind) Hinweis einblenden
+	MineSwing = "RemoteEvent", -- (player, cooldown) ein anderer Spieler schlägt mit der Spitzhacke
 	EggHatched = "RemoteEvent", -- (eggName, petName) Ei-Wackel- und Schlüpf-Animation abspielen
 }
 

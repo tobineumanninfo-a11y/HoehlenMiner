@@ -11,13 +11,24 @@ PetConfig.ActionCooldown = 0.25 -- Sekunden zwischen Pet-Aktionen (Spam-Schutz)
 PetConfig.RarityColors = {
 	Common = Color3.fromRGB(190, 190, 190),
 	Uncommon = Color3.fromRGB(90, 200, 110),
+	Rare = Color3.fromRGB(80, 160, 255),
 	Legendary = Color3.fromRGB(255, 190, 40),
 }
 
 PetConfig.Pets = {
 	Cat = { DisplayName = "Cat", Multiplier = 1.2, Rarity = "Common", Color = Color3.fromRGB(255, 170, 80) },
 	Dog = { DisplayName = "Dog", Multiplier = 1.5, Rarity = "Uncommon", Color = Color3.fromRGB(150, 110, 70) },
-	Dragon = { DisplayName = "Dragon", Multiplier = 3.0, Rarity = "Legendary", Color = Color3.fromRGB(220, 50, 50) },
+	Frog = { DisplayName = "Frog", Multiplier = 3.0, Rarity = "Legendary", Color = Color3.fromRGB(70, 190, 60) },
+	-- Seltenes Ei
+	Bunny = { DisplayName = "Bunny", Multiplier = 2.0, Rarity = "Uncommon", Color = Color3.fromRGB(240, 235, 230) },
+	Cow = { DisplayName = "Cow", Multiplier = 3.5, Rarity = "Rare", Color = Color3.fromRGB(250, 250, 250) },
+	Ostrich = { DisplayName = "Ostrich", Multiplier = 6.0, Rarity = "Legendary", Color = Color3.fromRGB(40, 38, 45) },
+}
+
+-- Umbenannte/ersetzte Pets: alte gespeicherte Namen werden beim Laden auf den neuen umgestellt
+-- (der Drache wurde durch den Frosch ersetzt – wer einen Drachen hatte, bekommt einen Frosch)
+PetConfig.Renamed = {
+	Dragon = "Frog",
 }
 
 -- Preis in Geld (Cash aus dem PlayerDataService)
@@ -29,7 +40,7 @@ PetConfig.Eggs = {
 		Chances = {
 			{ Pet = "Cat", Weight = 70 },
 			{ Pet = "Dog", Weight = 25 },
-			{ Pet = "Dragon", Weight = 5 },
+			{ Pet = "Frog", Weight = 5 },
 		},
 	},
 	["Rare Egg"] = {
@@ -37,9 +48,9 @@ PetConfig.Eggs = {
 		LayoutOrder = 2,
 		Color = Color3.fromRGB(120, 170, 255),
 		Chances = {
-			{ Pet = "Cat", Weight = 70 },
-			{ Pet = "Dog", Weight = 25 },
-			{ Pet = "Dragon", Weight = 5 },
+			{ Pet = "Bunny", Weight = 70 },
+			{ Pet = "Cow", Weight = 25 },
+			{ Pet = "Ostrich", Weight = 5 },
 		},
 	},
 }

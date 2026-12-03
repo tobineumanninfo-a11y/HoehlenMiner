@@ -17,7 +17,7 @@ Config.Player = {
 Config.Mining = {
 	NodeTag = "OreNode", -- Tag aller abbaubaren Vorkommen (setzt der Server)
 	SpawnTag = "OreSpawn", -- Tag für Spawnpunkte (Attribut ZoneId = Zone)
-	GateTag = "ZoneGate", -- Tag für Zonen-Sperren (Attribut RequiredPower)
+	GateTag = "ZoneGate", -- Tag für Zonen-Tore (Attribut ZoneId; Zonen werden mit Geld freigekauft)
 	HealthResetTime = 12, -- Sekunden ohne Treffer → angeschlagenes Erz heilt sich wieder
 }
 
@@ -28,6 +28,8 @@ Config.Rarities = {
 	Rare = { DisplayName = "Selten", Color = rgb(70, 150, 255) },
 	Epic = { DisplayName = "Episch", Color = rgb(190, 90, 255) },
 	Legendary = { DisplayName = "Legendär", Color = rgb(255, 170, 30) },
+	Mythic = { DisplayName = "Mythisch", Color = rgb(255, 60, 140) },
+	Divine = { DisplayName = "Göttlich", Color = rgb(255, 245, 140) },
 }
 
 -- Hardness  = benötigte Power, um das Erz überhaupt abbauen zu können
@@ -45,16 +47,44 @@ Config.Ores = {
 	Smaragd = { DisplayName = "Smaragd", Rarity = "Epic", Hardness = 8, MaxHealth = 50, Value = 150, RespawnTime = 18, Style = "Crystal", Color = rgb(40, 225, 120) },
 	Rubin = { DisplayName = "Rubin", Rarity = "Epic", Hardness = 11, MaxHealth = 80, Value = 300, RespawnTime = 22, Style = "Crystal", Color = rgb(245, 40, 75) },
 	Diamant = { DisplayName = "Diamant", Rarity = "Legendary", Hardness = 14, MaxHealth = 120, Value = 600, RespawnTime = 26, Style = "Crystal", Color = rgb(90, 230, 255) },
+	-- Tiefe Zonen (5–10): eigene Erze
+	Obsidian = { DisplayName = "Obsidian", Rarity = "Epic", Hardness = 16, MaxHealth = 170, Value = 1000, RespawnTime = 26, Style = "Crystal", Color = rgb(85, 45, 125) },
+	Frostkristall = { DisplayName = "Frostkristall", Rarity = "Legendary", Hardness = 18, MaxHealth = 220, Value = 1500, RespawnTime = 28, Style = "Crystal", Color = rgb(130, 225, 255) },
+	Mondstein = { DisplayName = "Mondstein", Rarity = "Legendary", Hardness = 19, MaxHealth = 260, Value = 2200, RespawnTime = 28, Style = "Rock", Color = rgb(215, 225, 255) },
+	Giftjade = { DisplayName = "Giftjade", Rarity = "Legendary", Hardness = 21, MaxHealth = 330, Value = 3300, RespawnTime = 30, Style = "Crystal", Color = rgb(140, 255, 60) },
+	Sonnenstein = { DisplayName = "Sonnenstein", Rarity = "Mythic", Hardness = 22, MaxHealth = 420, Value = 5000, RespawnTime = 32, Style = "Crystal", Color = rgb(255, 150, 30) },
+	Meteorit = { DisplayName = "Meteorit", Rarity = "Mythic", Hardness = 24, MaxHealth = 540, Value = 7500, RespawnTime = 34, Style = "Rock", Color = rgb(255, 95, 45) },
+	Sternenquarz = { DisplayName = "Sternenquarz", Rarity = "Mythic", Hardness = 25, MaxHealth = 680, Value = 11000, RespawnTime = 36, Style = "Crystal", Color = rgb(110, 130, 255) },
+	Leerenkristall = { DisplayName = "Leerenkristall", Rarity = "Mythic", Hardness = 27, MaxHealth = 880, Value = 17000, RespawnTime = 38, Style = "Crystal", Color = rgb(150, 50, 230) },
+	Plasmait = { DisplayName = "Plasmait", Rarity = "Divine", Hardness = 28, MaxHealth = 1100, Value = 25000, RespawnTime = 40, Style = "Crystal", Color = rgb(255, 80, 220) },
+	Drachenglas = { DisplayName = "Drachenglas", Rarity = "Divine", Hardness = 29, MaxHealth = 1400, Value = 37000, RespawnTime = 42, Style = "Crystal", Color = rgb(255, 50, 40) },
+	Urprisma = { DisplayName = "Urprisma", Rarity = "Divine", Hardness = 30, MaxHealth = 1800, Value = 55000, RespawnTime = 45, Style = "Crystal", Color = rgb(255, 255, 255) },
 }
 
--- Index = ZoneId. RequiredPower = Power, die man fürs Tor zur Zone braucht. Ores = Spawn-Gewichtung.
--- (Der MapBuilder baut genau 4 Räume – für mehr Zonen dort CHAMBERS erweitern.)
+-- Index = ZoneId. Price = Geld, um die Zone am Tor freizukaufen (der Reihe nach: erst die vorherige Zone).
+-- LegacyPower = alte Power-Grenze: wer die schon erreicht hat, behält die Zone (alte Spielstände).
+-- Ores = Spawn-Gewichtung. (Jede Zone braucht einen Raum in MapBuilder.CHAMBERS.)
 Config.Zones = {
-	{ Name = "Einstiegshöhle", RequiredPower = 0, LightColor = rgb(255, 170, 90), Ores = { Stein = 50, Kupfer = 35, Quarz = 15 } },
-	{ Name = "Kristallgrotte", RequiredPower = 3, LightColor = rgb(175, 115, 255), Ores = { Kupfer = 15, Eisen = 50, Amethyst = 35 } },
-	{ Name = "Goldader-Schlucht", RequiredPower = 6, LightColor = rgb(120, 255, 170), Ores = { Eisen = 20, Gold = 50, Smaragd = 30 } },
-	{ Name = "Glutkern", RequiredPower = 11, LightColor = rgb(255, 90, 40), Ores = { Gold = 20, Rubin = 50, Diamant = 30 } },
+	{ Name = "Einstiegshöhle", Price = 0, LightColor = rgb(255, 170, 90), Ores = { Stein = 50, Kupfer = 35, Quarz = 15 } },
+	{ Name = "Kristallgrotte", Price = 750, LegacyPower = 3, LightColor = rgb(175, 115, 255), Ores = { Kupfer = 15, Eisen = 50, Amethyst = 35 } },
+	{ Name = "Goldader-Schlucht", Price = 4000, LegacyPower = 6, LightColor = rgb(120, 255, 170), Ores = { Eisen = 20, Gold = 50, Smaragd = 30 } },
+	{ Name = "Glutkern", Price = 15000, LegacyPower = 11, LightColor = rgb(255, 90, 40), Ores = { Gold = 20, Rubin = 50, Diamant = 30 } },
+	{ Name = "Obsidianhöhle", Price = 60000, LightColor = rgb(255, 70, 170), Ores = { Rubin = 15, Diamant = 30, Obsidian = 55 } },
+	{ Name = "Frostkluft", Price = 200000, LightColor = rgb(120, 220, 255), Ores = { Obsidian = 20, Frostkristall = 50, Mondstein = 30 } },
+	{ Name = "Giftgrotte", Price = 600000, LightColor = rgb(150, 255, 60), Ores = { Mondstein = 20, Giftjade = 50, Sonnenstein = 30 } },
+	{ Name = "Sternenkammer", Price = 1800000, LightColor = rgb(110, 130, 255), Ores = { Sonnenstein = 20, Meteorit = 50, Sternenquarz = 30 } },
+	{ Name = "Leerenschlund", Price = 5000000, LightColor = rgb(190, 60, 255), Ores = { Sternenquarz = 20, Leerenkristall = 50, Plasmait = 30 } },
+	{ Name = "Drachenherz", Price = 15000000, LightColor = rgb(255, 60, 30), Ores = { Plasmait = 20, Drachenglas = 50, Urprisma = 30 } },
 }
+
+-- unlockedZones = data.UnlockedZones ({ ["2"] = true, ... }); Zonen ohne Preis sind immer frei
+function Config.IsZoneUnlocked(unlockedZones: any, zoneId: number): boolean
+	local zone = Config.Zones[zoneId]
+	if not zone then
+		return false
+	end
+	return zone.Price <= 0 or (type(unlockedZones) == "table" and unlockedZones[tostring(zoneId)] == true)
+end
 
 -- Reihenfolge = Kaufreihenfolge (man muss die vorherige besitzen). Cooldown = Sekunden pro Schlag.
 Config.Pickaxes = {
@@ -62,8 +92,9 @@ Config.Pickaxes = {
 	{ Id = "Steinhacke", DisplayName = "Steinspitzhacke", Price = 150, Power = 2, Cooldown = 0.55, Color = rgb(130, 130, 135), Material = Enum.Material.Slate },
 	{ Id = "Eisenhacke", DisplayName = "Eisenspitzhacke", Price = 900, Power = 4, Cooldown = 0.5, Color = rgb(200, 200, 210), Material = Enum.Material.Metal },
 	{ Id = "Goldhacke", DisplayName = "Goldspitzhacke", Price = 4000, Power = 7, Cooldown = 0.45, Color = rgb(255, 200, 40), Material = Enum.Material.Metal },
-	{ Id = "Kristallhacke", DisplayName = "Kristallspitzhacke", Price = 15000, Power = 11, Cooldown = 0.4, Color = rgb(175, 110, 255), Material = Enum.Material.Neon },
-	{ Id = "Diamanthacke", DisplayName = "Diamantspitzhacke", Price = 60000, Power = 16, Cooldown = 0.35, Color = rgb(90, 230, 255), Material = Enum.Material.Neon },
+	-- Ids bleiben wegen gespeicherter Spielstände; Aussehen kommt aus ServerStorage.PickaxeModels/<Id>
+	{ Id = "Kristallhacke", DisplayName = "Amethystspitzhacke", Price = 15000, Power = 11, Cooldown = 0.4, Color = rgb(175, 105, 255), Material = Enum.Material.Glass },
+	{ Id = "Diamanthacke", DisplayName = "Smaragdspitzhacke", Price = 60000, Power = 16, Cooldown = 0.35, Color = rgb(40, 205, 110), Material = Enum.Material.Glass },
 }
 
 -- Preis für das nächste Level = BaseCost * CostGrowth ^ aktuellesLevel
@@ -98,6 +129,25 @@ end
 
 Config.Shop = { Range = 18 } -- so nah muss man am Shop stehen (Server-Check)
 
+-- Marktstände auf dem Marktplatz: zeitlich begrenzte Boosts (nochmal kaufen verlängert die Zeit).
+-- Amount: Speed = +Laufgeschwindigkeit, Mining = Anteil weniger Zeit pro Schlag, Cash = Geld-Faktor der Raffinerie
+Config.Boosts = {
+	Speed = { DisplayName = "Energie-Apfel", Icon = "🍎", Description = "+8 Laufgeschwindigkeit", Price = 150, Duration = 300, Amount = 8 },
+	Mining = { DisplayName = "Kraft-Kaffee", Icon = "☕", Description = "30 % schneller abbauen", Price = 250, Duration = 300, Amount = 0.3 },
+	Cash = { DisplayName = "Glücks-Klee", Icon = "🍀", Description = "2× Geld aus der Raffinerie", Price = 400, Duration = 300, Amount = 2 },
+}
+Config.BoostOrder = { "Speed", "Mining", "Cash" }
+Config.Market = {
+	MaxBoostTime = 1800, -- höchstens so viele Sekunden Boost "auf Vorrat"
+	SellRate = 0.7, -- Kristall-Markt: Erze sofort verkaufen für 70 % des Raffinerie-Werts (ohne Pet-Bonus)
+	PromptDistance = 9,
+}
+
+-- boosts = data.Boosts ({ [BoostId] = Ablaufzeit als os.time() }); nur der Server rechnet damit
+function Config.IsBoostActive(boosts: any, boostId: string, now: number?): boolean
+	return type(boosts) == "table" and type(boosts[boostId]) == "number" and boosts[boostId] > (now or os.time())
+end
+
 Config.DataStore = { Name = "HoehlenMiner_PlayerData_v1", AutosaveInterval = 120 }
 
 -- ── Hilfsfunktionen ─────────────────────────────────────────────
@@ -121,14 +171,27 @@ function Config.GetUpgradeCost(upgradeId: string, currentLevel: number): number?
 	return math.floor(upgrade.BaseCost * upgrade.CostGrowth ^ currentLevel)
 end
 
--- Berechnet die echten Spielwerte aus Spitzhacke + Upgrade-Levels
-function Config.GetDerivedStats(pickaxeId: string, upgrades: { [string]: number })
+-- Berechnet die echten Spielwerte aus Spitzhacke + Upgrade-Levels (+ aktive Boosts vom Markt und Spielpässe, falls übergeben)
+function Config.GetDerivedStats(pickaxeId: string, upgrades: { [string]: number }, boosts: any?, gamePasses: any?)
 	local pickaxe = pickaxesById[pickaxeId] or Config.Pickaxes[1]
 	local u = Config.Upgrades
+	local cooldown = pickaxe.Cooldown * (1 - u.MiningSpeed.PerLevel) ^ (upgrades.MiningSpeed or 0)
+	local walkSpeed = Config.Player.BaseWalkSpeed + (upgrades.Speed or 0) * u.Speed.PerLevel
+	if boosts then
+		if Config.IsBoostActive(boosts, "Mining") then
+			cooldown *= 1 - Config.Boosts.Mining.Amount
+		end
+		if Config.IsBoostActive(boosts, "Speed") then
+			walkSpeed += Config.Boosts.Speed.Amount
+		end
+	end
+	if type(gamePasses) == "table" and gamePasses.FastMining then
+		cooldown *= 0.5 -- Spielpass "x2 Abbauspeed" (RobuxShop)
+	end
 	return {
 		Power = pickaxe.Power + (upgrades.Strength or 0) * u.Strength.PerLevel,
-		Cooldown = math.max(Config.Player.MinMineCooldown, pickaxe.Cooldown * (1 - u.MiningSpeed.PerLevel) ^ (upgrades.MiningSpeed or 0)),
-		WalkSpeed = Config.Player.BaseWalkSpeed + (upgrades.Speed or 0) * u.Speed.PerLevel,
+		Cooldown = math.max(Config.Player.MinMineCooldown, cooldown),
+		WalkSpeed = walkSpeed,
 		Capacity = Config.Player.BaseBackpackCapacity + (upgrades.Backpack or 0) * u.Backpack.PerLevel,
 	}
 end
