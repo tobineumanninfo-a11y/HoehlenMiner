@@ -12,7 +12,14 @@ local PlayerDataService = require(script.Parent:WaitForChild("PlayerDataService"
 
 local ShopService = {}
 
+-- Neuer Spitzhacken-Shop (Gebäude aus Blender, Workspace.PickaxeShop) mit dem Punkt "ShopPoint" vor der Tür;
+-- falls es ihn nicht gibt, der alte Stand in der Base.
 local function getShopStand(): Instance?
+	local building = workspace:FindFirstChild("PickaxeShop")
+	local point = building and building:FindFirstChild("ShopPoint")
+	if point then
+		return point
+	end
 	local base = workspace:FindFirstChild("Base")
 	return base and base:FindFirstChild("ShopStand")
 end
@@ -33,7 +40,52 @@ end
 
 -- ── Spitzhacken-Tool ────────────────────────────────────────────
 
+-- Modell aus Blender (ServerStorage.PickaxeModels/<Id>, Teile Handle/Grip/Head/Binding/Gem, Stiel entlang Y,
+-- Kopf quer entlang X) als Tool zusammenbauen. Gibt nil zurück, wenn es für diese Hacke kein Modell gibt.
+local ServerStorage = game:GetService("ServerStorage")
+local function createModelTool(pickaxe): Tool?
+	local folder = ServerStorage:FindFirstChild("PickaxeModels")
+	local template = folder and folder:FindFirstChild(pickaxe.Id)
+	local templateHandle = template and template:FindFirstChild("Handle")
+	if not templateHandle then
+		return nil
+	end
+	local tool = Create("Tool", {
+		Name = pickaxe.DisplayName,
+		CanBeDropped = false,
+		RequiresHandle = true,
+		ToolTip = `Power {pickaxe.Power}`,
+		-- Hand im unteren Drittel des Stiels (auf der Griff-Wicklung)
+		Grip = CFrame.new(0, -templateHandle.Size.Y / 2 + 1.05, 0),
+		Attributes = { IsPickaxe = true, PickaxeId = pickaxe.Id },
+	})
+	local handle
+	for _, part in template:GetChildren() do
+		if part:IsA("BasePart") then
+			local copy = part:Clone()
+			copy.Anchored = false
+			copy.CanCollide = false
+			copy.Massless = true
+			copy.Parent = tool
+			if part == templateHandle then
+				handle = copy
+			end
+		end
+	end
+	for _, part in tool:GetChildren() do
+		if part:IsA("BasePart") and part ~= handle then
+			Create("WeldConstraint", { Part0 = handle, Part1 = part, Parent = part })
+		end
+	end
+	return tool
+end
+
 local function createPickaxeTool(pickaxe): Tool
+	local modelTool = createModelTool(pickaxe)
+	if modelTool then
+		return modelTool
+	end
+	-- Ersatz aus einfachen Teilen (z. B. Goldhacke, für die es noch kein Modell gibt)
 	local tool = Create("Tool", {
 		Name = pickaxe.DisplayName,
 		CanBeDropped = false,
@@ -109,7 +161,7 @@ function ShopService.ApplyStats(player: Player)
 	if not data or not humanoid then
 		return
 	end
-	humanoid.WalkSpeed = Config.GetDerivedStats(data.Pickaxe, data.Upgrades).WalkSpeed
+	humanoid.WalkSpeed = Config.GetDerivedStats(data.Pickaxe, data.Upgrades, data.Boosts).WalkSpeed -- inkl. Energie-Apfel
 end
 
 -- ── Remote-Handler ──────────────────────────────────────────────

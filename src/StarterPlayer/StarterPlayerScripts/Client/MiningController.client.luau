@@ -8,7 +8,6 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local CollectionService = game:GetService("CollectionService")
-local TweenService = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -16,6 +15,7 @@ local Config = require(Shared:WaitForChild("Config"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local Create = require(Shared:WaitForChild("Create"))
 local ClientState = require(script.Parent:WaitForChild("ClientState"))
+local SwingAnimation = require(script.Parent:WaitForChild("SwingAnimation"))
 
 local player = Players.LocalPlayer
 local NODE_TAG = Config.Mining.NodeTag
@@ -85,21 +85,13 @@ end
 
 -- ── Feedback ────────────────────────────────────────────────────
 
-local function playSwing(tool: Tool)
-	local baseGrip = tool:GetAttribute("BaseGrip")
-	if not baseGrip then
-		baseGrip = tool.Grip
-		tool:SetAttribute("BaseGrip", baseGrip)
-	end
-	local down = TweenService:Create(tool, TweenInfo.new(0.07, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		Grip = baseGrip * CFrame.Angles(math.rad(80), 0, 0),
-	})
-	local up = TweenService:Create(tool, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Grip = baseGrip })
-	down.Completed:Once(function()
-		up:Play()
-	end)
-	down:Play()
+-- Ganzkörper-Schwung (Ausholen, Schlag, zurück); liefert die Zeit bis zum Treffer
+local function playSwing(cooldown: number): number
+	local duration = SwingAnimation.DurationFor(cooldown)
+	SwingAnimation.Play(player.Character, duration)
+	return duration * SwingAnimation.IMPACT
 end
+
 
 local function playSparks(node: Instance)
 	local ore = Config.Ores[node:GetAttribute("OreId")]
@@ -126,6 +118,16 @@ local function playSparks(node: Instance)
 	})
 	emitter:Emit(10)
 	Debris:AddItem(anchor, 1)
+end
+
+-- Treffer: Funken und ein kleiner Kamera-Ruck
+local function playImpact(node: Instance)
+	local camera = workspace.CurrentCamera
+	local root = getRoot()
+	if root and (camera.CFrame.Position - root.Position).Magnitude < 40 then
+		camera.CFrame *= CFrame.Angles(math.rad(math.random(-10, 10) / 10), math.rad(math.random(-10, 10) / 10), 0)
+	end
+	playSparks(node)
 end
 
 -- ── Werkzeug-Eingaben ───────────────────────────────────────────
@@ -203,7 +205,11 @@ RunService.Heartbeat:Connect(function()
 		return
 	end
 	lastSwing = now
-	playSwing(tool)
-	playSparks(target)
+	local impactDelay = playSwing(cooldown)
+	task.delay(impactDelay, function()
+		if target.Parent then
+			playImpact(target)
+		end
+	end)
 	Remotes.MineRequest:FireServer(target)
 end)

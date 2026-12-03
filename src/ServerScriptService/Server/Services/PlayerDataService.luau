@@ -46,6 +46,12 @@ local function getDefaultData()
 		Upgrades = { Speed = 0, MiningSpeed = 0, Strength = 0, Backpack = 0 },
 		Ores = {}, -- getragene Erze: { [OreId] = Anzahl }
 		Stats = { TotalMined = 0, TotalEarned = 0 },
+		Pets = {}, -- { [PetId] = { Name, Equipped, Obtained } } (siehe PetService)
+		Boosts = {}, -- { [BoostId] = Ablaufzeit (os.time) } (siehe MarketService)
+		GamePasses = {}, -- { [PassKey] = true } (siehe RobuxShopService, wird beim Betreten geprüft)
+		Receipts = {}, -- zuletzt vergebene Robux-Käufe (PurchaseIds), damit nichts doppelt vergeben wird
+		FreePetClaimed = false,
+		UnlockedZones = {}, -- { ["2"] = true, ... } mit Geld freigekaufte Zonen (siehe ZoneService)
 	}
 end
 
@@ -116,8 +122,17 @@ end
 
 local function buildSnapshot(data)
 	local snapshot = deepCopy(data)
-	snapshot.Derived = Config.GetDerivedStats(data.Pickaxe, data.Upgrades)
+	snapshot.Derived = Config.GetDerivedStats(data.Pickaxe, data.Upgrades, data.Boosts, data.GamePasses)
+	snapshot.Receipts = nil -- braucht der Client nicht
 	snapshot.OreCount = countOres(data)
+	-- Restzeit der Boosts in Sekunden (der Client zählt selbst herunter; vermeidet Uhr-Unterschiede)
+	snapshot.BoostsLeft = {}
+	local now = os.time()
+	for boostId, expiresAt in data.Boosts or {} do
+		if type(expiresAt) == "number" and expiresAt > now then
+			snapshot.BoostsLeft[boostId] = expiresAt - now
+		end
+	end
 	return snapshot
 end
 
@@ -155,7 +170,7 @@ end
 
 function PlayerDataService.GetDerivedStats(player: Player)
 	local data = PlayerDataService.GetData(player)
-	return data and Config.GetDerivedStats(data.Pickaxe, data.Upgrades)
+	return data and Config.GetDerivedStats(data.Pickaxe, data.Upgrades, data.Boosts, data.GamePasses)
 end
 
 function PlayerDataService.GetOreCount(player: Player): number
@@ -193,7 +208,7 @@ function PlayerDataService.AddOre(player: Player, oreId: string, amount: number?
 	if not data then
 		return false
 	end
-	local stats = Config.GetDerivedStats(data.Pickaxe, data.Upgrades)
+	local stats = Config.GetDerivedStats(data.Pickaxe, data.Upgrades, data.Boosts, data.GamePasses)
 	if countOres(data) + count > stats.Capacity then
 		return false
 	end
@@ -213,6 +228,26 @@ function PlayerDataService.TakeAllOres(player: Player)
 	data.Ores = {}
 	PlayerDataService.Sync(player)
 	return ores, total
+end
+
+-- Speichert sofort (z. B. nach einem Robux-Kauf). true = gespeichert oder Speichern ist hier gar nicht möglich (Studio ohne DataStore).
+function PlayerDataService.SaveNow(player: Player): boolean
+	local profile = profiles[player]
+	if not profile then
+		return false
+	end
+	if not store or not profile.CanSave then
+		return RunService:IsStudio() -- im echten Spiel: lieber später nochmal versuchen
+	end
+	local ok, err = pcall(function()
+		store:UpdateAsync(getKey(player), function()
+			return profile.Data
+		end)
+	end)
+	if not ok then
+		warn(`[PlayerData] Sofort-Speichern fehlgeschlagen für {player.Name}: {err}`)
+	end
+	return ok
 end
 
 -- callback(player, data) läuft, sobald die Daten eines Spielers geladen sind

@@ -293,20 +293,34 @@ local function onMineRequest(player: Player, node: any)
 	end
 
 	-- 3) Abbauspeed: Cooldown (15 % Toleranz für Netzwerk-Schwankungen)
-	local stats = Config.GetDerivedStats(data.Pickaxe, data.Upgrades)
+	local stats = Config.GetDerivedStats(data.Pickaxe, data.Upgrades, data.Boosts, data.GamePasses) -- inkl. Kraft-Kaffee & Spielpass
 	local now = os.clock()
 	if now - (lastHitTime[player] or 0) < stats.Cooldown * 0.85 then
 		return
 	end
 	lastHitTime[player] = now
 
-	-- 4) Härte (Power) & Rucksack
+	-- Schlag-Animation für alle anderen Spieler (der Schläger spielt sie schon selbst)
+	for _, other in Players:GetPlayers() do
+		if other ~= player then
+			Remotes.MineSwing:FireClient(other, player, stats.Cooldown)
+		end
+	end
+
+	-- 4) Zone gekauft? (Tore sind nur auf dem Client zu – hier die echte Prüfung)
+	local zoneId = node:GetAttribute("ZoneId") or 1
+	if not Config.IsZoneUnlocked(data.UnlockedZones, zoneId) then
+		warnPlayer(player, `Diese Zone ist gesperrt – kauf sie am Tor.`)
+		return
+	end
+
+	-- Härte (Power) & Rucksack
 	if stats.Power < ore.Hardness then
 		warnPlayer(player, `{ore.DisplayName} ist zu hart! Benötigt Power {ore.Hardness} (du hast {stats.Power}).`)
 		return
 	end
 	if PlayerDataService.GetOreCount(player) >= stats.Capacity then
-		warnPlayer(player, "Rucksack voll! Bring deine Erze zum Säurekanister in der Base.")
+		warnPlayer(player, "Rucksack voll! Bring deine Erze zum Säurekanister auf deinem Grundstück.")
 		return
 	end
 
